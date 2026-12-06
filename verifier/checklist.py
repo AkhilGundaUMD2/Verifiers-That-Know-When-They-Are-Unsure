@@ -7,6 +7,7 @@ checklist serves every agent's attempt at the same task.
 """
 import json
 
+from llm_budget import charge
 from baselines.llm_judge import MODEL
 
 KINDS = ("required", "prohibited", "incidental")
@@ -94,6 +95,7 @@ def generate(record, client=None, model=MODEL):
     result = {"group_id": record["group_id"], "dataset": record["dataset"],
               "domain": record["domain"], "instruction": record["instruction"],
               "model": model, "items": None, "error": None}
+    charge(response)
     choice = response.choices[0]
     if choice.message.refusal:
         result["error"] = f"Model refused: {choice.message.refusal}"

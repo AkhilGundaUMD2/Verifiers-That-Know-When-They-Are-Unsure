@@ -4,6 +4,7 @@
     python run_experiments.py --limit 20       # pilot: LLM stages on the first 20 records/tasks
     python run_experiments.py --skip-llm       # only stages that need no API key
     python run_experiments.py --only analysis  # rerun one stage (see STAGES)
+    python run_experiments.py --budget 10      # hard stop at an estimated $10 (the default)
 
 LLM stages call the OpenAI API with OPENAI_API_KEY, read from the
 environment or a .env file in the project root. Every LLM stage appends and
@@ -172,8 +173,14 @@ def main():
     parser.add_argument("--skip-llm", action="store_true", help="Skip stages that call the API")
     parser.add_argument("--limit", type=int, help="Pilot: cap each LLM stage at N records or tasks")
     parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--budget", type=float, default=10.0,
+                        help="Stop all LLM calls once estimated spend reaches this many USD (default 10)")
     args = parser.parse_args()
     load_dotenv()
+    os.environ["LLM_BUDGET_USD"] = str(args.budget)
+    import llm_budget
+    print(f"LLM budget ${args.budget:.2f}; spent so far ${llm_budget.spent()['usd']:.2f} "
+          f"(ledger {llm_budget.LEDGER})")
     names = list(STAGES)
     if args.start:
         names = names[names.index(args.start):]

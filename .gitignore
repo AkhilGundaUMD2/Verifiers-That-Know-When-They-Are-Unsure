@@ -6,3 +6,5 @@ __pycache__/
 .env.DS_Store
 out/
 .env
+results/.llm_spend.json
+overnight.log

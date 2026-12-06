@@ -7,6 +7,7 @@ pass/fail/unknown axes as browser_checker.verify so the two are comparable.
 import json
 import re
 
+from llm_budget import charge
 from verifier.graded import judge_scores
 
 from .browser_checker import find_target, parse_calls
@@ -132,6 +133,7 @@ def judge(record, client=None, model=MODEL):
         response_format={"type": "json_schema",
                          "json_schema": {"name": "verdict", "strict": True, "schema": SCHEMA}},
     )
+    charge(response)
     choice = response.choices[0]
     if choice.message.refusal:
         return unknown(record, model, f"Model refused: {choice.message.refusal}")

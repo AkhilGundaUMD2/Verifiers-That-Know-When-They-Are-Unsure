@@ -1,6 +1,7 @@
 """Checklist scoring and state-plus-LLM trajectory verification."""
 import json
 
+from llm_budget import charge
 from baselines.browser_checker import check_looping
 from baselines.llm_judge import MODEL, build_prompt as build_trajectory_prompt
 
@@ -146,6 +147,7 @@ def score_items(record, items, client=None, model=MODEL):
             },
         },
     )
+    charge(response)
     choice = response.choices[0]
     error = None
     if choice.message.refusal:

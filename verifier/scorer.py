@@ -4,6 +4,7 @@ import json
 from itertools import islice
 from pathlib import Path
 
+from llm_budget import charge
 from baselines.llm_judge import MODEL, build_prompt as render_trajectory
 from loaders.splits import read_jsonl
 
@@ -104,6 +105,7 @@ def score_record(record, items, client, model=MODEL):
         response_format={"type": "json_schema",
                          "json_schema": {"name": "item_scores", "strict": True, "schema": SCHEMA}},
     )
+    charge(response)
     choice = response.choices[0]
     if choice.message.refusal:
         row["error"] = f"Model refused: {choice.message.refusal}"
