@@ -7,6 +7,8 @@ pass/fail/unknown axes as browser_checker.verify so the two are comparable.
 import json
 import re
 
+from verifier.graded import judge_scores
+
 from .browser_checker import find_target, parse_calls
 
 MODEL = "gpt-6-luna"
@@ -136,9 +138,12 @@ def judge(record, client=None, model=MODEL):
     if choice.finish_reason != "stop":
         return unknown(record, model, f"Incomplete response: {choice.finish_reason}")
     verdict = json.loads(choice.message.content)
-    return {"id": record["id"], "verifier": "llm", "model": model,
-            "outcome": SUCCESS[verdict["success"]],
-            "side_effect": PROBLEM[verdict["side_effect"]],
-            "looping": PROBLEM[verdict["looping"]],
-            "confidence": verdict["confidence"],
-            "reasoning": verdict["reasoning"]}
+    result = {"id": record["id"], "verifier": "llm", "model": model,
+              "outcome": SUCCESS[verdict["success"]],
+              "side_effect": PROBLEM[verdict["side_effect"]],
+              "looping": PROBLEM[verdict["looping"]],
+              "confidence": verdict["confidence"],
+              "reasoning": verdict["reasoning"]}
+    # A graded outcome score lets calibration use the judge's confidence.
+    result["scores"] = judge_scores(result)
+    return result

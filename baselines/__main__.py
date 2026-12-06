@@ -21,6 +21,8 @@ def main():
                         help="Checklist JSONL from python -m verifier (required for hybrid)")
     parser.add_argument("--state-evidence", type=Path,
                         help="Per-record state predicate results JSONL (required for hybrid)")
+    parser.add_argument("--resume", action="store_true",
+                        help="Keep existing output and only verify records it does not have yet")
     args = parser.parse_args()
     if args.verifier == "hybrid" and (args.checklists is None or args.state_evidence is None):
         parser.error("hybrid requires both --checklists and --state-evidence")
@@ -43,13 +45,18 @@ def main():
             state_evidence[record_id] = row["items"]
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    done = set()
+    if args.resume and args.output.exists():
+        done = {row["id"] for row in read_jsonl(args.output)}
     client = None
     if args.verifier in {"llm", "hybrid"}:
         from openai import OpenAI
         client = OpenAI()
     total = 0
-    with args.output.open("w", encoding="utf-8") as stream:
+    with args.output.open("a" if args.resume else "w", encoding="utf-8") as stream:
         for record in islice(read_jsonl(args.input), args.limit):
+            if record["id"] in done:
+                continue
             # OSWorld task definitions have no recorded steps to verify.
             if record.get("steps") is None:
                 raise ValueError(f"Record has no trajectory: {record['id']}")
@@ -76,7 +83,8 @@ def main():
             total += 1
             if total % 50 == 0:
                 print(f"Verified {total} records", flush=True)
-    print(json.dumps({"verifier": args.verifier, "count": total, "output": str(args.output)}, indent=2))
+    print(json.dumps({"verifier": args.verifier, "count": total, "already_done": len(done),
+                      "output": str(args.output)}, indent=2))
 
 
 if __name__ == "__main__":

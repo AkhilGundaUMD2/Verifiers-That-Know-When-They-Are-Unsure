@@ -8,7 +8,10 @@ through.
 Code: `verifier/conformal.py`. Tests: `tests/test_conformal.py`. Result
 for the rules baseline: `results/thresholds_rules.json`.
 
-> **Status.** The procedure is implemented, tested, and has been run on the
+> **Status.** The procedure is implemented and tested. The numbers below are
+> from the rule-based baseline; `python run_experiments.py` refits it for the
+> LLM judge and the hybrid at the predeclared alphas (`results/conformal_*.json`).
+> The original note follows: it was first run on the
 > only scored verifier output in the repo, the rule-based baseline. The rules
 > baseline gives three-valued verdicts, not graded scores, so its thresholds
 > mostly show how the method behaves on a weak score. The hybrid verifier
@@ -195,16 +198,18 @@ graded score, add a `scores` object to each prediction, for example
 `{"outcome": 0.83, "side_effect": 0.97}`. It overrides the verdict mapping,
 and every distinct score becomes a candidate threshold.
 
-The hybrid verifier writes verdicts and uncertainty types but no numeric
-score yet. Without one it falls back to the three-level mapping above, which
-leaves CRC only three thresholds to choose from. Candidate scores, from
+The hybrid and checklist verifiers assembled by `python -m verifier.assemble`
+now carry graded `scores`: option 1 below, with item values weighted by LLM
+confidence and uncertainty type (see [hybrid-verifier.md](hybrid-verifier.md#graded-scores)).
+The LLM judge carries a graded outcome score from its confidence. Options, from
 cheapest:
 
 1. **Fraction of required items passing**, with unknown items weighted by
-   their uncertainty type.
+   their uncertainty type. *(Implemented: `verifier/graded.py`.)*
 2. **A confidence per item from the LLM**, added to the scoring schema.
+   *(Implemented: `verifier/scorer.py` asks for it.)*
 3. **Agreement across k LLM samples.** The most principled option, at k times
-   the cost; a good D5 ablation.
+   the cost; left as future work.
 
 **Out-of-scope trajectories** (D4 item 1) should be escalated before
 calibrating, with their share reported separately. Otherwise they dilute the

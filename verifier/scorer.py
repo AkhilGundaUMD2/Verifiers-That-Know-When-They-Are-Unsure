@@ -7,6 +7,8 @@ from pathlib import Path
 from baselines.llm_judge import MODEL, build_prompt as render_trajectory
 from loaders.splits import read_jsonl
 
+from .uncertainty import CAUSES
+
 SYSTEM_PROMPT = """You check a recorded web-agent trajectory against a checklist.
 You get the instruction, the agent's actions in order (clicks and fills are
 followed by a "target:" line naming the element), the final page's
@@ -38,7 +40,18 @@ Do not mark a list item (places, people, or results) fail for leaving something
 out unless a visited page shows that specific omitted item meeting every
 criterion in the item, including any location or distance limit. Appearing in a
 search results list is not enough, because lists can include items that fail the
-criteria. Without that evidence, do not use the omission against the item."""
+criteria. Without that evidence, do not use the omission against the item.
+Give a cause for every item. Use "none" when the status is pass or fail. When
+the status is unknown, say why:
+- missing_evidence: a recording of this run could have settled it but this one
+  does not (the deciding page was not recorded, was truncated, or the result
+  of the relevant action is not shown).
+- ambiguous_criterion: the instruction or item has more than one reasonable
+  reading and the run meets some readings but not others.
+- unverifiable: no browser trajectory of this task could settle it (hidden
+  server-side state, effects outside the browser, or a real-world fact that
+  only an outside source could confirm).
+Give a confidence from 0 to 1 that your status is right. Use 0.5 for unknown."""
 
 SCHEMA = {
     "type": "object",
@@ -52,8 +65,10 @@ SCHEMA = {
                     "status": {"type": "string", "enum": ["pass", "fail", "unknown"]},
                     "steps": {"type": "array", "items": {"type": "integer"}},
                     "reason": {"type": "string"},
+                    "cause": {"type": "string", "enum": list(CAUSES)},
+                    "confidence": {"type": "number"},
                 },
-                "required": ["id", "status", "steps", "reason"],
+                "required": ["id", "status", "steps", "reason", "cause", "confidence"],
                 "additionalProperties": False,
             },
         },
@@ -100,10 +115,27 @@ def score_record(record, items, client, model=MODEL):
     row["items"] = []
     for item in scored:
         # An item the model skipped counts as unknown, never as pass.
-        result = by_id.get(item["id"], {"status": "unknown", "steps": [], "reason": "Not scored."})
+        result = by_id.get(item["id"], {"status": "unknown", "steps": [], "reason": "Not scored.",
+                                        "cause": "missing_evidence", "confidence": 0.5})
         row["items"].append({"id": item["id"], "kind": item["kind"], "status": result["status"],
-                             "steps": result["steps"], "reason": result["reason"]})
+                             "steps": result["steps"], "reason": result["reason"],
+                             "cause": clean_cause(result), "confidence": clamp(result.get("confidence"))})
     return row
+
+
+def clean_cause(result):
+    """A cause consistent with the status: decided items have none, unknown ones need one."""
+    cause = result.get("cause")
+    if result["status"] != "unknown":
+        return "none"
+    return cause if cause in CAUSES and cause != "none" else "missing_evidence"
+
+
+def clamp(confidence):
+    """Confidence in [0, 1], or None when the model gave nothing usable."""
+    if not isinstance(confidence, (int, float)) or confidence != confidence:
+        return None
+    return min(1.0, max(0.0, float(confidence)))
 
 
 def main():

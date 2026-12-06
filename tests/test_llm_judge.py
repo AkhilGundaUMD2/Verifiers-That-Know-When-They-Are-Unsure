@@ -86,6 +86,7 @@ class LlmJudgeTests(unittest.TestCase):
         self.assertEqual(result["side_effect"], "pass")
         self.assertEqual(result["looping"], "unknown")
         self.assertEqual(result["confidence"], 0.9)
+        self.assertIn("outcome", result["scores"])
         self.assertEqual(result["model"], "test-model")
         self.assertIn("Instruction: Find the answer.", client.request["messages"][1]["content"])
 

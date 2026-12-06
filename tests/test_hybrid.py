@@ -143,6 +143,20 @@ class HybridVerifierTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate checklist item scores"):
             score_items(self.record, self.items, FakeClient(duplicate))
 
+    def test_llm_confidence_is_kept_and_validated(self):
+        result = aggregate_evidence(
+            self.items,
+            [{"item_id": "R1", "status": "pass", "reason": "Done", "confidence": 0.75}],
+            [],
+        )
+        self.assertEqual(result["checklist_evidence"][0]["llm"]["confidence"], 0.75)
+        with self.assertRaisesRegex(ValueError, "confidence"):
+            aggregate_evidence(
+                self.items,
+                [{"item_id": "R1", "status": "pass", "reason": "Done", "confidence": 2}],
+                [],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

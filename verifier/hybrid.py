@@ -87,6 +87,11 @@ def _validate_evidence(evidence, item_ids, source):
         if not isinstance(reason, str):
             raise ValueError(f"{source} evidence reason must be a string.")
         entry_out = {"item_id": item_id, "status": status, "reason": reason}
+        if entry.get("confidence") is not None:
+            confidence = entry["confidence"]
+            if isinstance(confidence, bool) or not isinstance(confidence, (int, float))                     or not 0 <= confidence <= 1:
+                raise ValueError(f"{source} evidence confidence must be in [0, 1]: {confidence!r}")
+            entry_out["confidence"] = float(confidence)
         if "cause" in entry:
             if entry["cause"] not in CAUSES:
                 raise ValueError(f"Invalid {source} evidence cause: {entry['cause']!r}")
