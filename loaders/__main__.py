@@ -6,7 +6,7 @@ import os
 import tempfile
 from collections import Counter
 from pathlib import Path
-from .benchmarks import load_agentrewardbench, load_osworld
+from .benchmarks import load_agentrewardbench, load_osworld, long_path
 
 
 def main():
@@ -58,7 +58,7 @@ def main():
     def hash_file(path):
         # Hash in 1 MiB chunks so large files need little working memory.
         digest = hashlib.sha256()
-        with path.open('rb') as stream:
+        with long_path(path).open('rb') as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b''):
                 digest.update(chunk)
         return digest.hexdigest()

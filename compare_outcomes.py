@@ -113,6 +113,11 @@ def compare(records_path, prediction_paths, splits_path=None, output_path=None, 
                 f"Prediction for unknown record in {path}: {unknown_predictions[0]}"
             )
         name = next(iter({p.get("verifier", Path(path).stem) for p in predictions.values()}))
+        # Two runs of the same verifier (e.g. ablations) are told apart by file name.
+        if name in reports:
+            name = Path(path).stem
+        if name in reports:
+            raise ValueError(f"Two prediction files share the name {name!r}")
         predictions_by_name[name] = predictions
         reports[name] = {"all": score(labels, predictions)}
         if all_splits:
@@ -168,8 +173,8 @@ def main():
     parser.add_argument(
         "--limit",
         type=int,
-        default=47,
-        help="Compare only the first N records (use 0 for all records)",
+        default=0,
+        help="Compare only the first N records (default 0: all records)",
     )
     args = parser.parse_args()
     compare(

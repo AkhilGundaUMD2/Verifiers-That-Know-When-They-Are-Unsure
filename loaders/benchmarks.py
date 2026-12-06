@@ -1,6 +1,7 @@
 """Load official benchmark files into provenance-preserving JSON records."""
 import csv
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -10,9 +11,25 @@ def normalize_task_id(task_id):
     return task_id.replace('.improved', '').replace('.resized', '')
 
 
+def long_path(path):
+    """Path usable past Windows' 260-character limit; unchanged elsewhere.
+
+    Some AgentRewardBench WorkArena file names alone are over 150 characters,
+    so a checkout in a deep folder exceeds the limit unless long paths are
+    enabled system-wide.
+    """
+    if os.name != 'nt':
+        return Path(path)
+    absolute = os.path.abspath(path)
+    # Already extended (\\?\C:\...) or a network share (\\server\...).
+    if absolute.startswith('\\\\'):
+        return Path(absolute)
+    return Path('\\\\?\\' + absolute)
+
+
 def read_json(path):
     # Read all benchmark JSON consistently as UTF-8.
-    with Path(path).open(encoding='utf-8') as stream:
+    with long_path(path).open(encoding='utf-8') as stream:
         return json.load(stream)
 
 

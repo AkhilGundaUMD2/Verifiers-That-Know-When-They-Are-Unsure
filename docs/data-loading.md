@@ -84,7 +84,7 @@ The unit tests include a CLI-level reproducibility check: with the same fixture
 input and split settings, two runs must produce byte-identical split files. This
 check runs in GitHub Actions without downloading either benchmark.
 
-Validation performed: 8 loader and 7 split unit tests; all 369 live OSWorld task definitions; one live AgentRewardBench trajectory joined with its official annotation. Full 1,302-trajectory ingestion has not yet been run. Count checks are explicit so a changed or incomplete source cannot silently pass.
+Validation performed: 8 loader and 7 split unit tests; all 369 live OSWorld task definitions; one live AgentRewardBench trajectory joined with its official annotation. Full 1,302-trajectory ingestion has since been run (2026-12-05, Windows): the output hashed to the split file's `input_sha256`, so independent builds are byte-identical. The processed JSONL is about 30 GB. On Windows the loader opens files with the `\\?\` long-path prefix, because some WorkArena paths exceed 260 characters. Count checks are explicit so a changed or incomplete source cannot silently pass.
 
 ## Sources
 
