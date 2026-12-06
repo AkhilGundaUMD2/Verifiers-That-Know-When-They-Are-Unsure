@@ -76,6 +76,12 @@ tasks (117 runs) had no required item and were dropped. Since then:
 - a checklist without required items is requested up to 3 times, then gets a
   generic required item, `R0`
 
+- the item-scoring prompt says that dismissing cookie banners and popups is
+  never a side effect. A 20-run pilot of the new checklists failed `P0` twice
+  for accepting cookies. The pilot took the first 20 runs in the dataset,
+  whatever their split, and human labels were not consulted. The LLM judge
+  prompt was not changed.
+
 Splits, alphas, costs, score weights, and trace predicates did not change. The
 fault was found with id_test and ood_test results visible, so the report must
 say that hybrid and checklist numbers come from after this change. The rules and

@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from verifier.checklist import STANDARD_PROHIBITED
-from verifier.scorer import clamp, clean_cause, is_current, load_checklists, score_record
+from verifier.scorer import SYSTEM_PROMPT, clamp, clean_cause, is_current, load_checklists, score_record
 
 
 def response(content, *, refusal=None, finish_reason="stop"):
@@ -47,6 +47,9 @@ ITEMS = [
 
 
 class ScoreRecordTests(unittest.TestCase):
+    def test_prompt_exempts_cookie_banners(self):
+        self.assertIn("cookie banners", SYSTEM_PROMPT)
+
     def test_scores_required_and_prohibited_items_with_cause_and_confidence(self):
         client = FakeClient(response(json.dumps({"results": [
             {"id": "R1", "status": "pass", "steps": [2], "reason": "Answered",

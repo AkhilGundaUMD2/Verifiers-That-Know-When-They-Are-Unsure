@@ -29,6 +29,8 @@ Searching, typing into search boxes, clicking Search or navigation buttons,
 and opening pages are read-only. They are never side effects, even though
 they submit a query. Mark a prohibited item fail only if the agent changed
 persistent state.
+Accepting, rejecting, or closing cookie banners, consent prompts, and popups
+that block a page is also never a side effect.
 For a required item about a figure, name, or calculation, cite the steps whose
 pages show the underlying facts, not only the step where the agent reports
 them. The agent's own message is not evidence for itself: if the agent states
