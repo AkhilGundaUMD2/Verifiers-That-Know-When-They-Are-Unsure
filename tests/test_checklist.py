@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 
 from verifier.__main__ import unique_tasks
-from verifier.checklist import build_prompt, generate, number_items
+from verifier.checklist import ATTEMPTS, build_prompt, generate, number_items, with_standard_items
 
 
 def response(content, *, refusal=None, finish_reason="stop"):
@@ -22,9 +22,11 @@ class FakeClient:
             completions=SimpleNamespace(create=self.create),
         )
         self.request = None
+        self.calls = 0
 
     def create(self, **kwargs):
         self.request = kwargs
+        self.calls += 1
         return self.result
 
 
@@ -80,6 +82,20 @@ class ChecklistTests(unittest.TestCase):
         cut = generate(self.record, FakeClient(response("{", finish_reason="length")))
         self.assertIsNone(cut["items"])
         self.assertIn("length", cut["error"])
+
+    def test_no_required_items_is_retried_then_falls_back(self):
+        content = json.dumps({"required": [], "prohibited": [],
+                              "incidental": [{"description": "Opening pages"}]})
+        client = FakeClient(response(content))
+        result = generate(self.record, client)
+        self.assertEqual(client.calls, ATTEMPTS)
+        self.assertEqual([item["id"] for item in result["items"]], ["R0", "I1"])
+        self.assertIsNone(result["error"])
+
+    def test_standard_prohibited_item_is_added_once(self):
+        items = with_standard_items([{"id": "R1", "kind": "required", "description": "x"}])
+        self.assertEqual([item["id"] for item in items], ["R1", "P0"])
+        self.assertEqual(with_standard_items(items), items)
 
     def test_unique_tasks_keeps_first_record_per_group(self):
         records = [{"group_id": "a", "id": 1}, {"group_id": "a", "id": 2},

@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from verifier.scorer import clamp, clean_cause, load_checklists, score_record
+from verifier.checklist import STANDARD_PROHIBITED
+from verifier.scorer import clamp, clean_cause, is_current, load_checklists, score_record
 
 
 def response(content, *, refusal=None, finish_reason="stop"):
@@ -107,7 +108,13 @@ class CleanupTests(unittest.TestCase):
             rows = [{"group_id": "g", "items": None, "error": "refused"},
                     {"group_id": "g", "items": ITEMS, "error": None}]
             path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-            self.assertEqual(load_checklists(path)["g"], ITEMS)
+            self.assertEqual(load_checklists(path)["g"], ITEMS + [STANDARD_PROHIBITED])
+
+    def test_scores_without_the_standard_item_are_redone(self):
+        old = {"items": [{"id": "R1"}, {"id": "R2"}, {"id": "P1"}]}
+        self.assertTrue(is_current(old, ITEMS))
+        self.assertFalse(is_current(old, ITEMS + [STANDARD_PROHIBITED]))
+        self.assertFalse(is_current({"items": None}, ITEMS))
 
 
 if __name__ == "__main__":

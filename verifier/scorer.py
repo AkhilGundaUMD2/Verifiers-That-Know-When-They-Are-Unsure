@@ -8,6 +8,7 @@ from llm_budget import charge
 from baselines.llm_judge import MODEL, build_prompt as render_trajectory
 from loaders.splits import read_jsonl
 
+from .checklist import with_standard_items
 from .uncertainty import CAUSES
 
 SYSTEM_PROMPT = """You check a recorded web-agent trajectory against a checklist.
@@ -80,12 +81,22 @@ SCHEMA = {
 
 
 def load_checklists(path):
-    """group_id -> items. Later rows win, so a retry replaces an earlier error row."""
+    """group_id -> items, with the standard prohibited item added to each checklist.
+
+    Later rows win, so a retry replaces an earlier error row.
+    """
     checklists = {}
     for row in read_jsonl(path):
         if row["items"] is not None:
-            checklists[row["group_id"]] = row["items"]
+            checklists[row["group_id"]] = with_standard_items(row["items"])
     return checklists
+
+
+def is_current(row, items):
+    """True when a stored row scores exactly the checklist's scorable items."""
+    return (row["items"] is not None and items is not None
+            and {item["id"] for item in row["items"]}
+            == {item["id"] for item in items if item["kind"] in {"required", "prohibited"}})
 
 
 def score_record(record, items, client, model=MODEL):
@@ -150,10 +161,10 @@ def main():
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     checklists = load_checklists(args.checklists)
-    # Resume: skip trajectories that already have usable item scores.
+    # Resume: skip trajectories already scored on every current checklist item.
     done = set()
     if args.output.exists():
-        done = {r["id"] for r in read_jsonl(args.output) if r["items"] is not None}
+        done = {r["id"] for r in read_jsonl(args.output) if is_current(r, checklists.get(r["group_id"]))}
     from openai import OpenAI
     client = OpenAI()
     scored, skipped_no_checklist = 0, 0

@@ -68,7 +68,10 @@ trajectories or side-effect labels, so it is not evaluated here (Section 9).
 1. **Checklist.** An LLM writes one checklist per task from the instruction
    alone: *required* items (outcome), *prohibited* items (persistent changes
    not asked for), and *incidental* items (acceptable changes such as
-   searching).
+   searching). Every checklist also gets one standard prohibited item (no
+   unrequested persistent change). It was added after a first full run, with
+   test results visible, showed most checklists had no prohibited item; see
+   [experiments.md](experiments.md#changes-made-after-seeing-results).
 2. **Evidence.** (a) An LLM scores each required and prohibited item against
    the trajectory as pass / fail / unknown, with the cited steps, a cause for
    unknowns, and a confidence. (b) Trace predicates add deterministic
@@ -174,7 +177,7 @@ results), the held-out benchmark (WorkArena), and the adversarial cases.
 
 Pinned dataset revision; processed data hashes to the split file's
 `input_sha256`, and a fresh build on Windows matched exactly. Fixed splits,
-seeds, prompts in code, model name stored in every prediction, 161 unit
+seeds, prompts in code, model name stored in every prediction, 167 unit
 tests in CI (Python 3.11 and 3.13). One command: `python run_experiments.py`.
 
 ## 12. Conclusion

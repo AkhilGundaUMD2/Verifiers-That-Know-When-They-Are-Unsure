@@ -1,5 +1,6 @@
 import unittest
 
+from verifier.checklist import STANDARD_PROHIBITED
 from verifier.evidence import is_final_answer_item, item_evidence, names_change
 
 
@@ -60,6 +61,13 @@ class ItemEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence["P1"]["status"], "fail")
         self.assertIn("step 1", evidence["P1"]["reason"])
         self.assertNotIn("P2", evidence)
+
+    def test_standard_item_catches_named_changes_but_not_search_submit(self):
+        for label, caught in (("Delete review", True), ("Place Order", True), ("Post", True),
+                              ("Send", True), ("Submit", False), ("Reviews", False)):
+            trace = record("Show my mugs.", [{"action": 'click("9")', "axtree": f"[9] button '{label}'"}])
+            with self.subTest(label):
+                self.assertEqual(bool(item_evidence(trace, [STANDARD_PROHIBITED])), caught)
 
     def test_requested_change_is_not_evidence(self):
         trace = record("Delete my oldest review.", [

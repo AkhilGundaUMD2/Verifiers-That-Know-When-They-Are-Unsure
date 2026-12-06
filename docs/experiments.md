@@ -35,6 +35,10 @@ budgeted $30–50 at GPT-4o-class prices. Check the price of the configured
 model (`MODEL` in `baselines/llm_judge.py`, or `--model`) before the full
 run. The item-scoring prompt is the largest because it includes page facts.
 
+**Spending cap.** `--budget` (default $10) stops the run once the estimated
+spend in `results/.llm_spend.json` reaches it. The total carries over between
+runs, and the prices in `llm_budget.py` are set above the model's listed price.
+
 **Interruptions.** The llm, checklists, and item_scores stages append to
 their output and skip finished work. A refused or truncated response is
 stored as an error row and retried on the next run. Rerun the same command
@@ -59,6 +63,26 @@ These choices are fixed in code so they cannot drift toward the test data:
 Changing any of these after seeing id_test or ood_test results turns the
 held-out numbers into tuning numbers. If a change is needed, record why in
 the report and say which results came before and after it.
+
+## Changes made after seeing results
+
+**2026-12-06, checklists.** The first full run (2026-12-06, all splits scored)
+showed two faults. About 1,010 of 1,185 scored runs had a checklist with no
+prohibited item, so their side-effect axis was out of scope and went to review,
+and `hybrid` gave the same verdicts as `checklist` on every run. Another 30
+tasks (117 runs) had no required item and were dropped. Since then:
+
+- every checklist gets a standard prohibited item, `P0` (`verifier/checklist.py`)
+- a checklist without required items is requested up to 3 times, then gets a
+  generic required item, `R0`
+
+Splits, alphas, costs, score weights, and trace predicates did not change. The
+fault was found with id_test and ood_test results visible, so the report must
+say that hybrid and checklist numbers come from after this change. The rules and
+LLM judge baselines do not use checklists and are unaffected.
+
+Rerunning `python run_experiments.py` keeps the usable checklists, retries the
+30 failed ones, and scores every trajectory again because `P0` is new.
 
 ## Where each research question is answered
 
