@@ -1,0 +1,200 @@
+"""Run the whole study end to end, stage by stage.
+
+    python run_experiments.py                  # everything, resuming finished work
+    python run_experiments.py --limit 20       # pilot: LLM stages on the first 20 records/tasks
+    python run_experiments.py --skip-llm       # only stages that need no API key
+    python run_experiments.py --only analysis  # rerun one stage (see STAGES)
+
+LLM stages call the OpenAI API with OPENAI_API_KEY, read from the
+environment or a .env file in the project root. Every LLM stage appends and
+resumes, so an interrupted run can simply be started again; nothing that
+finished is paid for twice. Each stage prints the command it runs.
+
+Outputs:
+  data/processed/        dataset and labels (gitignored)
+  data/checklists/       one LLM checklist per task
+  data/item-scores/      LLM scores per checklist item and trajectory
+  data/state-evidence/   trace predicates per trajectory
+  results/               predictions, scores, thresholds, analysis tables
+  results/figures/       PNG figures for the report and slides
+  results/SUMMARY.md     every analysis table in one file
+"""
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PY = sys.executable
+DATA = "data/processed/agentrewardbench.jsonl"
+LABELS = "data/processed/agentrewardbench.labels.jsonl"
+SPLITS = "data/splits/agentrewardbench.json"
+CHECKLISTS = "data/checklists/agentrewardbench.jsonl"
+ITEM_SCORES = "data/item-scores/agentrewardbench.jsonl"
+STATE = "data/state-evidence/agentrewardbench.jsonl"
+HF_REVISION = "b6d17e646009d6cb63d5dd7be78807b680693f61"
+ANNOTATIONS_URL = ("https://raw.githubusercontent.com/McGill-NLP/agent-reward-bench/"
+                   "05899fcfe52c925978944a23920373b7a9c63740/agent_reward_bench/data/annotations.csv")
+VARIANTS = ("hybrid", "checklist", "hybrid-untyped", "checklist-untyped")
+# Alphas match analysis.ablations.ALPHAS (the middle value of each axis).
+ALPHA_ARGS = ["--alpha", "outcome=0.10", "--alpha", "side_effect=0.02"]
+COST_ARGS = ["--cost", "outcome=10,1,0.25", "--cost", "side_effect=10,1,0.25"]
+
+
+def predictions(name):
+    return f"results/{name}_agentrewardbench.jsonl"
+
+
+def run(*args):
+    command = [PY, *map(str, args)]
+    print("\n$ " + " ".join(command), flush=True)
+    subprocess.run(command, cwd=ROOT, check=True)
+
+
+def load_dotenv():
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.strip().partition("=")
+        if sep and key and not key.startswith("#"):
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def stage_data(args):
+    raw = ROOT / "data/raw/agentrewardbench"
+    if not (raw / "cleaned").exists():
+        from huggingface_hub import snapshot_download
+        snapshot_download(repo_id="McGill-NLP/agent-reward-bench", repo_type="dataset",
+                          revision=HF_REVISION, local_dir=str(raw), allow_patterns=["cleaned/**/*.json"])
+    if not (raw / "annotations.csv").exists():
+        from urllib.request import urlretrieve
+        urlretrieve(ANNOTATIONS_URL, raw / "annotations.csv")
+    if not (ROOT / DATA).exists():
+        run("-m", "loaders", "agentrewardbench", "--root", raw, "--annotations", raw / "annotations.csv",
+            "--output", DATA, "--expected-count", "1302")
+    if not (ROOT / LABELS).exists() or (ROOT / LABELS).stat().st_size == 0:
+        run("-m", "baselines.labels", "--input", DATA, "--output", LABELS)
+
+
+def stage_rules(args):
+    run("-m", "baselines", "rules", "--input", DATA, "--output", predictions("rules"))
+
+
+def limit(args):
+    return ["--limit", args.limit] if args.limit else []
+
+
+def stage_llm(args):
+    run("-m", "baselines", "llm", "--input", DATA, "--output", predictions("llm"), "--resume",
+        "--model", args.model, *limit(args))
+
+
+def stage_checklists(args):
+    run("-m", "verifier", "--input", DATA, "--output", CHECKLISTS, "--model", args.model, *limit(args))
+
+
+def stage_item_scores(args):
+    run("-m", "verifier.scorer", "--input", DATA, "--checklists", CHECKLISTS, "--output", ITEM_SCORES,
+        "--model", args.model, *limit(args))
+
+
+def stage_assemble(args):
+    run("-m", "verifier.evidence", "--input", DATA, "--checklists", CHECKLISTS, "--output", STATE)
+    # One pass over the 30 GB dataset writes all four variants.
+    run("-m", "verifier.assemble", "--input", DATA, "--checklists", CHECKLISTS,
+        "--item-scores", ITEM_SCORES, "--state-evidence", STATE,
+        "--all-variants", "results/{variant}_agentrewardbench.jsonl")
+
+
+def available(names):
+    return [predictions(n) for n in names if (ROOT / predictions(n)).exists()]
+
+
+def stage_analysis(args):
+    main = available(("rules", "llm", "checklist", "hybrid"))
+    every = available(("rules", "llm") + VARIANTS)
+    for path in every:
+        run("-m", "baselines.score", "--records", LABELS, "--predictions", path, "--splits", SPLITS,
+            "--output", path.replace(".jsonl", ".scores.json"))
+    run("compare_outcomes.py", *main, "--records", LABELS, "--splits", SPLITS,
+        "--output", "results/baseline-comparison.json")
+    for name in ("rules", "llm", "hybrid"):
+        if (ROOT / predictions(name)).exists():
+            run("-m", "verifier.conformal", "--records", LABELS, "--predictions", predictions(name),
+                "--splits", SPLITS, *ALPHA_ARGS, "--output", f"results/conformal_{name}.json")
+            run("-m", "verifier.policy", "--records", LABELS, "--predictions", predictions(name),
+                "--splits", SPLITS, *COST_ARGS, "--output", f"results/policy_{name}.json")
+    shared = ["--records", LABELS, "--splits", SPLITS]
+    run("-m", "analysis.pareto", *main, *shared, "--output", "results/pareto.json")
+    run("-m", "analysis.ablations", *every, *shared, "--output", "results/ablations.json")
+    run("-m", "analysis.ood", *main, *shared, "--output", "results/ood.json")
+
+
+def stage_adversarial(args):
+    run("-m", "analysis.adversarial", "--output", "results/adversarial.json",
+        *([] if args.skip_llm else ["--with-llm", "--model", args.model]))
+
+
+def stage_figures(args):
+    run("-m", "analysis.plots", "--results", "results", "--output", "results/figures")
+
+
+def stage_summary(args):
+    sections = [("Risk vs. review trade-off", "results/pareto.md"),
+                ("Ablations", "results/ablations.md"),
+                ("Out-of-distribution boundary map", "results/ood.md"),
+                ("Adversarial cases", "results/adversarial.md")]
+    parts = ["# Experiment summary\n\nGenerated by `python run_experiments.py`. "
+             "Per-verifier scores are in `results/*.scores.json`; figures in `results/figures/`."]
+    for title, path in sections:
+        if (ROOT / path).exists():
+            parts.append(f"## {title}\n\n" + (ROOT / path).read_text(encoding="utf-8").strip())
+    (ROOT / "results/SUMMARY.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+    print("\nwrote results/SUMMARY.md")
+
+
+STAGES = {
+    "data": (stage_data, False), "rules": (stage_rules, False), "llm": (stage_llm, True),
+    "checklists": (stage_checklists, True), "item_scores": (stage_item_scores, True),
+    "assemble": (stage_assemble, False), "analysis": (stage_analysis, False),
+    "adversarial": (stage_adversarial, False), "figures": (stage_figures, False),
+    "summary": (stage_summary, False),
+}
+
+
+def main():
+    from baselines.llm_judge import MODEL
+    parser = argparse.ArgumentParser(description="Run the full verification study.")
+    parser.add_argument("--only", choices=list(STAGES), action="append", help="Run only these stages")
+    parser.add_argument("--start", choices=list(STAGES), help="Skip the stages before this one")
+    parser.add_argument("--skip-llm", action="store_true", help="Skip stages that call the API")
+    parser.add_argument("--limit", type=int, help="Pilot: cap each LLM stage at N records or tasks")
+    parser.add_argument("--model", default=MODEL)
+    args = parser.parse_args()
+    load_dotenv()
+    names = list(STAGES)
+    if args.start:
+        names = names[names.index(args.start):]
+    if args.only:
+        names = [n for n in names if n in args.only]
+    needs_llm = any(STAGES[n][1] for n in names) and not args.skip_llm
+    if needs_llm and not os.environ.get("OPENAI_API_KEY"):
+        sys.exit("OPENAI_API_KEY is not set (environment or .env). Use --skip-llm to run the rest.")
+    for name in names:
+        function, uses_llm = STAGES[name]
+        if uses_llm and args.skip_llm:
+            print(f"\n== skip {name} (needs the API)")
+            continue
+        needs_items = name == "assemble" and not (ROOT / ITEM_SCORES).exists()
+        needs_preds = name == "analysis" and not available(("rules",))
+        if needs_items or needs_preds:
+            print(f"\n== skip {name} (its inputs do not exist yet)")
+            continue
+        print(f"\n== {name}", flush=True)
+        function(args)
+
+
+if __name__ == "__main__":
+    main()
