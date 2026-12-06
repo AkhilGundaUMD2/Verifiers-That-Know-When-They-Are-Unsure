@@ -1,2 +1,4 @@
 huggingface_hub
 openai
+# Figures only (python -m analysis.plots); tests skip them without it.
+matplotlib
