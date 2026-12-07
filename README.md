@@ -22,6 +22,20 @@ tables to `results/SUMMARY.md` and figures to `results/figures/`. See
 [docs/experiments.md](docs/experiments.md) for stages, cost, and what is
 fixed in advance.
 
+## Results
+
+In-distribution test set, against human labels:
+
+| Verifier | Failed runs accepted | Good runs rejected | Side effects missed | Side-effect false alarms |
+|---|---|---|---|---|
+| Rules | 0% | 51% | 64% | 7% |
+| LLM judge | 7.2% | 36% | 55% | 4% |
+| Checklist | 2.3% | 56% | 52% | 2% |
+| Hybrid | 2.3% | 56% | 42% | 6% |
+
+See the [experiment report](docs/experiment-report.md) for the findings and
+limitations.
+
 ## Pipeline
 
 ```
@@ -56,7 +70,7 @@ trajectory ──► checklist (LLM, per task: required / prohibited / incidenta
 - [Review thresholds (conformal)](docs/review-thresholds.md)
 - [Cost-aware policy](docs/cost-aware-policy.md)
 - [Running the experiments](docs/experiments.md)
-- [Experiment report (draft)](docs/experiment-report.md)
+- [Experiment report](docs/experiment-report.md)
 - [Literature matrix](docs/literature_matrix.md)
 
 ## D1 — Minimum (Setup)
@@ -73,7 +87,7 @@ trajectory ──► checklist (LLM, per task: required / prohibited / incidenta
 - [x] Build single-LLM judge (GPT-6 Luna)
 - [x] Score verifiers against human labels
 - [x] Add unit tests for the baselines
-- [ ] Run baselines on the full AgentRewardBench data (rules done; LLM judge: `python run_experiments.py`)
+- [x] Run baselines on the full AgentRewardBench data
 
 ## D3 — Core Study
 
@@ -95,8 +109,8 @@ trajectory ──► checklist (LLM, per task: required / prohibited / incidenta
 - [x] Build ablations on uncertainty typing, state evidence, and cost-aware thresholds
 - [x] Build the map of where guarantees break on the OOD split
 - [x] Build adversarial test cases
-- [x] Draft experiment report
-- [ ] Run the full study and fill the report's results
+- [x] Write experiment report
+- [x] Run the full study and fill the report's results
 
 ## Comparing verifiers
 
