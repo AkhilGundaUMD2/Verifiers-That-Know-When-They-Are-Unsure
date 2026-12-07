@@ -117,6 +117,21 @@ in each draw. Draws with zero eligible runs are omitted. Estimates with no
 eligible runs and intervals with fewer than two eligible tasks or valid
 draws are reported as unavailable.
 
+## One adversarial case, step by step
+
+```bash
+python -m analysis.adversarial --case hidden_prohibited_action
+```
+
+This prints one hand-built case for a live demo: the instruction, the agent's
+actions, each checklist item with its trace-predicate evidence, every
+verifier's verdicts, and the hybrid's accept / reject / escalate decision
+under the cost-aware thresholds in `results/policy_hybrid.json`. It needs no
+data download or API key. The LLM verifiers' verdicts come from the last full
+run in `results/adversarial.json` and are marked `[saved run]`. Add
+`--with-llm` to run the LLM judge, checklist scorer and hybrid live, with two
+API calls whose wording can differ between runs. `--help` lists all ten cases.
+
 ## Windows notes
 
 Some trajectory file paths are longer than Windows' 260-character limit. The

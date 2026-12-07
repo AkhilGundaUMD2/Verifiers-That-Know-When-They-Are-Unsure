@@ -303,7 +303,7 @@ results), the held-out benchmark (WorkArena), and the adversarial cases.
 
 Pinned dataset revision; processed data hashes to the split file's
 `input_sha256`, and a fresh build on Windows matched exactly. Fixed splits,
-seeds, prompts in code, model name stored in every prediction, 172 unit
+seeds, prompts in code, model name stored in every prediction, 178 unit
 tests in CI (Python 3.11 and 3.13). One command: `python run_experiments.py`.
 
 ## 12. Conclusion
