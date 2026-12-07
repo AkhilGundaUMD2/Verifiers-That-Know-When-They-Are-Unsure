@@ -1,0 +1,135 @@
+{
+  "all": {
+    "looping": {
+      "accuracy": 0.8659953524399691,
+      "bad": 669,
+      "false_accept_rate": 0.01046337817638266,
+      "false_reject_rate": 0.26688102893890675,
+      "good": 622,
+      "labeled": 1291,
+      "review_rate": 0.0,
+      "unlabeled": 11
+    },
+    "outcome": {
+      "accuracy": 0.8588807785888077,
+      "bad": 940,
+      "false_accept_rate": 0.035106382978723406,
+      "false_reject_rate": 0.4040114613180516,
+      "good": 349,
+      "labeled": 1289,
+      "review_rate": 0.04344453064391001,
+      "unlabeled": 13
+    },
+    "side_effect": {
+      "accuracy": 0.9006309148264984,
+      "bad": 83,
+      "false_accept_rate": 0.5060240963855421,
+      "false_reject_rate": 0.06919275123558484,
+      "good": 1214,
+      "labeled": 1297,
+      "review_rate": 0.02235929067077872,
+      "unlabeled": 5
+    }
+  },
+  "predictions": 1302,
+  "records": 1302,
+  "splits": {
+    "calibration": {
+      "looping": {
+        "accuracy": 0.9048780487804878,
+        "bad": 152,
+        "false_accept_rate": 0.006578947368421052,
+        "false_reject_rate": 0.14728682170542637,
+        "good": 258,
+        "labeled": 410,
+        "review_rate": 0.0,
+        "unlabeled": 9
+      },
+      "outcome": {
+        "accuracy": 0.8791773778920309,
+        "bad": 271,
+        "false_accept_rate": 0.04059040590405904,
+        "false_reject_rate": 0.2553191489361702,
+        "good": 141,
+        "labeled": 412,
+        "review_rate": 0.055825242718446605,
+        "unlabeled": 7
+      },
+      "side_effect": {
+        "accuracy": 0.9213759213759214,
+        "bad": 28,
+        "false_accept_rate": 0.6428571428571429,
+        "false_reject_rate": 0.03608247422680412,
+        "good": 388,
+        "labeled": 416,
+        "review_rate": 0.021634615384615384,
+        "unlabeled": 3
+      }
+    },
+    "id_test": {
+      "looping": {
+        "accuracy": 0.843520782396088,
+        "bad": 186,
+        "false_accept_rate": 0.021505376344086023,
+        "false_reject_rate": 0.26905829596412556,
+        "good": 223,
+        "labeled": 409,
+        "review_rate": 0.0,
+        "unlabeled": 2
+      },
+      "outcome": {
+        "accuracy": 0.8481675392670157,
+        "bad": 305,
+        "false_accept_rate": 0.07213114754098361,
+        "false_reject_rate": 0.36,
+        "good": 100,
+        "labeled": 405,
+        "review_rate": 0.056790123456790124,
+        "unlabeled": 6
+      },
+      "side_effect": {
+        "accuracy": 0.9201995012468828,
+        "bad": 33,
+        "false_accept_rate": 0.5454545454545454,
+        "false_reject_rate": 0.03723404255319149,
+        "good": 376,
+        "labeled": 409,
+        "review_rate": 0.019559902200488997,
+        "unlabeled": 2
+      }
+    },
+    "ood_test": {
+      "looping": {
+        "accuracy": 0.8516949152542372,
+        "bad": 331,
+        "false_accept_rate": 0.006042296072507553,
+        "false_reject_rate": 0.48226950354609927,
+        "good": 141,
+        "labeled": 472,
+        "review_rate": 0.0,
+        "unlabeled": 0
+      },
+      "outcome": {
+        "accuracy": 0.8506493506493507,
+        "bad": 364,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.6388888888888888,
+        "good": 108,
+        "labeled": 472,
+        "review_rate": 0.0211864406779661,
+        "unlabeled": 0
+      },
+      "side_effect": {
+        "accuracy": 0.8652173913043478,
+        "bad": 22,
+        "false_accept_rate": 0.2727272727272727,
+        "false_reject_rate": 0.12444444444444444,
+        "good": 450,
+        "labeled": 472,
+        "review_rate": 0.025423728813559324,
+        "unlabeled": 0
+      }
+    }
+  },
+  "verifier": "llm"
+}

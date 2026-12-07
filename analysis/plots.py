@@ -81,12 +81,14 @@ def comparison(report, output, split="id_test"):
         return
     panels = [("outcome", "false_accept_rate", "False success rate (lower is better)"),
               ("side_effect", "false_accept_rate", "Missed side-effect rate (lower is better)"),
+              ("outcome", "false_reject_rate", "Good runs rejected (lower is better)"),
+              ("side_effect", "false_reject_rate", "Side-effect false alarms (lower is better)"),
               ("outcome", "review_rate", "Outcome review rate"),
               ("side_effect", "review_rate", "Side-effect review rate")]
-    fig, axes = plt.subplots(2, 2, figsize=(11, 1.4 + 0.55 * len(names) * 2), sharey=True)
+    fig, axes = plt.subplots(3, 2, figsize=(11, 1.4 + 0.55 * len(names) * 3), sharey=True)
     colors = [COLORS.get(n, "#6a4ce2") for n in names]
     for ax, (axis, metric, title) in zip(axes.flat, panels):
-        values = [reports[n]["splits"][split][axis][metric] for n in names]
+        values = [reports[n]["splits"][split][axis].get(metric) for n in names]
         _hbar_panel(ax, names, values, title, colors)
     fig.suptitle(f"Verifier comparison against human labels ({split})", x=0.01, ha="left",
                  color=TEXT, fontweight="bold")
@@ -144,7 +146,7 @@ def ood(report, output, verifier="hybrid"):
         if not rows:
             continue
         labels = [f"{r['slice']}\n({r['split']})" for r in rows]
-        fig, ax = plt.subplots(figsize=(max(7, 1.3 * len(rows)), 4.6))
+        fig, ax = plt.subplots(figsize=(max(7, 1.75 * len(rows)), 4.6))
         width = 0.3
         xs = range(len(rows))
         for offset, key, color, name in ((-width / 2 - 0.01, "base_risk", PAIR[1], "Risk if all accepted"),
@@ -154,10 +156,10 @@ def ood(report, output, verifier="hybrid"):
             for x, value in zip(xs, values):
                 ax.text(x + offset, value, f"{value:.2f}", ha="center", va="bottom", fontsize=9, color=TEXT)
         ax.axhline(result["alpha"], color=TEXT_2, linewidth=1, zorder=1)
-        ax.text(-0.72, result["alpha"], f"α = {result['alpha']}", ha="left", va="bottom",
+        ax.text(len(rows) - 0.27, result["alpha"], f"α = {result['alpha']}", ha="right", va="bottom",
                 color=TEXT_2, fontsize=9)
         ax.set_xticks(list(xs), labels)
-        ax.set_xlim(-0.75, len(rows) - 0.25)
+        ax.set_xlim(-0.5, len(rows) - 0.25)
         ax.grid(axis="x", visible=False)
         ax.set_ylabel("Risk (bad runs accepted, per task)")
         title = "Outcome" if axis == "outcome" else "Side effect"

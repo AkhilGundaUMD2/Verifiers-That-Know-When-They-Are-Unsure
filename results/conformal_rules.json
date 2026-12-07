@@ -1,0 +1,224 @@
+{
+  "axes": [
+    {
+      "alpha": 0.1,
+      "axis": "outcome",
+      "calibration_bad_runs": 271,
+      "calibration_tasks": 116,
+      "crc": {
+        "lambda": "inf",
+        "splits": {
+          "calibration": {
+            "review_rate": 1.0,
+            "risk": 0.0,
+            "runs": 412,
+            "tasks": 116
+          },
+          "id_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 405,
+            "tasks": 117
+          },
+          "ood_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 472,
+            "tasks": 118
+          }
+        }
+      },
+      "delta": 0.1,
+      "ltt": {
+        "lambda": "inf",
+        "splits": {
+          "calibration": {
+            "review_rate": 1.0,
+            "risk": 0.0,
+            "runs": 412,
+            "tasks": 116
+          },
+          "id_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 405,
+            "tasks": 117
+          },
+          "ood_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 472,
+            "tasks": 118
+          }
+        }
+      },
+      "resplit_check": {
+        "mean_review_rate": 1.0,
+        "mean_risk": 0.0,
+        "reps": 1000,
+        "risk_p95": 0.0,
+        "share_above_alpha": 0.0
+      },
+      "risk_curve": [
+        {
+          "lambda": "inf",
+          "risk": 0.0
+        },
+        {
+          "lambda": 0.5,
+          "risk": 0.2507183908045977
+        },
+        {
+          "lambda": 0.0,
+          "risk": 0.6573275862068966
+        }
+      ]
+    },
+    {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "calibration_bad_runs": 28,
+      "calibration_tasks": 116,
+      "crc": {
+        "lambda": "inf",
+        "splits": {
+          "calibration": {
+            "review_rate": 1.0,
+            "risk": 0.0,
+            "runs": 416,
+            "tasks": 116
+          },
+          "id_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 409,
+            "tasks": 117
+          },
+          "ood_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 472,
+            "tasks": 118
+          }
+        }
+      },
+      "delta": 0.1,
+      "ltt": {
+        "lambda": "inf",
+        "splits": {
+          "calibration": {
+            "review_rate": 1.0,
+            "risk": 0.0,
+            "runs": 416,
+            "tasks": 116
+          },
+          "id_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 409,
+            "tasks": 117
+          },
+          "ood_test": {
+            "review_rate": 1.0,
+            "review_rate_ci95": [
+              1.0,
+              1.0
+            ],
+            "risk": 0.0,
+            "risk_ci95": [
+              0.0,
+              0.0
+            ],
+            "runs": 472,
+            "tasks": 118
+          }
+        }
+      },
+      "resplit_check": {
+        "mean_review_rate": 1.0,
+        "mean_risk": 0.0,
+        "reps": 1000,
+        "risk_p95": 0.0,
+        "share_above_alpha": 0.0
+      },
+      "risk_curve": [
+        {
+          "lambda": "inf",
+          "risk": 0.0
+        },
+        {
+          "lambda": 1.0,
+          "risk": 0.05316091954022988
+        },
+        {
+          "lambda": 0.5,
+          "risk": 0.05603448275862069
+        },
+        {
+          "lambda": 0.0,
+          "risk": 0.07471264367816091
+        }
+      ]
+    }
+  ],
+  "predictions": "results/rules_agentrewardbench.jsonl",
+  "verifier": [
+    "rules"
+  ]
+}

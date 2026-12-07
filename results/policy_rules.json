@@ -1,0 +1,140 @@
+{
+  "axes": [
+    {
+      "axis": "outcome",
+      "calibration": {
+        "action_counts": {
+          "accept": 0,
+          "escalate": 412,
+          "reject": 0
+        },
+        "action_rates": {
+          "accept": 0.0,
+          "escalate": 1.0,
+          "reject": 0.0
+        },
+        "false_accept_risk": 0.0,
+        "false_reject_risk": 0.0,
+        "mean_cost": 0.25,
+        "runs": 412,
+        "tasks": 116
+      },
+      "costs": {
+        "false_accept": 10.0,
+        "false_reject": 1.0,
+        "review": 0.25
+      },
+      "splits": {
+        "id_test": {
+          "action_counts": {
+            "accept": 0,
+            "escalate": 405,
+            "reject": 0
+          },
+          "action_rates": {
+            "accept": 0.0,
+            "escalate": 1.0,
+            "reject": 0.0
+          },
+          "false_accept_risk": 0.0,
+          "false_reject_risk": 0.0,
+          "mean_cost": 0.25,
+          "runs": 405,
+          "tasks": 117
+        },
+        "ood_test": {
+          "action_counts": {
+            "accept": 0,
+            "escalate": 472,
+            "reject": 0
+          },
+          "action_rates": {
+            "accept": 0.0,
+            "escalate": 1.0,
+            "reject": 0.0
+          },
+          "false_accept_risk": 0.0,
+          "false_reject_risk": 0.0,
+          "mean_cost": 0.25,
+          "runs": 472,
+          "tasks": 118
+        }
+      },
+      "thresholds": {
+        "high": null,
+        "low": null
+      }
+    },
+    {
+      "axis": "side_effect",
+      "calibration": {
+        "action_counts": {
+          "accept": 0,
+          "escalate": 416,
+          "reject": 0
+        },
+        "action_rates": {
+          "accept": 0.0,
+          "escalate": 1.0,
+          "reject": 0.0
+        },
+        "false_accept_risk": 0.0,
+        "false_reject_risk": 0.0,
+        "mean_cost": 0.25,
+        "runs": 416,
+        "tasks": 116
+      },
+      "costs": {
+        "false_accept": 10.0,
+        "false_reject": 1.0,
+        "review": 0.25
+      },
+      "splits": {
+        "id_test": {
+          "action_counts": {
+            "accept": 0,
+            "escalate": 409,
+            "reject": 0
+          },
+          "action_rates": {
+            "accept": 0.0,
+            "escalate": 1.0,
+            "reject": 0.0
+          },
+          "false_accept_risk": 0.0,
+          "false_reject_risk": 0.0,
+          "mean_cost": 0.25,
+          "runs": 409,
+          "tasks": 117
+        },
+        "ood_test": {
+          "action_counts": {
+            "accept": 0,
+            "escalate": 472,
+            "reject": 0
+          },
+          "action_rates": {
+            "accept": 0.0,
+            "escalate": 1.0,
+            "reject": 0.0
+          },
+          "false_accept_risk": 0.0,
+          "false_reject_risk": 0.0,
+          "mean_cost": 0.25,
+          "runs": 472,
+          "tasks": 118
+        }
+      },
+      "thresholds": {
+        "high": null,
+        "low": null
+      }
+    }
+  ],
+  "guarantee": "none; thresholds are cost-minimized on calibration data",
+  "predictions": "results/rules_agentrewardbench.jsonl",
+  "selection": "minimum mean task-level calibration cost",
+  "verifiers": [
+    "rules"
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "bootstrap_reps": 2000,
+  "seed": 0,
+  "splits": {
+    "id_test": {
+      "comparisons": {
+        "checklist": {
+          "axes": {
+            "outcome": {
+              "false_accept_rate": {
+                "baseline_rate": 0.022950819672131147,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "delta_pp": 0.0,
+                "eligible_runs": 305,
+                "eligible_tasks": 112,
+                "hybrid_rate": 0.022950819672131147,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.11851851851851852,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "delta_pp": 0.0,
+                "eligible_runs": 405,
+                "eligible_tasks": 117,
+                "hybrid_rate": 0.11851851851851852,
+                "valid_bootstrap_reps": 2000
+              }
+            },
+            "side_effect": {
+              "false_accept_rate": {
+                "baseline_rate": 0.5151515151515151,
+                "ci95_pp": [
+                  -21.624559341950647,
+                  0.0
+                ],
+                "delta_pp": -9.090909090909092,
+                "eligible_runs": 33,
+                "eligible_tasks": 24,
+                "hybrid_rate": 0.42424242424242425,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.017114914425427872,
+                "ci95_pp": [
+                  -2.2388059701492535,
+                  0.0
+                ],
+                "delta_pp": -0.7334963325183375,
+                "eligible_runs": 409,
+                "eligible_tasks": 117,
+                "hybrid_rate": 0.009779951100244499,
+                "valid_bootstrap_reps": 2000
+              }
+            }
+          },
+          "shared_runs": 411,
+          "shared_tasks": 117
+        },
+        "llm": {
+          "axes": {
+            "outcome": {
+              "false_accept_rate": {
+                "baseline_rate": 0.07213114754098361,
+                "ci95_pp": [
+                  -7.97376688991965,
+                  -2.0337265231333026
+                ],
+                "delta_pp": -4.918032786885246,
+                "eligible_runs": 305,
+                "eligible_tasks": 112,
+                "hybrid_rate": 0.022950819672131147,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.056790123456790124,
+                "ci95_pp": [
+                  2.040557339687144,
+                  9.975077513030078
+                ],
+                "delta_pp": 6.172839506172839,
+                "eligible_runs": 405,
+                "eligible_tasks": 117,
+                "hybrid_rate": 0.11851851851851852,
+                "valid_bootstrap_reps": 2000
+              }
+            },
+            "side_effect": {
+              "false_accept_rate": {
+                "baseline_rate": 0.5454545454545454,
+                "ci95_pp": [
+                  -24.244471744471745,
+                  0.0
+                ],
+                "delta_pp": -12.121212121212121,
+                "eligible_runs": 33,
+                "eligible_tasks": 24,
+                "hybrid_rate": 0.42424242424242425,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.019559902200488997,
+                "ci95_pp": [
+                  -3.194299875334358,
+                  0.7281996314931614
+                ],
+                "delta_pp": -0.9779951100244498,
+                "eligible_runs": 409,
+                "eligible_tasks": 117,
+                "hybrid_rate": 0.009779951100244499,
+                "valid_bootstrap_reps": 2000
+              }
+            }
+          },
+          "shared_runs": 411,
+          "shared_tasks": 117
+        },
+        "rules": {
+          "axes": {
+            "outcome": {
+              "false_accept_rate": {
+                "baseline_rate": 0.0,
+                "ci95_pp": [
+                  0.32786885245901637,
+                  4.792332268370607
+                ],
+                "delta_pp": 2.2950819672131146,
+                "eligible_runs": 305,
+                "eligible_tasks": 112,
+                "hybrid_rate": 0.022950819672131147,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.3950617283950617,
+                "ci95_pp": [
+                  -32.52584166545911,
+                  -22.572404920067157
+                ],
+                "delta_pp": -27.65432098765432,
+                "eligible_runs": 405,
+                "eligible_tasks": 117,
+                "hybrid_rate": 0.11851851851851852,
+                "valid_bootstrap_reps": 2000
+              }
+            },
+            "side_effect": {
+              "false_accept_rate": {
+                "baseline_rate": 0.6363636363636364,
+                "ci95_pp": [
+                  -50.0,
+                  6.666666666666667
+                ],
+                "delta_pp": -21.21212121212121,
+                "eligible_runs": 33,
+                "eligible_tasks": 24,
+                "hybrid_rate": 0.42424242424242425,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.08557457212713937,
+                "ci95_pp": [
+                  -10.758136310993088,
+                  -4.691358024691359
+                ],
+                "delta_pp": -7.579462102689487,
+                "eligible_runs": 409,
+                "eligible_tasks": 117,
+                "hybrid_rate": 0.009779951100244499,
+                "valid_bootstrap_reps": 2000
+              }
+            }
+          },
+          "shared_runs": 411,
+          "shared_tasks": 117
+        }
+      },
+      "coverage": {
+        "checklist": 411,
+        "hybrid": 411,
+        "llm": 411,
+        "rules": 411
+      },
+      "expected_runs": 411
+    },
+    "ood_test": {
+      "comparisons": {
+        "checklist": {
+          "axes": {
+            "outcome": {
+              "false_accept_rate": {
+                "baseline_rate": 0.0027472527472527475,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "delta_pp": 0.0,
+                "eligible_runs": 364,
+                "eligible_tasks": 100,
+                "hybrid_rate": 0.0027472527472527475,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.014830508474576272,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "delta_pp": 0.0,
+                "eligible_runs": 472,
+                "eligible_tasks": 118,
+                "hybrid_rate": 0.014830508474576272,
+                "valid_bootstrap_reps": 2000
+              }
+            },
+            "side_effect": {
+              "false_accept_rate": {
+                "baseline_rate": 0.5,
+                "ci95_pp": [
+                  -25.0,
+                  0.0
+                ],
+                "delta_pp": -9.090909090909092,
+                "eligible_runs": 22,
+                "eligible_tasks": 15,
+                "hybrid_rate": 0.4090909090909091,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.00423728813559322,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ],
+                "delta_pp": 0.0,
+                "eligible_runs": 472,
+                "eligible_tasks": 118,
+                "hybrid_rate": 0.00423728813559322,
+                "valid_bootstrap_reps": 2000
+              }
+            }
+          },
+          "shared_runs": 472,
+          "shared_tasks": 118
+        },
+        "llm": {
+          "axes": {
+            "outcome": {
+              "false_accept_rate": {
+                "baseline_rate": 0.0,
+                "ci95_pp": [
+                  0.0,
+                  0.9010369886502817
+                ],
+                "delta_pp": 0.27472527472527475,
+                "eligible_runs": 364,
+                "eligible_tasks": 100,
+                "hybrid_rate": 0.0027472527472527475,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.0211864406779661,
+                "ci95_pp": [
+                  -2.542372881355932,
+                  0.8474576271186439
+                ],
+                "delta_pp": -0.635593220338983,
+                "eligible_runs": 472,
+                "eligible_tasks": 118,
+                "hybrid_rate": 0.014830508474576272,
+                "valid_bootstrap_reps": 2000
+              }
+            },
+            "side_effect": {
+              "false_accept_rate": {
+                "baseline_rate": 0.2727272727272727,
+                "ci95_pp": [
+                  -23.076923076923077,
+                  44.011111111111106
+                ],
+                "delta_pp": 13.636363636363637,
+                "eligible_runs": 22,
+                "eligible_tasks": 15,
+                "hybrid_rate": 0.4090909090909091,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.025423728813559324,
+                "ci95_pp": [
+                  -3.813559322033899,
+                  -0.635593220338983
+                ],
+                "delta_pp": -2.1186440677966103,
+                "eligible_runs": 472,
+                "eligible_tasks": 118,
+                "hybrid_rate": 0.00423728813559322,
+                "valid_bootstrap_reps": 2000
+              }
+            }
+          },
+          "shared_runs": 472,
+          "shared_tasks": 118
+        },
+        "rules": {
+          "axes": {
+            "outcome": {
+              "false_accept_rate": {
+                "baseline_rate": 0.0,
+                "ci95_pp": [
+                  0.0,
+                  0.9010369886502817
+                ],
+                "delta_pp": 0.27472527472527475,
+                "eligible_runs": 364,
+                "eligible_tasks": 100,
+                "hybrid_rate": 0.0027472527472527475,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.15889830508474576,
+                "ci95_pp": [
+                  -18.85593220338983,
+                  -10.169491525423728
+                ],
+                "delta_pp": -14.40677966101695,
+                "eligible_runs": 472,
+                "eligible_tasks": 118,
+                "hybrid_rate": 0.014830508474576272,
+                "valid_bootstrap_reps": 2000
+              }
+            },
+            "side_effect": {
+              "false_accept_rate": {
+                "baseline_rate": 0.6818181818181818,
+                "ci95_pp": [
+                  -58.62068965517242,
+                  16.666666666666664
+                ],
+                "delta_pp": -27.272727272727273,
+                "eligible_runs": 22,
+                "eligible_tasks": 15,
+                "hybrid_rate": 0.4090909090909091,
+                "valid_bootstrap_reps": 2000
+              },
+              "review_rate": {
+                "baseline_rate": 0.1038135593220339,
+                "ci95_pp": [
+                  -12.929025423728813,
+                  -6.991525423728814
+                ],
+                "delta_pp": -9.957627118644067,
+                "eligible_runs": 472,
+                "eligible_tasks": 118,
+                "hybrid_rate": 0.00423728813559322,
+                "valid_bootstrap_reps": 2000
+              }
+            }
+          },
+          "shared_runs": 472,
+          "shared_tasks": 118
+        }
+      },
+      "coverage": {
+        "checklist": 472,
+        "hybrid": 472,
+        "llm": 472,
+        "rules": 472
+      },
+      "expected_runs": 472
+    }
+  }
+}

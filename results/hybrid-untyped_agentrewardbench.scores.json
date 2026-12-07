@@ -1,0 +1,183 @@
+{
+  "all": {
+    "looping": {
+      "accuracy": 0.7513555383423702,
+      "bad": 669,
+      "false_accept_rate": 0.40508221225710017,
+      "false_reject_rate": 0.08038585209003216,
+      "good": 622,
+      "labeled": 1291,
+      "review_rate": 0.0,
+      "unlabeled": 11
+    },
+    "outcome": {
+      "accuracy": 0.8071487946799667,
+      "bad": 940,
+      "false_accept_rate": 0.014893617021276596,
+      "false_reject_rate": 0.6246418338108882,
+      "good": 349,
+      "labeled": 1289,
+      "review_by_type": {
+        "untyped": {
+          "bad": 40,
+          "count": 86
+        }
+      },
+      "review_rate": 0.06671838634600466,
+      "unlabeled": 13
+    },
+    "side_effect": {
+      "accuracy": 0.8832684824902723,
+      "bad": 83,
+      "false_accept_rate": 0.4819277108433735,
+      "false_reject_rate": 0.09060955518945635,
+      "good": 1214,
+      "labeled": 1297,
+      "review_by_type": {
+        "untyped": {
+          "bad": 2,
+          "count": 12
+        }
+      },
+      "review_rate": 0.009252120277563608,
+      "unlabeled": 5
+    }
+  },
+  "predictions": 1302,
+  "records": 1302,
+  "splits": {
+    "calibration": {
+      "looping": {
+        "accuracy": 0.7902439024390244,
+        "bad": 152,
+        "false_accept_rate": 0.5,
+        "false_reject_rate": 0.03875968992248062,
+        "good": 258,
+        "labeled": 410,
+        "review_rate": 0.0,
+        "unlabeled": 9
+      },
+      "outcome": {
+        "accuracy": 0.7926509186351706,
+        "bad": 271,
+        "false_accept_rate": 0.02214022140221402,
+        "false_reject_rate": 0.5177304964539007,
+        "good": 141,
+        "labeled": 412,
+        "review_by_type": {
+          "untyped": {
+            "bad": 14,
+            "count": 31
+          }
+        },
+        "review_rate": 0.07524271844660194,
+        "unlabeled": 7
+      },
+      "side_effect": {
+        "accuracy": 0.9024390243902439,
+        "bad": 28,
+        "false_accept_rate": 0.6071428571428571,
+        "false_reject_rate": 0.059278350515463915,
+        "good": 388,
+        "labeled": 416,
+        "review_by_type": {
+          "untyped": {
+            "bad": 1,
+            "count": 6
+          }
+        },
+        "review_rate": 0.014423076923076924,
+        "unlabeled": 3
+      }
+    },
+    "id_test": {
+      "looping": {
+        "accuracy": 0.7090464547677262,
+        "bad": 186,
+        "false_accept_rate": 0.5161290322580645,
+        "false_reject_rate": 0.1031390134529148,
+        "good": 223,
+        "labeled": 409,
+        "review_rate": 0.0,
+        "unlabeled": 2
+      },
+      "outcome": {
+        "accuracy": 0.8235294117647058,
+        "bad": 305,
+        "false_accept_rate": 0.022950819672131147,
+        "false_reject_rate": 0.56,
+        "good": 100,
+        "labeled": 405,
+        "review_by_type": {
+          "untyped": {
+            "bad": 24,
+            "count": 48
+          }
+        },
+        "review_rate": 0.11851851851851852,
+        "unlabeled": 6
+      },
+      "side_effect": {
+        "accuracy": 0.908641975308642,
+        "bad": 33,
+        "false_accept_rate": 0.42424242424242425,
+        "false_reject_rate": 0.061170212765957445,
+        "good": 376,
+        "labeled": 409,
+        "review_by_type": {
+          "untyped": {
+            "bad": 1,
+            "count": 4
+          }
+        },
+        "review_rate": 0.009779951100244499,
+        "unlabeled": 2
+      }
+    },
+    "ood_test": {
+      "looping": {
+        "accuracy": 0.7542372881355932,
+        "bad": 331,
+        "false_accept_rate": 0.2990936555891239,
+        "false_reject_rate": 0.12056737588652482,
+        "good": 141,
+        "labeled": 472,
+        "review_rate": 0.0,
+        "unlabeled": 0
+      },
+      "outcome": {
+        "accuracy": 0.8064516129032258,
+        "bad": 364,
+        "false_accept_rate": 0.0027472527472527475,
+        "false_reject_rate": 0.8240740740740741,
+        "good": 108,
+        "labeled": 472,
+        "review_by_type": {
+          "untyped": {
+            "bad": 2,
+            "count": 7
+          }
+        },
+        "review_rate": 0.014830508474576272,
+        "unlabeled": 0
+      },
+      "side_effect": {
+        "accuracy": 0.8446808510638298,
+        "bad": 22,
+        "false_accept_rate": 0.4090909090909091,
+        "false_reject_rate": 0.14222222222222222,
+        "good": 450,
+        "labeled": 472,
+        "review_by_type": {
+          "untyped": {
+            "bad": 0,
+            "count": 2
+          }
+        },
+        "review_rate": 0.00423728813559322,
+        "unlabeled": 0
+      }
+    }
+  },
+  "verifier": "hybrid-untyped"
+}
