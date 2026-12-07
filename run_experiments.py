@@ -128,6 +128,7 @@ def stage_analysis(args):
             run("-m", "verifier.policy", "--records", LABELS, "--predictions", predictions(name),
                 "--splits", SPLITS, *COST_ARGS, "--output", f"results/policy_{name}.json")
     shared = ["--records", LABELS, "--splits", SPLITS]
+    run("-m", "analysis.paired", *main, *shared, "--output", "results/paired-comparison.json")
     run("-m", "analysis.pareto", *main, *shared, "--output", "results/pareto.json")
     run("-m", "analysis.ablations", *every, *shared, "--output", "results/ablations.json")
     run("-m", "analysis.ood", *main, *shared, "--output", "results/ood.json")
@@ -143,7 +144,8 @@ def stage_figures(args):
 
 
 def stage_summary(args):
-    sections = [("Risk vs. review trade-off", "results/pareto.md"),
+    sections = [("Paired verifier comparison", "results/paired-comparison.md"),
+                ("Risk vs. review trade-off", "results/pareto.md"),
                 ("Ablations", "results/ablations.md"),
                 ("Out-of-distribution boundary map", "results/ood.md"),
                 ("Adversarial cases", "results/adversarial.md")]

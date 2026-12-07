@@ -94,11 +94,28 @@ Rerunning `python run_experiments.py` keeps the usable checklists, retries the
 
 | Question | Evidence |
 |---|---|
-| RQ1: does two-axis verification reduce false success? | `results/baseline-comparison.json` (false accept rate on outcome) and `results/pareto.md` |
+| RQ1: does two-axis verification reduce false success? | `results/paired-comparison.md` (hybrid vs. each baseline on shared runs), `results/baseline-comparison.json`, and `results/pareto.md` |
 | RQ2: does typed uncertainty reduce missed side effects and needless escalation? | `results/ablations.md` (`hybrid` vs `hybrid-untyped`) and `review_by_type` in `results/hybrid_agentrewardbench.scores.json` |
 | RQ3: does cost-aware calibration improve the review trade-off? | `results/ablations.md` cost table (cost-aware vs accept-only vs CRC) and `results/policy_*.json` |
 | RQ4: where do guarantees break under shift? | `results/ood.md` and `results/figures/ood_*.png` |
 | Robustness | `results/adversarial.md` |
+
+## Paired baseline comparison
+
+With saved predictions and labels, run `python run_experiments.py --only analysis --only summary`.
+The paired comparison writes `results/paired-comparison.json` and a Markdown
+table that is included in `results/SUMMARY.md`. It lists prediction coverage
+against the split assignment and compares hybrid with rules, the LLM judge,
+and checklist on their pairwise shared trajectories in each held-out split.
+
+Changes are hybrid minus baseline, in percentage points. False success and
+missed side effects use shared runs with a bad human label on the relevant
+axis. Review uses all shared runs with a known human label on that axis.
+The 95% percentile intervals use 2,000 bootstrap draws of whole tasks
+with replacement and seed 0. Both verifiers use the same sampled trajectories
+in each draw. Draws with zero eligible runs are omitted. Estimates with no
+eligible runs and intervals with fewer than two eligible tasks or valid
+draws are reported as unavailable.
 
 ## Windows notes
 

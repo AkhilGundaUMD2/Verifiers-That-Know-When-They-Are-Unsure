@@ -112,8 +112,9 @@ The rule checker can never confirm success, so it never falsely accepts, but
 it rejects half of the good runs and misses about two thirds of side effects.
 
 **[TBD: full table for rules / llm / checklist / hybrid from
-`results/baseline-comparison.json`; Figure `comparison.png`; Figure
-`pareto_outcome.png`.]**
+`results/baseline-comparison.json`; paired differences and confidence
+intervals on shared trajectories from `results/paired-comparison.md`;
+Figure `comparison.png`; Figure `pareto_outcome.png`.]**
 
 ## 6. Results: typed uncertainty (RQ2)
 
