@@ -29,8 +29,10 @@ Intervals are 95% task-bootstrap intervals.
   0.703 [0.597, 0.796]; vote 0.574; GPT-4o 0.591; Claude 0.586.
 - Success ECE: LLM judge 0.134 → 0.066 after isotonic recalibration fitted on
   the calibration split; checklist 0.145 → 0.061; vote 0.119 → 0.068.
-- Confidence → correctness AUROC is exactly 0.500 for every yes/no judge
-  (no graded score); 0.855 for our LLM judge's stated confidence (success).
+- Confidence → correctness AUROC is 0.500 for the yes/no judges with no graded
+  score (GPT-4o, functional); Claude 3.7's 7 unknown verdicts give it a third
+  score value, so it gets 0.514 / 0.498 (id success / side effect) and 0.518 /
+  0.498 (ood) (`calibration.md`); 0.855 for our LLM judge's stated confidence (success).
 
 ## Review budgets (`results/budgets.md`, budget 20%)
 
@@ -70,3 +72,11 @@ risk exceeds alpha; "cov" = mean share of runs auto-accepted)
 
 - 146 of 1,302 runs receive an uncertainty type; all 146 are "epistemic".
 - Typed and untyped variants give identical outcome thresholds and risks.
+
+## Verdict trade-off on id_test (recomputed 2026-12-12 from the prediction files)
+
+Source: `results/{checklist,hybrid,llm}_agentrewardbench.jsonl` with the expert labels and the
+split file; a run is "accepted" when its outcome verdict is pass and "rejected" when it is fail.
+
+- Failed runs accepted (of 305): checklist 2.3%, hybrid 2.3%, LLM judge 7.2%.
+- Good runs rejected (of 100): checklist 56.0%, hybrid 56.0%, LLM judge 36.0%.

@@ -55,8 +55,8 @@ wang2026leash               2610.22280
 # Conformal prediction and risk control
 angelopoulos2024crc         2208.02814  International Conference on Learning Representations (ICLR) 2024
 angelopoulos2021gentle      2107.07511
-angelopoulos2021ltt         2110.01052
-bates2021rcps               2101.02703
+angelopoulos2021ltt         2110.01052  The Annals of Applied Statistics 2025
+bates2021rcps               2101.02703  Journal of the ACM 2021
 jung2025trust               2407.18370  International Conference on Learning Representations (ICLR) 2025
 dunn2018hierarchical        1809.07441
 opoku2026toolchaincrc       2606.18467
