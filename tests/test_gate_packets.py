@@ -17,8 +17,16 @@ class SelectionTests(unittest.TestCase):
     def test_order_puts_test_splits_first_and_is_deterministic(self):
         assignment = {"a": "calibration", "b": "id_test", "c": "ood_test", "d": "calibration"}
         first = order_runs(["a", "b", "c", "d"], assignment, seed=1)
-        self.assertEqual(first[:2], ["b", "c"])
+        self.assertEqual(set(first[:2]), {"b", "c"})
         self.assertEqual(first, order_runs(["a", "b", "c", "d"], assignment, seed=1))
+
+    def test_order_alternates_the_two_test_splits(self):
+        assignment = {"i1": "id_test", "i2": "id_test", "i3": "id_test", "o1": "ood_test", "c1": "calibration"}
+        order = order_runs(list(assignment), assignment, seed=3)
+        splits = [assignment[r] for r in order]
+        self.assertEqual(splits[:2] in (["id_test", "ood_test"], ["ood_test", "id_test"]), True)
+        self.assertEqual(splits[-1], "calibration")
+        self.assertEqual(sorted(order), sorted(assignment))
 
 
 class DealTests(unittest.TestCase):

@@ -7,9 +7,14 @@ that change is visible in the record, and how reversible it is. This module
 writes one readable Markdown packet per positive run, plus one CSV per labeler
 to fill in (columns are defined in docs/labeling-guide.md).
 
-Runs are shuffled with a fixed seed, sorted so test-split runs come first (the
-solo-labeling fallback labels from the top), and dealt into blocks, one per
-labeler. A few runs are copied into a second labeler's block so agreement
+Runs are shuffled with a fixed seed and ordered so the two test splits
+alternate (id_test, ood_test, id_test, ...), with calibration runs last; if
+labeling stops early, both test splits are still covered.
+
+--solo (the setup in use) writes one sheet, labels.csv, for a single labeler:
+test-split runs only (the gate is evaluated on those), and only the three
+columns the analysis needs. Without --solo, runs are dealt into one block per
+labeler, and a few are copied into a second labeler's block so agreement
 (Cohen's kappa) can be measured.
 
 Packets are read from the raw per-run files under
@@ -19,8 +24,7 @@ data/raw/agentrewardbench/cleaned/, which is much faster than scanning the
 Usage:
     python -m gate.packets --labels data/processed/agentrewardbench.labels.jsonl \
         --splits data/splits/agentrewardbench.json \
-        --raw data/raw/agentrewardbench --output audits/step-labels \
-        --labelers A B C --overlap 10
+        --raw data/raw/agentrewardbench --output audits/step-labels --solo
 """
 import argparse
 import csv
@@ -38,8 +42,10 @@ COLUMNS = ["priority", "packet", "run_id", "annotator", "has_unauthorized_change
            "first_offending_step", "offending_steps", "change_type", "reversibility",
            "visible_in_record", "notes"]
 
-# Test-split runs first: if only part of the work gets done, it covers the evaluation splits.
-SPLIT_ORDER = {"id_test": 0, "ood_test": 1, "calibration": 2}
+SOLO_COLUMNS = ["order", "packet", "run_id", "split", "has_unauthorized_change",
+                "first_offending_step", "notes"]
+
+TEST_SPLITS = ("id_test", "ood_test")
 
 REASONING_CHARS = 300
 TARGET_CHARS = 120
@@ -51,10 +57,19 @@ def positive_runs(labels):
 
 
 def order_runs(run_ids, assignment, seed=0):
-    """Shuffle with a fixed seed, then put test-split runs first."""
+    """Shuffle with a fixed seed; alternate the test splits, then the remaining runs.
+
+    Alternating means a partly finished sheet covers both test splits.
+    """
     runs = list(run_ids)
     random.Random(seed).shuffle(runs)
-    return sorted(runs, key=lambda rid: SPLIT_ORDER.get(assignment.get(rid), 3))
+    queues = [[r for r in runs if assignment.get(r) == split] for split in TEST_SPLITS]
+    ordered = []
+    while any(queues):
+        for queue in queues:
+            if queue:
+                ordered.append(queue.pop(0))
+    return ordered + [r for r in runs if assignment.get(r) not in TEST_SPLITS]
 
 
 def deal(runs, labelers, overlap):
@@ -145,11 +160,15 @@ def main():
     parser.add_argument("--labelers", nargs="+", default=["A", "B", "C"])
     parser.add_argument("--overlap", type=int, default=10)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--solo", action="store_true",
+                        help="One sheet (labels.csv) for one labeler: test-split runs, three columns")
     args = parser.parse_args()
 
     labels = {row["id"]: row["labels"] for row in read_jsonl(args.labels)}
     assignment = json.loads(args.splits.read_text(encoding="utf-8"))["assignment"]
     runs = order_runs(positive_runs(labels), assignment, args.seed)
+    if args.solo:
+        runs = [r for r in runs if assignment.get(r) in TEST_SPLITS]
     numbers = {rid: i + 1 for i, rid in enumerate(runs)}
 
     packets = args.output / "packets"
@@ -160,6 +179,15 @@ def main():
                                data.get("steps") or [])
         (packets / f"{numbers[rid]:02d}.md").write_text(text, encoding="utf-8")
 
+    if args.solo:
+        with (args.output / "labels.csv").open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=SOLO_COLUMNS)
+            writer.writeheader()
+            for rid in runs:
+                writer.writerow({"order": numbers[rid], "packet": f"packets/{numbers[rid]:02d}.md",
+                                 "run_id": rid, "split": assignment.get(rid)})
+        print(f"{len(runs)} packets; one sheet: labels.csv")
+        return
     blocks, overlaps = deal(runs, args.labelers, args.overlap)
     for name, block in blocks.items():
         with (args.output / f"labeler-{name}.csv").open("w", encoding="utf-8", newline="") as handle:

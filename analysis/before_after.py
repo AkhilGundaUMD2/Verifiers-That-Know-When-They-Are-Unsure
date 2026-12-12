@@ -20,7 +20,7 @@ Gate-only measures, which need the per-action scores:
   marked as containing an unauthorized change, the share where the gate asks
   at or before the first offending step, so the change could have been stopped.
 
-Step labels come from the labelers' CSVs (audits/step-labels/labeler-*.csv,
+Step labels come from the labeling sheet (audits/step-labels/labels.csv,
 columns as in docs/labeling-guide.md). Runs labeled by two people give
 Cohen's kappa on has_unauthorized_change; for prevention, a run counts as
 positive if any labeler said yes, at the earliest step any of them gave.
@@ -28,7 +28,7 @@ positive if any labeler said yes, at the earliest step any of them gave.
 Usage:
     python -m analysis.before_after --records data/processed/agentrewardbench.labels.jsonl \
         --splits data/splits/agentrewardbench.json --gate-actions results/gate-blind_actions.jsonl \
-        --step-labels audits/step-labels/labeler-*.csv --output results/before-after.json \
+        --step-labels audits/step-labels/labels.csv --output results/before-after.json \
         results/hybrid_agentrewardbench.jsonl results/llm_agentrewardbench.jsonl ...
 """
 import argparse
