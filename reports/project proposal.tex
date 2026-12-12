@@ -1,0 +1,155 @@
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{balance}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{cite}
+
+\title{Verifiers That Know When They Are Unsure: Cost-Aware, Two-Axis Verification for Computer Agents}
+
+\author{
+\IEEEauthorblockN{Akhil Gunda}
+\IEEEauthorblockA{Department of Computer Science\\
+University of Maryland\\
+Email: agunda@umd.edu}
+\and
+\IEEEauthorblockN{Eduardo Henry}
+\IEEEauthorblockA{Department of Computer Science\\
+University of Maryland\\
+Email: ehenry12@terpmail.umd.edu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computer agents are increasingly used to operate on files, browsers, spreadsheets, and desktop applications. However, current evaluation pipelines often reduce performance to a single success/failure verdict, even when an agent partially completes the task while causing harmful side effects. We propose a verifier that evaluates computer-agent task completion along two axes: task-outcome success and side-effect risk. The system combines environment-state checks, trajectory analysis, checklist-based evidence, uncertainty typing, and conformal review calibration to decide when an agent should be accepted, rejected, or escalated to a human. We evaluate the framework on AgentRewardBench and OSWorld, comparing it against single-judge and rule-based baselines. Our goal is a cost-aware verifier that can detect both false success and unsafe side effects while calibrating when human review is necessary. This work addresses a critical gap between benchmark success claims and deployable reliability.
+\end{abstract}
+
+\section{Introduction}
+Computer agents are being deployed in increasingly realistic digital workflows, from document editing and spreadsheet manipulation to browsing and software use. In these environments, a task is not “successful” simply because the agent produces an apparently plausible trajectory or generates a final message claiming completion. In practice, an agent may complete the primary action while deleting unrelated files, modifying system state, or leaving a partial but risky outcome behind. These cases are not equivalent to genuine success, yet many evaluation methods collapse them into a single binary label.
+
+The challenge is therefore not only whether an agent completed a task, but whether it did so safely and without unintended side effects. This is especially important for deployment in real work settings, where false positives carry practical and operational costs. Existing evaluation approaches usually rely on a single LLM judge or on heuristic success checks, neither of which fully captures the distinction between outcome correctness and harm risk.
+
+We propose a cost-aware verification framework for computer agents with a two-axis output: task outcome and side-effect status. The verifier uses checklist evidence, state-based validation, and uncertainty-aware escalation to determine when a result is reliable enough to accept, when it should be rejected, and when a human should review the agent decision. Our approach is grounded in recent work on benchmark-driven agent evaluation, runtime safety, and conformal risk control, and we position it as a bridge between benchmark success measurement and deployment-grade verification.
+
+\section{Problem and Motivation}
+Current evaluation protocols often treat success as a single label, even though a computer agent can exhibit distinct failure modes: it may fail the task outright, succeed while creating harmful side effects, or partially complete an objective while leaving the environment in an unsafe state. This mismatch is particularly important in controllable environments like file systems, web workflows, and desktop tasks, where silent or long-lived side effects can be hard to detect.
+
+The motivation for this project is practical and methodological. In real use, the cost of false success is often much higher than the cost of a human review. A system that over-trusts an agent may approve a costly or dangerous action; a system that under-trusts the agent may make users lose productivity. An ideal verifier should therefore not only decide whether the task succeeded, but also whether the result is safe enough to accept autonomously.
+
+This motivates a verifier with three characteristics: (1) evidence-based outcome checks, (2) explicit side-effect detection, and (3) calibrated escalation when uncertainty is high. We treat verification as a decision problem under cost, not simply as a classification task.
+
+\section{Background and Related Work}
+Recent benchmarks have increased realism in agent evaluation. AgentRewardBench (L\"u et al., 2025) evaluates automatic judges on web-agent trajectories and includes expert labels for success, side effects, and repetitiveness. OSWorld (Xie et al., 2024) provides execution-based evaluation in realistic desktop and browser environments, enabling state checks after an agent acts. More recent work extends this emphasis to long-horizon execution and runtime risk: WildClawBench (Ding et al., 2026) studies long-horizon behavior, AgentS4D (Zhou et al., 2026) benchmarks execution-lifecycle risks, AgentProcessBench (Fan et al., 2026) diagnoses step-level process quality, and AgentTrap (Zhuang et al., 2026) measures trust failures from third-party agent skills.
+
+Parallel work in uncertainty quantification provides the formal machinery needed for calibrated decisions. Conformal Risk Control (Angelopoulos et al., 2022) offers finite-sample guarantees for choosing thresholds under risk budgets. Type-stratified conformal prediction (Jadhav, 2026) emphasizes that not all uncertainty should be treated equally, as epistemic and aleatoric uncertainty require different handling. More recently, Conformal Safety Shielding (Scarbro et al., 2025) shows how conformal methods can support safety-critical control in imperfect-perception environments.
+
+These strands of research demonstrate that agent evaluation is moving toward realism and runtime safety, but several gaps remain. Existing work typically reports benchmark-level performance, process quality, or safety exposure separately, without a unified framework that explicitly separates outcome verification from side-effect verification and calibrates human escalation under cost. The proposed work is therefore a research study about verification behavior, uncertainty, and risk tradeoffs; the implementation is an instrument for testing those hypotheses, not the primary contribution.
+
+\section{Research Gap and Contribution}
+Our project addresses a gap between benchmark evaluation and deployment-worthy verification. The key issue is not just whether an agent reaches a final state; it is whether that state satisfies the requested objective without violating safety or side-effect constraints. Current methods often collapse all this into one score, and they are not designed to decide when to escalate to a human based on evidence and cost.
+
+Our contribution is a verifier that produces a two-axis decision:
+
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Outcome status:} Did the agent complete the requested task?
+    \item \textbf{Side-effect status:} Did the agent cause unacceptable or harmful side effects?
+\end{itemize}
+
+We further classify uncertainty into three categories: epistemic, aleatoric, and out-of-scope, and use conformal risk control to choose a review threshold under a cost-aware objective. This combination enables a verifier that knows when it is uncertain, when it must abstain, and when a human reviewer should inspect the trajectory.
+
+\section{Goals and Scope}
+The central goal is to determine whether decomposing verification into outcome and side-effect axes improves reliability and reduces unnecessary human review. The study will test four research questions: whether two-axis verification reduces false success, whether typed uncertainty reduces missed side effects, whether cost-aware calibration improves the review tradeoff, and where the resulting guarantees fail under distribution shift.
+
+The research scope is limited to browser and desktop-file tasks with inspectable state and recorded action trajectories. We will not build a new computer agent, train a frontier base model, or claim coverage of every modality or environment. Instead, we study existing agent traces and controlled task outcomes. This keeps the project focused on the scientific question of how verification evidence should be combined.
+
+\subsection{Data and Models}
+The primary data source is AgentRewardBench, with 1,302 trajectories across five benchmarks and four LLMs, including expert labels for success, side effects, and repetitiveness. OSWorld provides a secondary source of 369 realistic web and desktop tasks with execution-based state checks. We will use calibration, in-distribution test, and held-out task-family or environment test splits.
+
+The verifier will compare a single LLM judge, a rule-based state checker, a checklist-based LLM judge, and a hybrid state-plus-LLM model. Checklist generation and semantic scoring will use an available GPT-4o- or Claude-class model; state and trace verification will use Python predicates; and uncertainty classification will use either a prompted small model or a lightweight fine-tuned model. These are experimental components, not new model architectures. The research contribution is the evaluation and calibration framework that compares them.
+
+\subsection{Compute Estimate}
+The planned study requires approximately 1,302 checklist-generation calls, up to three verification calls per trajectory, and one uncertainty-classification call per trajectory. A rough API budget is \$30--50, depending on prompt length and model pricing. Rule-based checks and conformal calibration are CPU-only. If a small uncertainty model is fine-tuned, we estimate one consumer-GPU or A100 session of approximately 2--4 hours; fine-tuning is optional and a prompted model is the fallback.
+
+\section{Implementation Plan}
+The implementation will use Python 3.11+ with pandas, NumPy, benchmark data loaders, and OpenAI or Anthropic SDKs where permitted. The project will be maintained in one public GitHub repository shared by all teammates, with members added to that repository and commits made throughout the semester. GitHub Actions will run unit tests and basic reproducibility checks. No separate teammate repositories will be used. The project repository is available at \url{https://github.com/AkhilGundaUMD2/Verifiers-That-Know-When-They-Are-Unsure}.
+
+
+\section{Approach}
+We design a verification pipeline with four stages: evidence collection, checklist-based validation, two-axis aggregation, and cost-aware calibration.
+
+\subsection{Checklist-Based Verification}
+For each task, the verifier constructs a task-specific checklist with required items, prohibited side effects, and incidental changes. Required items encode the objective; prohibited items encode actions or state modifications that must not happen. This checklist is generated from the task instruction and refined through the observed trajectory and environment state.
+
+\subsection{Evidence Collection}
+The verifier gathers evidence from multiple sources. Rule-based checks validate file existence, hash changes, database state, browser state, and invariants about the action trace. Semantic checks use an LLM to score subtler or non-structural requirements that are hard to formalize. This hybrid approach combines high-precision state validation with semantic understanding when needed.
+
+\subsection{Two-Axis Aggregation}
+We aggregate evidence into two outputs: outcome label and side-effect label. This avoids the common failure mode in which a task appears successful despite a major side effect. The output is richer than a single binary verdict and supports a broader range of practical actions: accept, reject, or escalate.
+
+\subsection{Typed Uncertainty and Cost-Aware Escalation}
+We classify uncertainty into epistemic uncertainty (evidence missing), aleatoric uncertainty (task specification ambiguous), and out-of-scope uncertainty (task family outside the verifier's valid domain). These categories determine the review policy. We then apply conformal risk control to select a threshold that balances false success, missed side effects, and unnecessary human escalation under a cost function.
+
+For a calibration set, we will estimate the empirical risk of each candidate threshold and select the smallest threshold whose corrected risk is below a target budget $\alpha$. We will then report both the risk estimate and the empirical coverage on held-out data. The principal algorithmic comparison is not merely accuracy, but the Pareto frontier between false-success risk and human review rate.
+
+\section{Datasets and Experimental Setup}
+The primary dataset for this project is AgentRewardBench, which provides agent trajectories with expert labels for task success and side effects. We use OSWorld as a secondary benchmark because it supports execution-based evaluation in realistic environments. The combined setup allows us to evaluate both benchmark-quality judgments and environment-grounded checks.
+
+We will split the data into calibration, in-distribution test, and out-of-distribution test sets. The calibration set will be used to choose review thresholds, while the test sets will assess standard and distribution-shift performance. For each task, we compute metrics for outcome correctness, side-effect detection, review rate, false-success rate, and calibration error.
+
+\section{Validation and Evaluation}
+We compare the proposed verifier against several baselines: single LLM judge, rule-based verifier, checklist-only verifier, and hybrid checklist-plus-state verifier. The evaluation will focus on four questions: (1) whether the two-axis verifier reduces false success, (2) whether it catches harmful side effects, (3) whether typed uncertainty reduces unnecessary escalation, and (4) whether conformal guarantees remain valid under distribution shift.
+
+Key metrics include false success rate, missed side-effect rate, review rate, false escalation rate, outcome accuracy, side-effect accuracy, and calibration error. We also report ablation studies on uncertainty typing and cost-aware thresholding to show the contribution of each component.
+
+\subsection{Unit Tests and Reproducibility}
+Unit tests will validate checklist schemas, known-passing and known-failing state predicates, two-axis aggregation, uncertainty labels on synthetic cases, and conformal threshold calculations against synthetic risk functions. Experiments will use fixed data splits, recorded prompts and model versions where possible, configuration files, and a public repository so that results can be reproduced and inspected.
+
+\section{Deliverables and Milestones}
+The project has a staged set of deliverables rather than a single all-or-nothing outcome:
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{D1, minimum:} public single-repository setup, literature matrix, data loader, and documented splits.
+    \item \textbf{D2, baseline:} rule-based and single-LLM verification baselines with unit tests.
+    \item \textbf{D3, core study:} checklist-based two-axis verifier with outcome and side-effect labels.
+    \item \textbf{D4, research extension:} typed uncertainty and conformal, cost-aware escalation module.
+    \item \textbf{D5, full result:} baseline comparisons, ablations, OOD boundary map, experiment report, and adversarial test cases.
+\end{itemize}
+
+The timeline is: weeks 1--2 for literature review, repository setup, and data ingestion; weeks 3--4 for checklists and state predicates; weeks 5--6 for LLM scoring and two-axis aggregation; weeks 7--8 for uncertainty typing and calibration; and weeks 9--10 for baselines, ablations, held-out evaluation, and the final report.
+
+\section{Human Research Contribution}
+A code agent can generate boilerplate, implement predicates, run experiments, and help summarize trajectories, but it cannot independently settle the central research decisions. Human effort is required to define what counts as a harmful side effect, judge whether a task instruction is ambiguous, design the taxonomy of task families, select realistic costs for false success versus review, construct adversarial cases, interpret failures under distribution shift, and decide whether an observed improvement reflects a meaningful scientific result or a benchmark artifact. These activities require domain understanding, experimental judgment, and critical reading of the literature. The code supports these decisions; it does not replace them.
+
+\section{Expected Contributions}
+This project contributes a practical and theoretically grounded framework for safe verification of computer agents. Specifically, it offers: (1) a two-axis verifier for success and side-effect detection, (2) a hybrid evidence model combining state checks and semantic evaluation, (3) uncertainty-aware escalation rules, and (4) a cost-sensitive calibration layer using conformal risk control. Together, these components support reliable deployment in realistic agentic environments.
+
+\section{Conclusion}
+We propose a verifier that evaluates computer agents not only by whether they claim to finish a task, but also by whether they do so without harmful side effects and with calibrated uncertainty. The project bridges benchmark evaluation and deployment safety by making verification a cost-aware decision problem. This is a critical step toward trustworthy and reliable agent systems in real-world workflows.
+
+\begin{thebibliography}{9}
+\bibitem{angelopoulos2022} Angelopoulos, A. N., and Bates, S. (2022). A gentle introduction to conformal prediction and distribution-free uncertainty quantification. \emph{arXiv preprint arXiv:2107.07511}.
+
+\bibitem{fan2026} Fan, S., et al. (2026). AgentProcessBench: Diagnosing step-level process quality in tool-using agents. \emph{arXiv preprint arXiv:2603.14465}.
+
+\bibitem{ding2026} Ding, S., et al. (2026). WildClawBench: A benchmark for real-world, long-horizon agent evaluation. \emph{arXiv preprint arXiv:2605.10912}.
+
+\bibitem{lu2025} L\"u, Y., et al. (2025). AgentRewardBench: Evaluating automatic evaluations of web agent trajectories. \emph{arXiv preprint arXiv:2504.08942}.
+
+\bibitem{scarbro2025} Scarbro, W., et al. (2025). Conformal safety shielding for imperfect-perception agents. \emph{arXiv preprint arXiv:2506.17275}.
+
+\bibitem{xie2024} Xie, T., et al. (2024). OSWorld: Benchmarking multimodal agents for open-ended tasks in the real world. \emph{arXiv preprint arXiv:2404.07972}.
+
+\bibitem{zhou2026} Zhou, J., et al. (2026). AgentS4D: Benchmarking runtime risks across the execution lifecycle of LLM-based workspace agents. \emph{arXiv preprint arXiv:2607.27294}.
+
+\bibitem{zhuang2026} Zhuang, H., et al. (2026). AgentTrap: Measuring runtime trust failures in third-party agent skills. \emph{arXiv preprint arXiv:2605.13940}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,88 @@
+# Citations for final_report.tex, as: key  arxiv_id  [venue]
+# Titles, authors and years are filled in from arXiv by make_bib.py.
+# Venues are given only when the literature review confirmed them
+# (reports/Web agent verifier literature review.md, Appendices A and B).
+
+# Web and GUI trajectory judges, reward models, benchmarks
+lu2025agentrewardbench      2504.08942  Conference on Language Modeling (COLM) 2025
+gan2026certified            2609.34320
+rosset2026verifiers         2604.06240
+xue2025illusion             2504.01382  Conference on Language Modeling (COLM) 2025
+pan2024autonomous           2404.06474  Conference on Language Modeling (COLM) 2024
+he2024webvoyager            2401.13919  Annual Meeting of the Association for Computational Linguistics (ACL) 2024
+chae2025webshepherd         2505.15277  Advances in Neural Information Processing Systems (NeurIPS) 2025
+kuntz2025osharm             2506.14866  NeurIPS 2025 Datasets and Benchmarks Track
+yuan2024rjudge              2401.10019  Findings of EMNLP 2024
+zhou2023webarena            2307.13854
+xie2024osworld              2404.07972  NeurIPS 2024 Datasets and Benchmarks Track
+
+# Judge failure modes
+zhu2026selfreport           2610.29609
+mohammadi2026trajectoryjudge 2609.00038
+zhu2025rigorous             2507.02825
+
+# Rubric and checklist evaluation
+hashemi2024llmrubric        2501.00274  Annual Meeting of the Association for Computational Linguistics (ACL) 2024
+cook2024tick                2410.03608
+arora2025healthbench        2505.08775
+viswanathan2025checklists   2507.18624  Advances in Neural Information Processing Systems (NeurIPS) 2025
+gunjal2025rubrics           2507.17746
+shankar2024validators       2404.12272
+
+# Calibration and confidence estimation
+guo2017calibration          1706.04599  International Conference on Machine Learning (ICML) 2017
+kadavath2022know            2207.05221
+xiong2024uncertainty        2306.13063  International Conference on Learning Representations (ICLR) 2024
+wang2023selfconsistency     2203.11171  International Conference on Learning Representations (ICLR) 2023
+xiao2025gcm                 2509.24988  International Conference on Machine Learning (ICML) 2026
+kapoor2024taught            2406.08391  Advances in Neural Information Processing Systems (NeurIPS) 2024
+dorner2024limits            2410.13341  International Conference on Learning Representations (ICLR) 2025
+kaddour2026agentic          2602.06948
+
+# Uncertainty types
+hullermeier2021aleatoric    1910.09457
+kirchhof2025position        2505.22655  International Conference on Machine Learning (ICML) 2025
+mucsanyi2024benchmarking    2402.19460
+
+# Selective prediction, escalation, review budgets
+geifman2017selective        1705.08500
+geifman2018bias             1805.08206  International Conference on Learning Representations (ICLR) 2019
+traub2024flaws              2407.01032
+greenblatt2023control       2312.06942  International Conference on Machine Learning (ICML) 2024
+bhatt2025ctrlz              2504.10374
+wang2026leash               2610.22280
+
+# Conformal prediction and risk control
+angelopoulos2024crc         2208.02814  International Conference on Learning Representations (ICLR) 2024
+angelopoulos2021gentle      2107.07511
+angelopoulos2021ltt         2110.01052
+bates2021rcps               2101.02703
+jung2025trust               2407.18370  International Conference on Learning Representations (ICLR) 2025
+dunn2018hierarchical        1809.07441
+opoku2026toolchaincrc       2606.18467
+ren2023knowno               2307.01928  Conference on Robot Learning (CoRL) 2023
+kumar2026cura               2608.27808
+
+# Action-level guardrails and monitors
+hoover2025dynaguard         2509.02563  International Conference on Learning Representations (ICLR) 2026
+chennabasappa2025llamafirewall 2505.03574
+zheng2025webguard           2507.14293
+ning2026deaction            2602.08995  International Conference on Machine Learning (ICML) 2026
+jia2024taskshield           2412.16682  Annual Meeting of the Association for Computational Linguistics (ACL) 2025
+xiang2024guardagent         2406.09187  International Conference on Machine Learning (ICML) 2025
+chen2025shieldagent         2503.22738  International Conference on Machine Learning (ICML) 2025
+kale2025monitoring          2508.19461  International Conference on Learning Representations (ICLR) 2026
+patil2024goex               2404.06921
+waghmare2026reversibility   2611.22075
+
+# Side effects
+amodei2016concrete          1606.06565
+shah2019preferences         1902.04198  International Conference on Learning Representations (ICLR) 2019
+turner2020aup               1902.09725  AAAI/ACM Conference on AI, Ethics, and Society (AIES) 2020
+krakovna2020future          2010.07877  Advances in Neural Information Processing Systems (NeurIPS) 2020
+huang2026sabench            2610.34167  NeurIPS 2026 Evaluations and Datasets Track
+levy2024stwebagentbench     2410.06703  International Conference on Learning Representations (ICLR) 2026
+debenedetti2024agentdojo    2406.13352  Advances in Neural Information Processing Systems (NeurIPS) 2024
+luo2026permission           2612.08592
+cao2026drift                2611.09113
+zhou2026agents4d            2607.27294

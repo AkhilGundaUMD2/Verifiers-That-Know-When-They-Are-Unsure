@@ -13,6 +13,14 @@ def load_labels(path):
     return {row["id"]: row["labels"] for row in read_jsonl(path)}
 
 
+def predicts_axis(predictions, axis):
+    """False when a verifier never gives a verdict or score on this axis (e.g. a rule-based
+    success check says nothing about side effects). Such a verifier is left out of that axis
+    instead of being scored as if it had abstained on every run."""
+    return any(p.get(axis) not in (None, "unknown") or axis in (p.get("scores") or {})
+               for p in predictions.values())
+
+
 def load_assignment(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))["assignment"]
 

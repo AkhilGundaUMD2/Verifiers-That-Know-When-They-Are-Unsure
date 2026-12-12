@@ -1,0 +1,32 @@
+% Figure 1: where each check sits. Hand-drawn TikZ (no data). Included with \input{figures/overview}.
+% Top row: the agent's loop. The Phase 2 gate sees each proposed action before it runs;
+% the Phase 1 judge sees the finished trajectory afterwards. Both escalate to a human
+% within a review budget b.
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=white},
+    check/.style={box, draw=blue!60!black, fill=blue!6, line width=0.6pt},
+    human/.style={box, draw=orange!70!black, fill=orange!8},
+    flow/.style={-{Stealth[length=4pt]}, line width=0.5pt},
+    esc/.style={-{Stealth[length=4pt]}, line width=0.5pt, dashed, draw=orange!70!black},
+    lbl/.style={font=\sffamily\tiny, text=black!70, align=center, inner sep=1.5pt}
+  ]
+  % Agent loop (top row)
+  \node[box, minimum width=13mm] (goal)  at (0, 0)   {user\\instruction};
+  \node[box, minimum width=17mm] (agent) at (2.15, 0) {agent proposes\\an action};
+  \node[check, minimum width=19mm] (gate) at (4.6, 0) {\textbf{Phase 2: gate}\\authorized?};
+  \node[box, minimum width=13mm] (site)  at (6.95, 0) {website\\state};
+  \draw[flow] (goal) -- (agent);
+  \draw[flow] (agent) -- (gate);
+  \draw[flow] (gate) -- node[lbl, above] {run} (site);
+  \draw[flow] (site.north) -- ++(0, 0.35) -| node[lbl, above, pos=0.25] {next observation} (agent.north);
+
+  % After the run (bottom row)
+  \node[box, minimum width=13mm]  (traj)   at (6.95, -1.75) {finished\\trajectory};
+  \node[check, minimum width=23mm] (judge) at (4.35, -1.75) {\textbf{Phase 1: judge}\\success? side effect?};
+  \node[human, minimum width=17mm] (person) at (0.9, -1.75) {human review\\(budget $b$)};
+  \draw[flow] (site) -- (traj);
+  \draw[flow] (traj) -- (judge);
+  \draw[esc] (judge.west) -- node[lbl, above] {flag after} (person.east);
+  \draw[esc] (gate.south) -- ++(0, -0.45) -| node[lbl, above, pos=0.25] {ask before it runs} (person.north);
+\end{tikzpicture}

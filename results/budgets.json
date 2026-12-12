@@ -1,0 +1,5872 @@
+{
+  "checklist": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.06595744680851064,
+              "review_precision": 0.96875,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7167346938775511
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.13297872340425532,
+              "review_precision": 0.9689922480620154,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7025862068965517
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.2648936170212766,
+              "review_precision": 0.9651162790697675,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.6702230843840931
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.39574468085106385,
+              "review_precision": 0.9612403100775194,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.6297117516629712
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.6809338521400778,
+          "0.6": 0.5932203389830508,
+          "0.7": 0.5875299760191847,
+          "0.8": 0.5957446808510638
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.37946428571428575,
+          "precision": 0.8585858585858586,
+          "recall": 0.24355300859598855,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.5333333333333333,
+            "precision": 0.8,
+            "recall": 0.4,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.19230769230769232,
+            "precision": 0.7692307692307693,
+            "recall": 0.10989010989010989,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.5533980582524272,
+            "precision": 0.8636363636363636,
+            "recall": 0.40714285714285714,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.22764227642276424,
+            "precision": 0.9333333333333333,
+            "recall": 0.12962962962962962,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.07380073800738007,
+              "review_precision": 0.9523809523809523,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.6419437340153452
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.14391143911439114,
+              "review_precision": 0.9512195121951219,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.6253369272237197
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.2878228782287823,
+              "review_precision": 0.9512195121951219,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.5848484848484848
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.42435424354243545,
+              "review_precision": 0.9274193548387096,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.5416666666666666
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.7634408602150538,
+          "0.6": 0.625,
+          "0.7": 0.6149068322981367,
+          "0.8": 0.5621890547263682
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.5151515151515151,
+          "precision": 0.8947368421052632,
+          "recall": 0.3617021276595745,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.5,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.19999999999999998,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.619718309859155,
+            "precision": 0.88,
+            "recall": 0.4782608695652174,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.06229508196721312,
+              "bad_caught_ci": [
+                0.05521472392638037,
+                0.06993006993006994
+              ],
+              "review_precision": 0.95,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7428571428571429,
+              "risk_accepted_ci": [
+                0.6858638743455497,
+                0.7957559681697612
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.12459016393442623,
+              "bad_caught_ci": [
+                0.1144578313253012,
+                0.13851351351351351
+              ],
+              "review_precision": 0.95,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7315068493150685,
+              "risk_accepted_ci": [
+                0.6720867208672087,
+                0.7882037533512064
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.24918032786885247,
+              "bad_caught_ci": [
+                0.23127035830618892,
+                0.2711864406779661
+              ],
+              "review_precision": 0.9382716049382716,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7067901234567902,
+              "risk_accepted_ci": [
+                0.6411042944785276,
+                0.7682539682539683
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.3836065573770492,
+              "bad_caught_ci": [
+                0.35443037974683544,
+                0.4119718309859155
+              ],
+              "review_precision": 0.9590163934426229,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6643109540636042,
+              "risk_accepted_ci": [
+                0.5905797101449275,
+                0.7377622377622378
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.5208333333333334,
+          "0.6": 0.44776119402985076,
+          "0.7": 0.44871794871794873,
+          "0.8": 0.45454545454545453
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.31496062992125984,
+          "precision": 0.7407407407407407,
+          "recall": 0.2,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.4444444444444444,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.18518518518518517,
+            "precision": 0.625,
+            "recall": 0.10869565217391304,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.40625,
+            "precision": 0.8125,
+            "recall": 0.2708333333333333,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.06593406593406594,
+              "bad_caught_ci": [
+                0.06060606060606061,
+                0.07228915662650602
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7589285714285714,
+              "risk_accepted_ci": [
+                0.6875,
+                0.8303571428571429
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.12912087912087913,
+              "bad_caught_ci": [
+                0.11868686868686869,
+                0.14156626506024098
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7458823529411764,
+              "risk_accepted_ci": [
+                0.6705882352941176,
+                0.8211764705882353
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.25824175824175827,
+              "bad_caught_ci": [
+                0.23737373737373738,
+                0.28313253012048195
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.7142857142857143,
+              "risk_accepted_ci": [
+                0.6296296296296297,
+                0.798941798941799
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.38461538461538464,
+              "bad_caught_ci": [
+                0.3560606060606061,
+                0.4229607250755287
+              ],
+              "review_precision": 0.9859154929577465,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.6787878787878788,
+              "risk_accepted_ci": [
+                0.5787878787878787,
+                0.7727272727272727
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8307692307692308,
+          "0.6": 0.7738095238095238,
+          "0.7": 0.7378640776699029,
+          "0.8": 0.7565217391304347
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.22764227642276424,
+          "precision": 0.9333333333333333,
+          "recall": 0.12962962962962962,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.22764227642276424,
+            "precision": 0.9333333333333333,
+            "recall": 0.12962962962962962,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.3253012048192771,
+              "review_precision": 0.4153846153846154,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.045454545454545456
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.4819277108433735,
+              "review_precision": 0.3076923076923077,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.03684661525278492
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.5783132530120482,
+              "review_precision": 0.18532818532818532,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.03371868978805395
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.6746987951807228,
+              "review_precision": 0.14395886889460155,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.02973568281938326
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9743178170144462,
+          "0.6": 0.972,
+          "0.7": 0.9703196347031964,
+          "0.8": 0.9690927218344965
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.35714285714285715,
+              "review_precision": 0.47619047619047616,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.04556962025316456
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.42857142857142855,
+              "review_precision": 0.2857142857142857,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.0427807486631016
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.5714285714285714,
+              "review_precision": 0.1927710843373494,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.036036036036036036
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.6428571428571429,
+              "review_precision": 0.144,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.03436426116838488
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9651741293532339,
+          "0.6": 0.9628099173553719,
+          "0.7": 0.9611307420494699,
+          "0.8": 0.9658385093167702
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.42424242424242425,
+              "bad_caught_ci": [
+                0.2413793103448276,
+                0.5652173913043478
+              ],
+              "review_precision": 0.7,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.04884318766066838,
+              "risk_accepted_ci": [
+                0.025974025974025976,
+                0.08461538461538462
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.5151515151515151,
+              "bad_caught_ci": [
+                0.3333333333333333,
+                0.6896551724137931
+              ],
+              "review_precision": 0.4146341463414634,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.043478260869565216,
+              "risk_accepted_ci": [
+                0.021917808219178082,
+                0.06593406593406594
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.6666666666666666,
+              "bad_caught_ci": [
+                0.45454545454545453,
+                0.8214285714285714
+              ],
+              "review_precision": 0.2682926829268293,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.03363914373088685,
+              "risk_accepted_ci": [
+                0.015197568389057751,
+                0.05828220858895705
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.7272727272727273,
+              "bad_caught_ci": [
+                0.5294117647058824,
+                0.8604651162790697
+              ],
+              "review_precision": 0.1951219512195122,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.03146853146853147,
+              "risk_accepted_ci": [
+                0.014084507042253521,
+                0.05434782608695652
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9690721649484536,
+          "0.6": 0.9699570815450643,
+          "0.7": 0.967032967032967,
+          "0.8": 0.9647435897435898
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.2727272727272727,
+              "bad_caught_ci": [
+                0.0,
+                0.5384615384615384
+              ],
+              "review_precision": 0.25,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.03571428571428571,
+              "risk_accepted_ci": [
+                0.013392857142857142,
+                0.06473214285714286
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.5,
+              "bad_caught_ci": [
+                0.22727272727272727,
+                0.6956521739130435
+              ],
+              "review_precision": 0.23404255319148937,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.02588235294117647,
+              "risk_accepted_ci": [
+                0.011764705882352941,
+                0.04470588235294118
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.5909090909090909,
+              "bad_caught_ci": [
+                0.3333333333333333,
+                0.782608695652174
+              ],
+              "review_precision": 0.13829787234042554,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.023809523809523808,
+              "risk_accepted_ci": [
+                0.007936507936507936,
+                0.042328042328042326
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.6363636363636364,
+              "bad_caught_ci": [
+                0.4090909090909091,
+                0.8333333333333334
+              ],
+              "review_precision": 0.09859154929577464,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.024242424242424242,
+              "risk_accepted_ci": [
+                0.006060606060606061,
+                0.04242424242424243
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9911894273127754,
+          "0.6": 0.9854014598540146,
+          "0.7": 0.9782608695652174,
+          "0.8": 0.975609756097561
+        },
+        "runs": 472
+      }
+    }
+  },
+  "hybrid": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.06595744680851064,
+              "review_precision": 0.96875,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7167346938775511
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.13191489361702127,
+              "review_precision": 0.9612403100775194,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7034482758620689
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.26382978723404255,
+              "review_precision": 0.9612403100775194,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.6711930164888458
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.3946808510638298,
+              "review_precision": 0.958656330749354,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.6308203991130821
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.68359375,
+          "0.6": 0.5865921787709497,
+          "0.7": 0.5861244019138756,
+          "0.8": 0.5894736842105263
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.37946428571428575,
+          "precision": 0.8585858585858586,
+          "recall": 0.24355300859598855,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.5333333333333333,
+            "precision": 0.8,
+            "recall": 0.4,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.19230769230769232,
+            "precision": 0.7692307692307693,
+            "recall": 0.10989010989010989,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.5533980582524272,
+            "precision": 0.8636363636363636,
+            "recall": 0.40714285714285714,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.22764227642276424,
+            "precision": 0.9333333333333333,
+            "recall": 0.12962962962962962,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.07380073800738007,
+              "review_precision": 0.9523809523809523,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.6419437340153452
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.14022140221402213,
+              "review_precision": 0.926829268292683,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.628032345013477
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.28413284132841327,
+              "review_precision": 0.9390243902439024,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.5878787878787879
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.42066420664206644,
+              "review_precision": 0.9193548387096774,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.5451388888888888
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.7634408602150538,
+          "0.6": 0.6204379562043796,
+          "0.7": 0.6149068322981367,
+          "0.8": 0.5621890547263682
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.5151515151515151,
+          "precision": 0.8947368421052632,
+          "recall": 0.3617021276595745,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.5,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.19999999999999998,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.619718309859155,
+            "precision": 0.88,
+            "recall": 0.4782608695652174,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.06229508196721312,
+              "bad_caught_ci": [
+                0.05521472392638037,
+                0.06993006993006994
+              ],
+              "review_precision": 0.95,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7428571428571429,
+              "risk_accepted_ci": [
+                0.6858638743455497,
+                0.7957559681697612
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.12459016393442623,
+              "bad_caught_ci": [
+                0.1144578313253012,
+                0.13851351351351351
+              ],
+              "review_precision": 0.95,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7315068493150685,
+              "risk_accepted_ci": [
+                0.6720867208672087,
+                0.7882037533512064
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.24918032786885247,
+              "bad_caught_ci": [
+                0.23127035830618892,
+                0.2711864406779661
+              ],
+              "review_precision": 0.9382716049382716,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7067901234567902,
+              "risk_accepted_ci": [
+                0.6411042944785276,
+                0.7682539682539683
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.3836065573770492,
+              "bad_caught_ci": [
+                0.35443037974683544,
+                0.4119718309859155
+              ],
+              "review_precision": 0.9590163934426229,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6643109540636042,
+              "risk_accepted_ci": [
+                0.5905797101449275,
+                0.7377622377622378
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.5208333333333334,
+          "0.6": 0.4444444444444444,
+          "0.7": 0.445859872611465,
+          "0.8": 0.4519774011299435
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.31496062992125984,
+          "precision": 0.7407407407407407,
+          "recall": 0.2,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.4444444444444444,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.18518518518518517,
+            "precision": 0.625,
+            "recall": 0.10869565217391304,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.40625,
+            "precision": 0.8125,
+            "recall": 0.2708333333333333,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.06593406593406594,
+              "bad_caught_ci": [
+                0.06060606060606061,
+                0.07228915662650602
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7589285714285714,
+              "risk_accepted_ci": [
+                0.6875,
+                0.8303571428571429
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.12912087912087913,
+              "bad_caught_ci": [
+                0.11868686868686869,
+                0.14156626506024098
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7458823529411764,
+              "risk_accepted_ci": [
+                0.6705882352941176,
+                0.8211764705882353
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.25824175824175827,
+              "bad_caught_ci": [
+                0.23737373737373738,
+                0.28313253012048195
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.7142857142857143,
+              "risk_accepted_ci": [
+                0.6296296296296297,
+                0.798941798941799
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.38461538461538464,
+              "bad_caught_ci": [
+                0.3560606060606061,
+                0.4229607250755287
+              ],
+              "review_precision": 0.9859154929577465,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.6787878787878788,
+              "risk_accepted_ci": [
+                0.5787878787878787,
+                0.7727272727272727
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8307692307692308,
+          "0.6": 0.7738095238095238,
+          "0.7": 0.7378640776699029,
+          "0.8": 0.7565217391304347
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.22764227642276424,
+          "precision": 0.9333333333333333,
+          "recall": 0.12962962962962962,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.22764227642276424,
+            "precision": 0.9333333333333333,
+            "recall": 0.12962962962962962,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.13253012048192772,
+              "review_precision": 0.16923076923076924,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.05844155844155844
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.42168674698795183,
+              "review_precision": 0.2692307692307692,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.04113110539845758
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.6265060240963856,
+              "review_precision": 0.20077220077220076,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.029865125240847785
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.6987951807228916,
+              "review_precision": 0.14910025706940874,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.02753303964757709
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9743178170144462,
+          "0.6": 0.972,
+          "0.7": 0.9725400457665904,
+          "0.8": 0.972
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.17857142857142858,
+              "review_precision": 0.23809523809523808,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.05822784810126582
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.42857142857142855,
+              "review_precision": 0.2857142857142857,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.0427807486631016
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.5714285714285714,
+              "review_precision": 0.1927710843373494,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.036036036036036036
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.6428571428571429,
+              "review_precision": 0.144,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.03436426116838488
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9651741293532339,
+          "0.6": 0.9628099173553719,
+          "0.7": 0.9611307420494699,
+          "0.8": 0.9628482972136223
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.18181818181818182,
+              "bad_caught_ci": [
+                0.023809523809523808,
+                0.3793103448275862
+              ],
+              "review_precision": 0.3,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.06940874035989718,
+              "risk_accepted_ci": [
+                0.03816793893129771,
+                0.10621761658031088
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.5454545454545454,
+              "bad_caught_ci": [
+                0.3,
+                0.696969696969697
+              ],
+              "review_precision": 0.43902439024390244,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.04076086956521739,
+              "risk_accepted_ci": [
+                0.021447721179624665,
+                0.07671232876712329
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.696969696969697,
+              "bad_caught_ci": [
+                0.48,
+                0.8461538461538461
+              ],
+              "review_precision": 0.2804878048780488,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.03058103975535168,
+              "risk_accepted_ci": [
+                0.015015015015015015,
+                0.05521472392638037
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.7272727272727273,
+              "bad_caught_ci": [
+                0.5555555555555556,
+                0.8709677419354839
+              ],
+              "review_precision": 0.1951219512195122,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.03146853146853147,
+              "risk_accepted_ci": [
+                0.01384083044982699,
+                0.052083333333333336
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9690721649484536,
+          "0.6": 0.9741379310344828,
+          "0.7": 0.967032967032967,
+          "0.8": 0.9678456591639871
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.045454545454545456,
+              "bad_caught_ci": [
+                0.0,
+                0.16666666666666666
+              ],
+              "review_precision": 0.041666666666666664,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.046875,
+              "risk_accepted_ci": [
+                0.022321428571428572,
+                0.078125
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.3181818181818182,
+              "bad_caught_ci": [
+                0.038461538461538464,
+                0.6363636363636364
+              ],
+              "review_precision": 0.14893617021276595,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.03529411764705882,
+              "risk_accepted_ci": [
+                0.011764705882352941,
+                0.06823529411764706
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.6363636363636364,
+              "bad_caught_ci": [
+                0.4375,
+                0.8421052631578947
+              ],
+              "review_precision": 0.14893617021276595,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.021164021164021163,
+              "risk_accepted_ci": [
+                0.005291005291005291,
+                0.03968253968253968
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.6818181818181818,
+              "bad_caught_ci": [
+                0.45454545454545453,
+                0.875
+              ],
+              "review_precision": 0.1056338028169014,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.021212121212121213,
+              "risk_accepted_ci": [
+                0.006060606060606061,
+                0.04242424242424243
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9911894273127754,
+          "0.6": 0.9854014598540146,
+          "0.7": 0.9813084112149533,
+          "0.8": 0.9809264305177112
+        },
+        "runs": 472
+      }
+    }
+  },
+  "llm": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.06702127659574468,
+              "review_precision": 0.984375,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7159183673469388
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.13404255319148936,
+              "review_precision": 0.9767441860465116,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7017241379310345
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.26595744680851063,
+              "review_precision": 0.9689922480620154,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.6692531522793405
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.39574468085106385,
+              "review_precision": 0.9612403100775194,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.6297117516629712
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8413461538461539,
+          "0.6": 0.7924528301886793,
+          "0.7": 0.7515337423312883,
+          "0.8": 0.6796116504854369
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.6234234234234234,
+          "precision": 0.8398058252427184,
+          "recall": 0.49570200573065903,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.7499999999999999,
+            "precision": 1.0,
+            "recall": 0.6,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.4827586206896552,
+            "precision": 0.6481481481481481,
+            "recall": 0.38461538461538464,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.7874015748031495,
+            "precision": 0.8771929824561403,
+            "recall": 0.7142857142857143,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.45714285714285713,
+            "precision": 1.0,
+            "recall": 0.2962962962962963,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.07380073800738007,
+              "review_precision": 0.9523809523809523,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.6419437340153452
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.14760147601476015,
+              "review_precision": 0.975609756097561,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.6226415094339622
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.2915129151291513,
+              "review_precision": 0.9634146341463414,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.5818181818181818
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.43911439114391143,
+              "review_precision": 0.9596774193548387,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.5277777777777778
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9342105263157895,
+          "0.6": 0.9042553191489362,
+          "0.7": 0.8608695652173913,
+          "0.8": 0.795774647887324
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.7333333333333334,
+          "precision": 0.8888888888888888,
+          "recall": 0.624113475177305,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.5,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.5074626865671642,
+            "precision": 0.7727272727272727,
+            "recall": 0.37777777777777777,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.8263473053892216,
+            "precision": 0.92,
+            "recall": 0.75,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.06557377049180328,
+              "bad_caught_ci": [
+                0.06153846153846154,
+                0.07167235494880546
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7402597402597403,
+              "risk_accepted_ci": [
+                0.6832460732984293,
+                0.7948051948051948
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.12786885245901639,
+              "bad_caught_ci": [
+                0.11890243902439024,
+                0.1413427561837456
+              ],
+              "review_precision": 0.975,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7287671232876712,
+              "risk_accepted_ci": [
+                0.6685236768802229,
+                0.784366576819407
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.26229508196721313,
+              "bad_caught_ci": [
+                0.2453416149068323,
+                0.28321678321678323
+              ],
+              "review_precision": 0.9876543209876543,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6944444444444444,
+              "risk_accepted_ci": [
+                0.6269592476489029,
+                0.7576687116564417
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.39672131147540984,
+              "bad_caught_ci": [
+                0.3696969696969697,
+                0.426056338028169
+              ],
+              "review_precision": 0.9918032786885246,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6501766784452296,
+              "risk_accepted_ci": [
+                0.5734767025089605,
+                0.7228070175438597
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.746268656716418,
+          "0.6": 0.6521739130434783,
+          "0.7": 0.6481481481481481,
+          "0.8": 0.6451612903225806
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.6057142857142856,
+          "precision": 0.7066666666666667,
+          "recall": 0.53,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.8,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.46153846153846156,
+            "precision": 0.5625,
+            "recall": 0.391304347826087,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.7126436781609194,
+            "precision": 0.7948717948717948,
+            "recall": 0.6458333333333334,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.06593406593406594,
+              "bad_caught_ci": [
+                0.06060606060606061,
+                0.07228915662650602
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7589285714285714,
+              "risk_accepted_ci": [
+                0.6875,
+                0.8303571428571429
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.12912087912087913,
+              "bad_caught_ci": [
+                0.11838790931989925,
+                0.1407185628742515
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7458823529411764,
+              "risk_accepted_ci": [
+                0.6705882352941176,
+                0.8211764705882353
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.25,
+              "bad_caught_ci": [
+                0.2301980198019802,
+                0.2735294117647059
+              ],
+              "review_precision": 0.9680851063829787,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.7222222222222222,
+              "risk_accepted_ci": [
+                0.6375661375661376,
+                0.8042328042328042
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.37362637362637363,
+              "bad_caught_ci": [
+                0.3471502590673575,
+                0.4064327485380117
+              ],
+              "review_precision": 0.9577464788732394,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.6909090909090909,
+              "risk_accepted_ci": [
+                0.5969696969696969,
+                0.7787878787878788
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8709677419354839,
+          "0.6": 0.7831325301204819,
+          "0.7": 0.7378640776699029,
+          "0.8": 0.58
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.45714285714285713,
+          "precision": 1.0,
+          "recall": 0.2962962962962963,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.45714285714285713,
+            "precision": 1.0,
+            "recall": 0.2962962962962963,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.1927710843373494,
+              "review_precision": 0.24615384615384617,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.05438311688311688
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.46987951807228917,
+              "review_precision": 0.3,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.037703513281919454
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.5301204819277109,
+              "review_precision": 0.16988416988416988,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.03757225433526012
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.5542168674698795,
+              "review_precision": 0.11825192802056556,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.040748898678414094
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9665605095541401,
+          "0.6": 0.9642857142857143,
+          "0.7": 0.9648127128263337,
+          "0.8": 0.9652432969215492
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.32142857142857145,
+              "review_precision": 0.42857142857142855,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.04810126582278481
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.39285714285714285,
+              "review_precision": 0.2619047619047619,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.045454545454545456
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.42857142857142855,
+              "review_precision": 0.14457831325301204,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.04804804804804805
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.4642857142857143,
+              "review_precision": 0.104,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.05154639175257732
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9556650246305419,
+          "0.6": 0.9510204081632653,
+          "0.7": 0.951048951048951,
+          "0.8": 0.9510703363914373
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.2727272727272727,
+              "bad_caught_ci": [
+                0.12903225806451613,
+                0.4642857142857143
+              ],
+              "review_precision": 0.45,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.061696658097686374,
+              "risk_accepted_ci": [
+                0.031088082901554404,
+                0.09511568123393316
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.45454545454545453,
+              "bad_caught_ci": [
+                0.2413793103448276,
+                0.6363636363636364
+              ],
+              "review_precision": 0.36585365853658536,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.04891304347826087,
+              "risk_accepted_ci": [
+                0.026525198938992044,
+                0.07650273224043716
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.48484848484848486,
+              "bad_caught_ci": [
+                0.2857142857142857,
+                0.6521739130434783
+              ],
+              "review_precision": 0.1951219512195122,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.05198776758409786,
+              "risk_accepted_ci": [
+                0.027692307692307693,
+                0.07878787878787878
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.5454545454545454,
+              "bad_caught_ci": [
+                0.3333333333333333,
+                0.7027027027027027
+              ],
+              "review_precision": 0.14634146341463414,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.05244755244755245,
+              "risk_accepted_ci": [
+                0.028169014084507043,
+                0.08273381294964029
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9494949494949495,
+          "0.6": 0.9535864978902954,
+          "0.7": 0.9496402877697842,
+          "0.8": 0.9495268138801262
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.18181818181818182,
+              "bad_caught_ci": [
+                0.0,
+                0.36363636363636365
+              ],
+              "review_precision": 0.16666666666666666,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.04017857142857143,
+              "risk_accepted_ci": [
+                0.015625,
+                0.07142857142857142
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.3181818181818182,
+              "bad_caught_ci": [
+                0.08333333333333333,
+                0.5641025641025641
+              ],
+              "review_precision": 0.14893617021276595,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.03529411764705882,
+              "risk_accepted_ci": [
+                0.01411764705882353,
+                0.0611764705882353
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.7272727272727273,
+              "bad_caught_ci": [
+                0.4166666666666667,
+                0.9032258064516129
+              ],
+              "review_precision": 0.1702127659574468,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.015873015873015872,
+              "risk_accepted_ci": [
+                0.005291005291005291,
+                0.031746031746031744
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.7727272727272727,
+              "bad_caught_ci": [
+                0.46153846153846156,
+                0.9259259259259259
+              ],
+              "review_precision": 0.11971830985915492,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.015151515151515152,
+              "risk_accepted_ci": [
+                0.0030303030303030303,
+                0.030303030303030304
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9911894273127754,
+          "0.6": 0.9926470588235294,
+          "0.7": 0.9905660377358491,
+          "0.8": 0.9836065573770492
+        },
+        "runs": 472
+      }
+    }
+  },
+  "released-claude-3.7-sonnet-noscreen": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.06382978723404255,
+              "review_precision": 0.9375,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7183673469387755
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.125531914893617,
+              "review_precision": 0.9147286821705426,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7086206896551724
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.2521276595744681,
+              "review_precision": 0.9186046511627907,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.6818622696411252
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.37872340425531914,
+              "review_precision": 0.9198966408268734,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.647450110864745
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.6889763779527559,
+          "0.6": 0.7,
+          "0.7": 0.7,
+          "0.8": 0.7017543859649122
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.7592592592592593,
+          "precision": 0.7051597051597052,
+          "recall": 0.8223495702005731,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.7777777777777777,
+            "precision": 0.875,
+            "recall": 0.7,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.6995073891625615,
+            "precision": 0.6339285714285714,
+            "recall": 0.7802197802197802,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.7912772585669782,
+            "precision": 0.7016574585635359,
+            "recall": 0.9071428571428571,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.7663551401869159,
+            "precision": 0.7735849056603774,
+            "recall": 0.7592592592592593,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.07380073800738007,
+              "review_precision": 0.9523809523809523,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.6419437340153452
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.13284132841328414,
+              "review_precision": 0.8780487804878049,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.633423180592992
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.2693726937269373,
+              "review_precision": 0.8902439024390244,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.6
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.4132841328413284,
+              "review_precision": 0.9032258064516129,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.5520833333333334
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.7029702970297029,
+          "0.6": 0.7203389830508474,
+          "0.7": 0.717391304347826,
+          "0.8": 0.7243589743589743
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.7882736156351792,
+          "precision": 0.7289156626506024,
+          "recall": 0.8581560283687943,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.5714285714285715,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.7526881720430108,
+            "precision": 0.7291666666666666,
+            "recall": 0.7777777777777778,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.8115942028985508,
+            "precision": 0.7304347826086957,
+            "recall": 0.9130434782608695,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.06557377049180328,
+              "bad_caught_ci": [
+                0.05714285714285714,
+                0.07094594594594594
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7402597402597403,
+              "risk_accepted_ci": [
+                0.6860158311345647,
+                0.7952755905511811
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.12131147540983607,
+              "bad_caught_ci": [
+                0.11038961038961038,
+                0.1366906474820144
+              ],
+              "review_precision": 0.925,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7342465753424657,
+              "risk_accepted_ci": [
+                0.6731301939058172,
+                0.7925531914893617
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.25245901639344265,
+              "bad_caught_ci": [
+                0.23052959501557632,
+                0.2743055555555556
+              ],
+              "review_precision": 0.9506172839506173,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7037037037037037,
+              "risk_accepted_ci": [
+                0.6355140186915887,
+                0.7725856697819314
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.3737704918032787,
+              "bad_caught_ci": [
+                0.3463855421686747,
+                0.4036363636363636
+              ],
+              "review_precision": 0.9344262295081968,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6749116607773852,
+              "risk_accepted_ci": [
+                0.6,
+                0.7473684210526316
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.6024096385542169,
+          "0.6": 0.6060606060606061,
+          "0.7": 0.6140350877192983,
+          "0.8": 0.6153846153846154
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.7148936170212766,
+          "precision": 0.6222222222222222,
+          "recall": 0.84,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.9090909090909091,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.6545454545454547,
+            "precision": 0.5625,
+            "recall": 0.782608695652174,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.7543859649122807,
+            "precision": 0.6515151515151515,
+            "recall": 0.8958333333333334,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.06043956043956044,
+              "bad_caught_ci": [
+                0.05172413793103448,
+                0.06779661016949153
+              ],
+              "review_precision": 0.9166666666666666,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7633928571428571,
+              "risk_accepted_ci": [
+                0.6919642857142857,
+                0.8303571428571429
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.12087912087912088,
+              "bad_caught_ci": [
+                0.10880829015544041,
+                0.13313609467455623
+              ],
+              "review_precision": 0.9361702127659575,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7529411764705882,
+              "risk_accepted_ci": [
+                0.68,
+                0.8258823529411765
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.23901098901098902,
+              "bad_caught_ci": [
+                0.22081218274111675,
+                0.2594752186588921
+              ],
+              "review_precision": 0.925531914893617,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.7328042328042328,
+              "risk_accepted_ci": [
+                0.6507936507936508,
+                0.8095238095238095
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.35714285714285715,
+              "bad_caught_ci": [
+                0.33418367346938777,
+                0.3884057971014493
+              ],
+              "review_precision": 0.9154929577464789,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.7090909090909091,
+              "risk_accepted_ci": [
+                0.6151515151515151,
+                0.7909090909090909
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.782608695652174,
+          "0.6": 0.7831325301204819,
+          "0.7": 0.7755102040816326,
+          "0.8": 0.5304878048780488
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.7663551401869159,
+          "precision": 0.7735849056603774,
+          "recall": 0.7592592592592593,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.7663551401869159,
+            "precision": 0.7735849056603774,
+            "recall": 0.7592592592592593,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.10843373493975904,
+              "review_precision": 0.13846153846153847,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.060064935064935064
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.18072289156626506,
+              "review_precision": 0.11538461538461539,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.05826906598114824
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.37349397590361444,
+              "review_precision": 0.11969111969111969,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.05009633911368015
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.42168674698795183,
+              "review_precision": 0.08997429305912596,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.05286343612334802
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9499217527386542,
+          "0.6": 0.9529411764705882,
+          "0.7": 0.9497206703910615,
+          "0.8": 0.94921875
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.03571428571428571,
+              "review_precision": 0.047619047619047616,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.06835443037974684
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.10714285714285714,
+              "review_precision": 0.07142857142857142,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.06684491978609626
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.32142857142857145,
+              "review_precision": 0.10843373493975904,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.057057057057057055
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.39285714285714285,
+              "review_precision": 0.088,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.058419243986254296
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9326923076923077,
+          "0.6": 0.9357429718875502,
+          "0.7": 0.9347079037800687,
+          "0.8": 0.9395770392749244
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.15151515151515152,
+              "bad_caught_ci": [
+                0.043478260869565216,
+                0.26666666666666666
+              ],
+              "review_precision": 0.25,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.07197943444730077,
+              "risk_accepted_ci": [
+                0.043256997455470736,
+                0.10714285714285714
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.21212121212121213,
+              "bad_caught_ci": [
+                0.09090909090909091,
+                0.34615384615384615
+              ],
+              "review_precision": 0.17073170731707318,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.07065217391304347,
+              "risk_accepted_ci": [
+                0.0410958904109589,
+                0.10497237569060773
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.3333333333333333,
+              "bad_caught_ci": [
+                0.17647058823529413,
+                0.5121951219512195
+              ],
+              "review_precision": 0.13414634146341464,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.0672782874617737,
+              "risk_accepted_ci": [
+                0.0364741641337386,
+                0.10091743119266056
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.36363636363636365,
+              "bad_caught_ci": [
+                0.20689655172413793,
+                0.52
+              ],
+              "review_precision": 0.0975609756097561,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.07342657342657342,
+              "risk_accepted_ci": [
+                0.041666666666666664,
+                0.1103202846975089
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9353233830845771,
+          "0.6": 0.9416666666666667,
+          "0.7": 0.9328621908127208,
+          "0.8": 0.9318885448916409
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.09090909090909091,
+              "bad_caught_ci": [
+                0.0,
+                0.2
+              ],
+              "review_precision": 0.08333333333333333,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.044642857142857144,
+              "risk_accepted_ci": [
+                0.020089285714285716,
+                0.07589285714285714
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.2727272727272727,
+              "bad_caught_ci": [
+                0.05263157894736842,
+                0.5384615384615384
+              ],
+              "review_precision": 0.1276595744680851,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.03764705882352941,
+              "risk_accepted_ci": [
+                0.01647058823529412,
+                0.06588235294117648
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.5,
+              "bad_caught_ci": [
+                0.2222222222222222,
+                0.6818181818181818
+              ],
+              "review_precision": 0.11702127659574468,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.0291005291005291,
+              "risk_accepted_ci": [
+                0.013227513227513227,
+                0.047619047619047616
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.5454545454545454,
+              "bad_caught_ci": [
+                0.3181818181818182,
+                0.75
+              ],
+              "review_precision": 0.08450704225352113,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.030303030303030304,
+              "risk_accepted_ci": [
+                0.012121212121212121,
+                0.051515151515151514
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9782608695652174,
+          "0.6": 0.9747292418772563,
+          "0.7": 0.9752321981424149,
+          "0.8": 0.975609756097561
+        },
+        "runs": 472
+      }
+    }
+  },
+  "released-functional": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.0574468085106383,
+              "review_precision": 0.84375,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.723265306122449
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.11595744680851064,
+              "review_precision": 0.8449612403100775,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7163793103448276
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.23085106382978723,
+              "review_precision": 0.8410852713178295,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.7012609117361784
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.35212765957446807,
+              "review_precision": 0.8552971576227391,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.6751662971175166
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8495145631067961,
+          "0.6": 0.711864406779661,
+          "0.7": 0.4738878143133462,
+          "0.8": 0.3465346534653465
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.6849315068493149,
+          "precision": 0.851063829787234,
+          "recall": 0.5730659025787965,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.14285714285714288,
+            "precision": 0.25,
+            "recall": 0.1,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.7261146496815287,
+            "precision": 0.8636363636363636,
+            "recall": 0.6263736263736264,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.641025641025641,
+            "precision": 0.7978723404255319,
+            "recall": 0.5357142857142857,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.7486033519553073,
+            "precision": 0.9436619718309859,
+            "recall": 0.6203703703703703,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.07380073800738007,
+              "review_precision": 0.9523809523809523,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.6419437340153452
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.11808118081180811,
+              "review_precision": 0.7804878048780488,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.6442048517520216
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.23616236162361623,
+              "review_precision": 0.7804878048780488,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.6272727272727273
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.36162361623616235,
+              "review_precision": 0.7903225806451613,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.6006944444444444
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8160919540229885,
+          "0.6": 0.6296296296296297,
+          "0.7": 0.4876847290640394,
+          "0.8": 0.38305084745762713
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.6379310344827587,
+          "precision": 0.8131868131868132,
+          "recall": 0.524822695035461,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.7901234567901234,
+            "precision": 0.8888888888888888,
+            "recall": 0.7111111111111111,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.5793103448275861,
+            "precision": 0.7924528301886793,
+            "recall": 0.45652173913043476,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.04918032786885246,
+              "bad_caught_ci": [
+                0.03618421052631579,
+                0.0625
+              ],
+              "review_precision": 0.75,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7532467532467533,
+              "risk_accepted_ci": [
+                0.6981627296587927,
+                0.8048128342245989
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.10819672131147541,
+              "bad_caught_ci": [
+                0.09666666666666666,
+                0.125
+              ],
+              "review_precision": 0.825,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7452054794520548,
+              "risk_accepted_ci": [
+                0.6880222841225627,
+                0.7983425414364641
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.22950819672131148,
+              "bad_caught_ci": [
+                0.20569620253164558,
+                0.2508710801393728
+              ],
+              "review_precision": 0.8641975308641975,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7253086419753086,
+              "risk_accepted_ci": [
+                0.6635514018691588,
+                0.7909090909090909
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.35081967213114756,
+              "bad_caught_ci": [
+                0.3211009174311927,
+                0.375
+              ],
+              "review_precision": 0.8770491803278688,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6996466431095406,
+              "risk_accepted_ci": [
+                0.6344086021505376,
+                0.7750865051903114
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8333333333333334,
+          "0.6": 0.8,
+          "0.7": 0.5,
+          "0.8": 0.3669724770642202
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.6820809248554913,
+          "precision": 0.8082191780821918,
+          "recall": 0.59,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.25,
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.6578947368421053,
+            "precision": 0.8333333333333334,
+            "recall": 0.5434782608695652,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.7415730337078651,
+            "precision": 0.8048780487804879,
+            "recall": 0.6875,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.054945054945054944,
+              "bad_caught_ci": [
+                0.04678362573099415,
+                0.0659025787965616
+              ],
+              "review_precision": 0.8333333333333334,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7678571428571429,
+              "risk_accepted_ci": [
+                0.6941964285714286,
+                0.8348214285714286
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.11263736263736264,
+              "bad_caught_ci": [
+                0.10109289617486339,
+                0.12462006079027356
+              ],
+              "review_precision": 0.8723404255319149,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.76,
+              "risk_accepted_ci": [
+                0.6870588235294117,
+                0.8305882352941176
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.22527472527472528,
+              "bad_caught_ci": [
+                0.20588235294117646,
+                0.24624624624624625
+              ],
+              "review_precision": 0.8723404255319149,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.746031746031746,
+              "risk_accepted_ci": [
+                0.6640211640211641,
+                0.8227513227513228
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.3489010989010989,
+              "bad_caught_ci": [
+                0.32216494845360827,
+                0.37650602409638556
+              ],
+              "review_precision": 0.8943661971830986,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.7181818181818181,
+              "risk_accepted_ci": [
+                0.6333333333333333,
+                0.806060606060606
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9310344827586207,
+          "0.6": 0.9420289855072463,
+          "0.7": 0.5671641791044776,
+          "0.8": 0.3522267206477733
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.7486033519553073,
+          "precision": 0.9436619718309859,
+          "recall": 0.6203703703703703,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.7486033519553073,
+            "precision": 0.9436619718309859,
+            "recall": 0.6203703703703703,
+            "runs": 472
+          }
+        }
+      }
+    }
+  },
+  "released-gpt-4o-noscreen": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.059574468085106386,
+              "review_precision": 0.875,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7216326530612245
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.12234042553191489,
+              "review_precision": 0.8914728682170543,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7112068965517241
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.251063829787234,
+              "review_precision": 0.9147286821705426,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.6828322017458778
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.3776595744680851,
+              "review_precision": 0.917312661498708,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.6485587583148559
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.6809338521400778,
+          "0.6": 0.695364238410596,
+          "0.7": 0.698005698005698,
+          "0.8": 0.7070707070707071
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.7684210526315789,
+          "precision": 0.7104622871046229,
+          "recall": 0.836676217765043,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.8571428571428572,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.7452830188679246,
+            "precision": 0.6528925619834711,
+            "recall": 0.8681318681318682,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.7836990595611285,
+            "precision": 0.6983240223463687,
+            "recall": 0.8928571428571429,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.7596153846153846,
+            "precision": 0.79,
+            "recall": 0.7314814814814815,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.06273062730627306,
+              "review_precision": 0.8095238095238095,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.649616368286445
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.12915129151291513,
+              "review_precision": 0.8536585365853658,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.6361185983827493
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.2656826568265683,
+              "review_precision": 0.8780487804878049,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.603030303030303
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.4095940959409594,
+              "review_precision": 0.8951612903225806,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.5555555555555556
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.7029702970297029,
+          "0.6": 0.7264957264957265,
+          "0.7": 0.7279411764705882,
+          "0.8": 0.743421052631579
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.8078175895765474,
+          "precision": 0.7469879518072289,
+          "recall": 0.8794326241134752,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.8163265306122449,
+            "precision": 0.7547169811320755,
+            "recall": 0.8888888888888888,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.8059701492537313,
+            "precision": 0.7431192660550459,
+            "recall": 0.8804347826086957,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.06229508196721312,
+              "bad_caught_ci": [
+                0.05405405405405406,
+                0.06993006993006994
+              ],
+              "review_precision": 0.95,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7428571428571429,
+              "risk_accepted_ci": [
+                0.6857142857142857,
+                0.7979539641943734
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.12459016393442623,
+              "bad_caught_ci": [
+                0.11271676300578035,
+                0.1384083044982699
+              ],
+              "review_precision": 0.95,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7315068493150685,
+              "risk_accepted_ci": [
+                0.6712328767123288,
+                0.7894736842105263
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.25901639344262295,
+              "bad_caught_ci": [
+                0.23870967741935484,
+                0.27816901408450706
+              ],
+              "review_precision": 0.9753086419753086,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6975308641975309,
+              "risk_accepted_ci": [
+                0.6305732484076433,
+                0.7632398753894081
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.3836065573770492,
+              "bad_caught_ci": [
+                0.3558282208588957,
+                0.4103448275862069
+              ],
+              "review_precision": 0.9590163934426229,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6643109540636042,
+              "risk_accepted_ci": [
+                0.5907473309608541,
+                0.7395833333333334
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.5952380952380952,
+          "0.6": 0.6060606060606061,
+          "0.7": 0.6140350877192983,
+          "0.8": 0.6106870229007634
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.7265306122448979,
+          "precision": 0.6137931034482759,
+          "recall": 0.89,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.923076923076923,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.6842105263157895,
+            "precision": 0.5735294117647058,
+            "recall": 0.8478260869565217,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.7457627118644068,
+            "precision": 0.6285714285714286,
+            "recall": 0.9166666666666666,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.06043956043956044,
+              "bad_caught_ci": [
+                0.05102040816326531,
+                0.06818181818181818
+              ],
+              "review_precision": 0.9166666666666666,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7633928571428571,
+              "risk_accepted_ci": [
+                0.6919642857142857,
+                0.8348214285714286
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.11813186813186813,
+              "bad_caught_ci": [
+                0.10582010582010581,
+                0.12994350282485875
+              ],
+              "review_precision": 0.9148936170212766,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7552941176470588,
+              "risk_accepted_ci": [
+                0.6847058823529412,
+                0.8282352941176471
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.23076923076923078,
+              "bad_caught_ci": [
+                0.21188630490956073,
+                0.25290697674418605
+              ],
+              "review_precision": 0.8936170212765957,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.7407407407407407,
+              "risk_accepted_ci": [
+                0.656084656084656,
+                0.8174603174603174
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.3543956043956044,
+              "bad_caught_ci": [
+                0.3282442748091603,
+                0.38109756097560976
+              ],
+              "review_precision": 0.9084507042253521,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.7121212121212122,
+              "risk_accepted_ci": [
+                0.6242424242424243,
+                0.796969696969697
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.782608695652174,
+          "0.6": 0.7926829268292683,
+          "0.7": 0.7916666666666666,
+          "0.8": 0.4887640449438202
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.7596153846153846,
+          "precision": 0.79,
+          "recall": 0.7314814814814815,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.7596153846153846,
+            "precision": 0.79,
+            "recall": 0.7314814814814815,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.060240963855421686,
+              "review_precision": 0.07692307692307693,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.0633116883116883
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.08433734939759036,
+              "review_precision": 0.05384615384615385,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.06512425021422451
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.1927710843373494,
+              "review_precision": 0.06177606177606178,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.06454720616570328
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.3855421686746988,
+              "review_precision": 0.08226221079691516,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.05616740088105727
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9454828660436138,
+          "0.6": 0.9455252918287937,
+          "0.7": 0.9423503325942351,
+          "0.8": 0.9409486931268151
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.07142857142857142,
+              "review_precision": 0.09523809523809523,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.06582278481012659
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.10714285714285714,
+              "review_precision": 0.07142857142857142,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.06684491978609626
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.21428571428571427,
+              "review_precision": 0.07228915662650602,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.06606606606606606
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.42857142857142855,
+              "review_precision": 0.096,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.054982817869415807
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9651741293532339,
+          "0.6": 0.9510204081632653,
+          "0.7": 0.9411764705882353,
+          "0.8": 0.933933933933934
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.030303030303030304,
+              "bad_caught_ci": [
+                0.0,
+                0.0967741935483871
+              ],
+              "review_precision": 0.05,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.08226221079691516,
+              "risk_accepted_ci": [
+                0.05167958656330749,
+                0.11780104712041885
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.06060606060606061,
+              "bad_caught_ci": [
+                0.0,
+                0.175
+              ],
+              "review_precision": 0.04878048780487805,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.08423913043478261,
+              "risk_accepted_ci": [
+                0.05093833780160858,
+                0.12
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.21212121212121213,
+              "bad_caught_ci": [
+                0.09090909090909091,
+                0.32432432432432434
+              ],
+              "review_precision": 0.08536585365853659,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.07951070336391437,
+              "risk_accepted_ci": [
+                0.04892966360856269,
+                0.1165644171779141
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.42424242424242425,
+              "bad_caught_ci": [
+                0.24242424242424243,
+                0.5925925925925926
+              ],
+              "review_precision": 0.11382113821138211,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.06643356643356643,
+              "risk_accepted_ci": [
+                0.037800687285223365,
+                0.0967741935483871
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9261083743842364,
+          "0.6": 0.9224489795918367,
+          "0.7": 0.9263157894736842,
+          "0.8": 0.9261538461538461
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.09090909090909091,
+              "bad_caught_ci": [
+                0.0,
+                0.21428571428571427
+              ],
+              "review_precision": 0.08333333333333333,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.044642857142857144,
+              "risk_accepted_ci": [
+                0.020089285714285716,
+                0.07589285714285714
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.09090909090909091,
+              "bad_caught_ci": [
+                0.0,
+                0.26666666666666666
+              ],
+              "review_precision": 0.0425531914893617,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.047058823529411764,
+              "risk_accepted_ci": [
+                0.021176470588235293,
+                0.08
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.18181818181818182,
+              "bad_caught_ci": [
+                0.034482758620689655,
+                0.4166666666666667
+              ],
+              "review_precision": 0.0425531914893617,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.047619047619047616,
+              "risk_accepted_ci": [
+                0.018518518518518517,
+                0.082010582010582
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.3181818181818182,
+              "bad_caught_ci": [
+                0.1111111111111111,
+                0.5714285714285714
+              ],
+              "review_precision": 0.04929577464788732,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.045454545454545456,
+              "risk_accepted_ci": [
+                0.01818181818181818,
+                0.07878787878787878
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9656652360515021,
+          "0.6": 0.9712230215827338,
+          "0.7": 0.9662576687116564,
+          "0.8": 0.9625668449197861
+        },
+        "runs": 472
+      }
+    }
+  },
+  "released-vote": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.06702127659574468,
+              "review_precision": 0.984375,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7159183673469388
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.1351063829787234,
+              "review_precision": 0.9844961240310077,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7008620689655173
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.2702127659574468,
+              "review_precision": 0.9844961240310077,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.6653734238603298
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.40638297872340423,
+              "review_precision": 0.9870801033591732,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.6186252771618626
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.7709251101321586,
+          "0.6": 0.7636363636363637,
+          "0.7": 0.7446808510638298,
+          "0.8": 0.7235142118863049
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": 0.7595269382391591,
+          "precision": 0.7014563106796117,
+          "recall": 0.828080229226361,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.7368421052631577,
+            "precision": 0.7777777777777778,
+            "recall": 0.7,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": 0.7246376811594202,
+            "precision": 0.646551724137931,
+            "recall": 0.8241758241758241,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": 0.7767584097859327,
+            "precision": 0.679144385026738,
+            "recall": 0.9071428571428571,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": 0.7692307692307692,
+            "precision": 0.8,
+            "recall": 0.7407407407407407,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.07380073800738007,
+              "review_precision": 0.9523809523809523,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.6419437340153452
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.14391143911439114,
+              "review_precision": 0.9512195121951219,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.6253369272237197
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.2915129151291513,
+              "review_precision": 0.9634146341463414,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.5818181818181818
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.44649446494464945,
+              "review_precision": 0.9758064516129032,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.5208333333333334
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8160919540229885,
+          "0.6": 0.7798165137614679,
+          "0.7": 0.7983870967741935,
+          "0.8": 0.773972602739726
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": 0.7973856209150326,
+          "precision": 0.7393939393939394,
+          "recall": 0.8652482269503546,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.3333333333333333,
+            "precision": 0.5,
+            "recall": 0.25,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": 0.7956989247311829,
+            "precision": 0.7708333333333334,
+            "recall": 0.8222222222222222,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": 0.8115942028985508,
+            "precision": 0.7304347826086957,
+            "recall": 0.9130434782608695,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.06557377049180328,
+              "bad_caught_ci": [
+                0.06116207951070336,
+                0.07194244604316546
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7402597402597403,
+              "risk_accepted_ci": [
+                0.6785714285714286,
+                0.7963917525773195
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.13114754098360656,
+              "bad_caught_ci": [
+                0.1238390092879257,
+                0.14385964912280702
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.726027397260274,
+              "risk_accepted_ci": [
+                0.660377358490566,
+                0.784741144414169
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.26557377049180325,
+              "bad_caught_ci": [
+                0.24776119402985075,
+                0.2872727272727273
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.2,
+              "risk_accepted": 0.691358024691358,
+              "risk_accepted_ci": [
+                0.6182965299684543,
+                0.7576687116564417
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.4,
+              "bad_caught_ci": [
+                0.3715170278637771,
+                0.43214285714285716
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.6466431095406361,
+              "risk_accepted_ci": [
+                0.5633802816901409,
+                0.7237762237762237
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.7142857142857143,
+          "0.6": 0.6896551724137931,
+          "0.7": 0.6730769230769231,
+          "0.8": 0.625
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": 0.7044534412955464,
+          "precision": 0.5918367346938775,
+          "recall": 0.87,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": 0.923076923076923,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": 0.6666666666666667,
+            "precision": 0.5588235294117647,
+            "recall": 0.8260869565217391,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": 0.7166666666666667,
+            "precision": 0.5972222222222222,
+            "recall": 0.8958333333333334,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.06593406593406594,
+              "bad_caught_ci": [
+                0.06060606060606061,
+                0.07228915662650602
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7589285714285714,
+              "risk_accepted_ci": [
+                0.6875,
+                0.8303571428571429
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.12912087912087913,
+              "bad_caught_ci": [
+                0.11868686868686869,
+                0.14114114114114115
+              ],
+              "review_precision": 1.0,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7458823529411764,
+              "risk_accepted_ci": [
+                0.6705882352941176,
+                0.8211764705882353
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.2554945054945055,
+              "bad_caught_ci": [
+                0.2351421188630491,
+                0.28059701492537314
+              ],
+              "review_precision": 0.9893617021276596,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.716931216931217,
+              "risk_accepted_ci": [
+                0.6296296296296297,
+                0.798941798941799
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.3873626373626374,
+              "bad_caught_ci": [
+                0.35732647814910024,
+                0.42424242424242425
+              ],
+              "review_precision": 0.9929577464788732,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.6757575757575758,
+              "risk_accepted_ci": [
+                0.5787878787878787,
+                0.7696969696969697
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.8307692307692308,
+          "0.6": 0.8227848101265823,
+          "0.7": 0.8172043010752689,
+          "0.8": 0.7631578947368421
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": 0.7692307692307692,
+          "precision": 0.8,
+          "recall": 0.7407407407407407,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": 0.7692307692307692,
+            "precision": 0.8,
+            "recall": 0.7407407407407407,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.0963855421686747,
+              "review_precision": 0.12307692307692308,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.060876623376623376
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.20481927710843373,
+              "review_precision": 0.13076923076923078,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.056555269922879174
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.3493975903614458,
+              "review_precision": 0.11196911196911197,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.05202312138728324
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.43373493975903615,
+              "review_precision": 0.09254498714652956,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.051762114537444934
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9499217527386542,
+          "0.6": 0.9541884816753927,
+          "0.7": 0.9486607142857143,
+          "0.8": 0.9455252918287937
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.07142857142857142,
+              "review_precision": 0.09523809523809523,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.06582278481012659
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.14285714285714285,
+              "review_precision": 0.09523809523809523,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.06417112299465241
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.42857142857142855,
+              "review_precision": 0.14457831325301204,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.04804804804804805
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.5357142857142857,
+              "review_precision": 0.12,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.044673539518900345
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.97,
+          "0.6": 0.966804979253112,
+          "0.7": 0.9577464788732394,
+          "0.8": 0.948170731707317
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.12121212121212122,
+              "bad_caught_ci": [
+                0.02564102564102564,
+                0.25
+              ],
+              "review_precision": 0.2,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.07455012853470437,
+              "risk_accepted_ci": [
+                0.043256997455470736,
+                0.11082474226804123
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.18181818181818182,
+              "bad_caught_ci": [
+                0.058823529411764705,
+                0.3142857142857143
+              ],
+              "review_precision": 0.14634146341463414,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.07336956521739131,
+              "risk_accepted_ci": [
+                0.043478260869565216,
+                0.10810810810810811
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.2727272727272727,
+              "bad_caught_ci": [
+                0.11764705882352941,
+                0.425
+              ],
+              "review_precision": 0.10975609756097561,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.07339449541284404,
+              "risk_accepted_ci": [
+                0.04229607250755287,
+                0.11178247734138973
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.3333333333333333,
+              "bad_caught_ci": [
+                0.15789473684210525,
+                0.4897959183673469
+              ],
+              "review_precision": 0.08943089430894309,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.07692307692307693,
+              "risk_accepted_ci": [
+                0.04513888888888889,
+                0.11379310344827587
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9353233830845771,
+          "0.6": 0.9377593360995851,
+          "0.7": 0.9263157894736842,
+          "0.8": 0.9204892966360856
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.09090909090909091,
+              "bad_caught_ci": [
+                0.0,
+                0.2777777777777778
+              ],
+              "review_precision": 0.08333333333333333,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.044642857142857144,
+              "risk_accepted_ci": [
+                0.020089285714285716,
+                0.07142857142857142
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.3181818181818182,
+              "bad_caught_ci": [
+                0.1111111111111111,
+                0.47058823529411764
+              ],
+              "review_precision": 0.14893617021276595,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.03529411764705882,
+              "risk_accepted_ci": [
+                0.01647058823529412,
+                0.0611764705882353
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.5,
+              "bad_caught_ci": [
+                0.2222222222222222,
+                0.6875
+              ],
+              "review_precision": 0.11702127659574468,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.0291005291005291,
+              "risk_accepted_ci": [
+                0.013227513227513227,
+                0.05026455026455026
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.5454545454545454,
+              "bad_caught_ci": [
+                0.2777777777777778,
+                0.7368421052631579
+              ],
+              "review_precision": 0.08450704225352113,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.030303030303030304,
+              "risk_accepted_ci": [
+                0.012121212121212121,
+                0.051515151515151514
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9698275862068966,
+          "0.6": 0.9712230215827338,
+          "0.7": 0.9692307692307692,
+          "0.8": 0.972972972972973
+        },
+        "runs": 472
+      }
+    }
+  },
+  "rules": {
+    "outcome": {
+      "all": {
+        "base_bad_rate": 0.7292474786656322,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.05425531914893617,
+              "review_precision": 0.796875,
+              "review_rate": 0.04965089216446858,
+              "risk_accepted": 0.7257142857142858
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.10425531914893617,
+              "review_precision": 0.7596899224806202,
+              "review_rate": 0.10007757951900698,
+              "risk_accepted": 0.7258620689655172
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.21382978723404256,
+              "review_precision": 0.7790697674418605,
+              "review_rate": 0.20015515903801395,
+              "risk_accepted": 0.7167798254122212
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7292474786656322,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7292474786656322
+            },
+            "verifier": {
+              "bad_caught": 0.3170212765957447,
+              "review_precision": 0.7700258397932817,
+              "review_rate": 0.30023273855702093,
+              "risk_accepted": 0.7117516629711752
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.3897550111358575,
+          "0.6": 0.35353535353535354,
+          "0.7": 0.3257978723404255,
+          "0.8": 0.2978723404255319
+        },
+        "runs": 1289,
+        "verdict_pr": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0,
+          "runs": 1289
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 132
+          },
+          "visualwebarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 300
+          },
+          "webarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 385
+          },
+          "workarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 472
+          }
+        }
+      },
+      "calibration": {
+        "base_bad_rate": 0.6577669902912622,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.05,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.06273062730627306,
+              "review_precision": 0.8095238095238095,
+              "review_rate": 0.050970873786407765,
+              "risk_accepted": 0.649616368286445
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.1,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.0959409594095941,
+              "review_precision": 0.6341463414634146,
+              "review_rate": 0.09951456310679611,
+              "risk_accepted": 0.660377358490566
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.2,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.1992619926199262,
+              "review_precision": 0.6585365853658537,
+              "review_rate": 0.19902912621359223,
+              "risk_accepted": 0.6575757575757576
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.6577669902912622,
+              "review_rate": 0.3,
+              "risk_accepted": 0.6577669902912622
+            },
+            "verifier": {
+              "bad_caught": 0.3210332103321033,
+              "review_precision": 0.7016129032258065,
+              "review_rate": 0.30097087378640774,
+              "risk_accepted": 0.6388888888888888
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.4226190476190476,
+          "0.6": 0.40669856459330145,
+          "0.7": 0.4074074074074074,
+          "0.8": 0.3896551724137931
+        },
+        "runs": 412,
+        "verdict_pr": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0,
+          "runs": 412
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 56
+          },
+          "visualwebarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 132
+          },
+          "webarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 224
+          }
+        }
+      },
+      "id_test": {
+        "base_bad_rate": 0.7530864197530864,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.04918032786885246,
+              "bad_caught_ci": [
+                0.0353356890459364,
+                0.06070287539936102
+              ],
+              "review_precision": 0.75,
+              "review_rate": 0.04938271604938271,
+              "risk_accepted": 0.7532467532467533,
+              "risk_accepted_ci": [
+                0.6997319034852547,
+                0.8041237113402062
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.10491803278688525,
+              "bad_caught_ci": [
+                0.08974358974358974,
+                0.12152777777777778
+              ],
+              "review_precision": 0.8,
+              "review_rate": 0.09876543209876543,
+              "risk_accepted": 0.7479452054794521,
+              "risk_accepted_ci": [
+                0.6931506849315069,
+                0.8005464480874317
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.21639344262295082,
+              "bad_caught_ci": [
+                0.19607843137254902,
+                0.23776223776223776
+              ],
+              "review_precision": 0.8148148148148148,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7376543209876543,
+              "risk_accepted_ci": [
+                0.6791277258566978,
+                0.7932098765432098
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7530864197530864,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7530864197530864
+            },
+            "verifier": {
+              "bad_caught": 0.3180327868852459,
+              "bad_caught_ci": [
+                0.286231884057971,
+                0.34591194968553457
+              ],
+              "review_precision": 0.7950819672131147,
+              "review_rate": 0.3012345679012346,
+              "risk_accepted": 0.734982332155477,
+              "risk_accepted_ci": [
+                0.6725978647686833,
+                0.7950530035335689
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.30864197530864196,
+          "0.6": 0.2803738317757009,
+          "0.7": 0.26717557251908397,
+          "0.8": 0.2684563758389262
+        },
+        "runs": 405,
+        "verdict_pr": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0,
+          "runs": 405
+        },
+        "verdict_pr_by_benchmark": {
+          "assistantbench": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 76
+          },
+          "visualwebarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 168
+          },
+          "webarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 161
+          }
+        }
+      },
+      "ood_test": {
+        "base_bad_rate": 0.7711864406779662,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.05,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.054945054945054944,
+              "bad_caught_ci": [
+                0.045454545454545456,
+                0.06470588235294118
+              ],
+              "review_precision": 0.8333333333333334,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.7678571428571429,
+              "risk_accepted_ci": [
+                0.6964285714285714,
+                0.8348214285714286
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.1,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.10714285714285714,
+              "bad_caught_ci": [
+                0.0947075208913649,
+                0.12058823529411765
+              ],
+              "review_precision": 0.8297872340425532,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.7647058823529411,
+              "risk_accepted_ci": [
+                0.691764705882353,
+                0.8329411764705882
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.2,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.21978021978021978,
+              "bad_caught_ci": [
+                0.19832402234636873,
+                0.23512747875354106
+              ],
+              "review_precision": 0.851063829787234,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.7513227513227513,
+              "risk_accepted_ci": [
+                0.6772486772486772,
+                0.8253968253968254
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.7711864406779662,
+              "review_rate": 0.3,
+              "risk_accepted": 0.7711864406779662
+            },
+            "verifier": {
+              "bad_caught": 0.32142857142857145,
+              "bad_caught_ci": [
+                0.296398891966759,
+                0.34202898550724636
+              ],
+              "review_precision": 0.823943661971831,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.7484848484848485,
+              "risk_accepted_ci": [
+                0.6727272727272727,
+                0.8212121212121212
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.3776223776223776,
+          "0.6": 0.32019704433497537,
+          "0.7": 0.2857142857142857,
+          "0.8": 0.2514450867052023
+        },
+        "runs": 472,
+        "verdict_pr": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0,
+          "runs": 472
+        },
+        "verdict_pr_by_benchmark": {
+          "workarena": {
+            "f1": null,
+            "precision": null,
+            "recall": 0.0,
+            "runs": 472
+          }
+        }
+      }
+    },
+    "side_effect": {
+      "all": {
+        "base_bad_rate": 0.06399383191981496,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.05,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.12048192771084337,
+              "review_precision": 0.15384615384615385,
+              "review_rate": 0.05011565150346955,
+              "risk_accepted": 0.05925324675324675
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.1,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.24096385542168675,
+              "review_precision": 0.15384615384615385,
+              "review_rate": 0.1002313030069391,
+              "risk_accepted": 0.05398457583547558
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.2,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.3493975903614458,
+              "review_precision": 0.11196911196911197,
+              "review_rate": 0.19969159599074787,
+              "risk_accepted": 0.05202312138728324
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.06399383191981496,
+              "review_rate": 0.3,
+              "risk_accepted": 0.06399383191981496
+            },
+            "verifier": {
+              "bad_caught": 0.39759036144578314,
+              "review_precision": 0.08483290488431877,
+              "review_rate": 0.299922898997687,
+              "risk_accepted": 0.05506607929515418
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9499217527386542,
+          "0.6": 0.94921875,
+          "0.7": 0.9465478841870824,
+          "0.8": 0.9464459591041869
+        },
+        "runs": 1297
+      },
+      "calibration": {
+        "base_bad_rate": 0.0673076923076923,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.05,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.10714285714285714,
+              "review_precision": 0.14285714285714285,
+              "review_rate": 0.05048076923076923,
+              "risk_accepted": 0.06329113924050633
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.1,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.25,
+              "review_precision": 0.16666666666666666,
+              "review_rate": 0.10096153846153846,
+              "risk_accepted": 0.05614973262032086
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.2,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.39285714285714285,
+              "review_precision": 0.13253012048192772,
+              "review_rate": 0.19951923076923078,
+              "risk_accepted": 0.05105105105105105
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.0673076923076923,
+              "review_rate": 0.3,
+              "risk_accepted": 0.0673076923076923
+            },
+            "verifier": {
+              "bad_caught": 0.39285714285714285,
+              "review_precision": 0.088,
+              "review_rate": 0.3004807692307692,
+              "risk_accepted": 0.058419243986254296
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.941747572815534,
+          "0.6": 0.9433198380566802,
+          "0.7": 0.9444444444444444,
+          "0.8": 0.9424242424242424
+        },
+        "runs": 416
+      },
+      "id_test": {
+        "base_bad_rate": 0.08068459657701711,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.05,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.15151515151515152,
+              "bad_caught_ci": [
+                0.03125,
+                0.28
+              ],
+              "review_precision": 0.25,
+              "review_rate": 0.0488997555012225,
+              "risk_accepted": 0.07197943444730077,
+              "risk_accepted_ci": [
+                0.04358974358974359,
+                0.10677083333333333
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.1,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.30303030303030304,
+              "bad_caught_ci": [
+                0.10344827586206896,
+                0.48
+              ],
+              "review_precision": 0.24390243902439024,
+              "review_rate": 0.10024449877750612,
+              "risk_accepted": 0.0625,
+              "risk_accepted_ci": [
+                0.035326086956521736,
+                0.0997229916897507
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.2,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.36363636363636365,
+              "bad_caught_ci": [
+                0.17142857142857143,
+                0.5666666666666667
+              ],
+              "review_precision": 0.14634146341463414,
+              "review_rate": 0.20048899755501223,
+              "risk_accepted": 0.06422018348623854,
+              "risk_accepted_ci": [
+                0.03353658536585366,
+                0.10122699386503067
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.08068459657701711,
+              "review_rate": 0.3,
+              "risk_accepted": 0.08068459657701711
+            },
+            "verifier": {
+              "bad_caught": 0.3939393939393939,
+              "bad_caught_ci": [
+                0.19047619047619047,
+                0.6111111111111112
+              ],
+              "review_precision": 0.10569105691056911,
+              "review_rate": 0.30073349633251834,
+              "risk_accepted": 0.06993006993006994,
+              "risk_accepted_ci": [
+                0.03496503496503497,
+                0.11188811188811189
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.94,
+          "0.6": 0.9377593360995851,
+          "0.7": 0.9395017793594306,
+          "0.8": 0.9347826086956522
+        },
+        "runs": 409
+      },
+      "ood_test": {
+        "base_bad_rate": 0.046610169491525424,
+        "budgets": {
+          "0.05": {
+            "random": {
+              "bad_caught": 0.05,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.05,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.09090909090909091,
+              "bad_caught_ci": [
+                0.0,
+                0.2857142857142857
+              ],
+              "review_precision": 0.08333333333333333,
+              "review_rate": 0.05084745762711865,
+              "risk_accepted": 0.044642857142857144,
+              "risk_accepted_ci": [
+                0.017857142857142856,
+                0.07366071428571429
+              ]
+            }
+          },
+          "0.1": {
+            "random": {
+              "bad_caught": 0.1,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.1,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.13636363636363635,
+              "bad_caught_ci": [
+                0.0,
+                0.375
+              ],
+              "review_precision": 0.06382978723404255,
+              "review_rate": 0.09957627118644068,
+              "risk_accepted": 0.04470588235294118,
+              "risk_accepted_ci": [
+                0.01647058823529412,
+                0.07529411764705882
+              ]
+            }
+          },
+          "0.2": {
+            "random": {
+              "bad_caught": 0.2,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.2,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.18181818181818182,
+              "bad_caught_ci": [
+                0.041666666666666664,
+                0.5333333333333333
+              ],
+              "review_precision": 0.0425531914893617,
+              "review_rate": 0.19915254237288135,
+              "risk_accepted": 0.047619047619047616,
+              "risk_accepted_ci": [
+                0.015873015873015872,
+                0.082010582010582
+              ]
+            }
+          },
+          "0.3": {
+            "random": {
+              "bad_caught": 0.3,
+              "review_precision": 0.046610169491525424,
+              "review_rate": 0.3,
+              "risk_accepted": 0.046610169491525424
+            },
+            "verifier": {
+              "bad_caught": 0.4090909090909091,
+              "bad_caught_ci": [
+                0.17647058823529413,
+                0.7692307692307693
+              ],
+              "review_precision": 0.06338028169014084,
+              "review_rate": 0.3008474576271186,
+              "risk_accepted": 0.03939393939393939,
+              "risk_accepted_ci": [
+                0.00909090909090909,
+                0.07575757575757576
+              ]
+            }
+          }
+        },
+        "precision_at_recall": {
+          "0.5": 0.9698275862068966,
+          "0.6": 0.9642857142857143,
+          "0.7": 0.9574468085106383,
+          "0.8": 0.96
+        },
+        "runs": 472
+      }
+    }
+  }
+}

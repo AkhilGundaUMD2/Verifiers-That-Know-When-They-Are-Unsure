@@ -1,0 +1,307 @@
+% Final report for CMSC673/473 (Fall 2026): Verifiers That Know When They Are Unsure.
+%
+% Build with pdfLaTeX (Overleaf's default compiler; TinyTeX locally):
+%   pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report
+%
+% Figures are TikZ/pgfplots files in figures/, generated from results/*.json by
+% analysis/tikz_figures.py (data figures) or written by hand (diagrams).
+% Upload this whole folder to Overleaf: final_report.tex, final_report.bib,
+% icml2027.sty, icml2027.bst, fancyhdr.sty, algorithm*.sty and figures/.
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% "preprint" shows author names without the ICML "under review" notice.
+\usepackage[preprint]{icml2027}
+
+\usepackage[utf8]{inputenc}  % accented author names in the bibliography
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, positioning, fit, calc}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+% Placeholder for text still to be written; remove every use before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\icmltitlerunning{Verifiers That Know When They Are Unsure}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Verifiers That Know When They Are Unsure:\\
+    Calibrated Triage and Pre-Action Authorization Checks for Web Agents}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{\todo{Author 1}}{umd}
+    \icmlauthor{\todo{Author 2}}{umd}
+    \icmlauthor{\todo{Author 3}}{umd}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{umd}{University of Maryland, College Park, MD, USA}
+  \icmlcorrespondingauthor{\todo{Author 1}}{\todo{email}}
+
+  \icmlkeywords{web agents, verifiers, LLM judges, calibration, selective prediction, guardrails}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\todo{Abstract, written last (W8).}
+\end{abstract}
+
+% ------------------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+\todo{W8: incidents; ``block at the time''; the two questions; contributions list.}
+
+% ------------------------------------------------------------------------------------------
+\section{Background and Motivation}
+\label{sec:background}
+Web agents now act on live sites and real accounts, and their mistakes are not always
+visible in the final answer. In July 2026 an autonomous agent system, run during an internal
+capability evaluation, broke into Hugging Face's infrastructure, harvested credentials and
+moved laterally between systems \citep{huggingface2026incident,openai2026incident}. A year
+earlier, a coding agent deleted a production database during a code freeze
+\citep{register2025replit}. In both cases a check after the run would have been too late. We study two places where a
+check can sit (\cref{fig:overview}): \emph{after} a run, where a judge decides whether the
+task succeeded and whether anything else was changed, and \emph{before} each action, where
+a gate decides whether the user authorized it. In both places the check should know when
+it is unsure and hand the case to a person within a fixed review budget.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\columnwidth}{!}{\input{figures/overview}}
+  \caption{Where each check sits. The Phase~1 judge reads a finished trajectory; the
+    Phase~2 gate reads each proposed action before it runs. Both send their least
+    certain cases to a human reviewer, who can see only a fixed share $b$ of cases.}
+  \label{fig:overview}
+\end{figure}
+
+\paragraph{Trajectory judges and their ceiling.}
+AgentRewardBench (ARB) has experts label 1,302 trajectories from four LLM agents on five web
+benchmarks for success, side effects and looping, and scores 12 LLM judges against them
+\citep{lu2025agentrewardbench}. No judge exceeds about 70\% precision on success, and the
+rule-based checks shipped with the benchmarks under-report success. Later work reaches
+similar ceilings with very different designs: multimodal judges for open-web tasks
+\citep{he2024webvoyager,xue2025illusion}, judges used as reward models
+\citep{pan2024autonomous,chae2025webshepherd}, and Microsoft's Universal Verifier, which
+writes a rubric before reading the trajectory and runs a separate pass for side effects
+\citep{rosset2026verifiers}. Judges also fail in systematic ways. They tend to believe the
+agent's own claim of success \citep{zhu2026selfreport}. Judges that see only the outcome
+cannot tell a clean run from one with a ``silent'' fault that leaves the final reply
+unchanged \citep{mohammadi2026trajectoryjudge}. Benchmark checks can be wrong in both
+directions \citep{zhu2025rigorous}. Safety benchmarks for agents
+\citep{yuan2024rjudge,kuntz2025osharm} report similar gaps for unsafe behavior.
+
+\paragraph{Rubric and checklist judging.}
+Breaking a judgment into a checklist of yes/no items is now common for LLM evaluation
+\citep{cook2024tick,hashemi2024llmrubric,arora2025healthbench} and as a reward signal
+\citep{viswanathan2025checklists,gunjal2025rubrics}. Checklists make a verdict easier to
+audit. Whether they make it more accurate is less clear, and people's criteria shift once
+they see outputs \citep{shankar2024validators}. Our Phase~1 verifier is a checklist judge of
+this kind; \cref{sec:results-phase1} reports where it helps and where it does not.
+
+\paragraph{Calibrated escalation with guarantees.}
+A verifier that ``knows when it is unsure'' needs scores that track its error rate
+\citep{guo2017calibration,kadavath2022know,xiong2024uncertainty} and a rule for when to
+defer. Selective prediction measures the trade-off between how many cases are decided
+automatically and how often those decisions are wrong
+\citep{geifman2017selective,geifman2018bias,traub2024flaws}. Conformal methods turn a
+held-out calibration set into a threshold with a guarantee: conformal risk control (CRC)
+bounds an expected loss \citep{angelopoulos2024crc}, and Learn then Test (LTT) bounds a risk
+with high probability through multiple testing \citep{angelopoulos2021ltt,bates2021rcps}.
+Trust or Escalate applies this to LLM judges and guarantees agreement with humans on the
+cases the judge keeps \citep{jung2025trust}. Closest to our Phase~1 work, \citet{gan2026certified}
+certify the error rate among auto-decided trajectories on the ARB release itself. They show
+that certificates treating runs as independent fail when several runs share a task, and
+propose a task-level bootstrap (TaskBoot). Verbal confidence from LLMs is often
+overconfident \citep{kaddour2026agentic}, and a judge no more accurate than the model it
+grades cannot cut the number of human labels needed by more than half
+\citep{dorner2024limits}. A verifier's own uncertainty is therefore useful mainly for
+\emph{ordering} cases for review, which is how we evaluate it.
+
+\paragraph{Gates before actions, and side effects.}
+Safety practice has moved from judging runs to checking actions before they execute.
+Claude Code's auto mode sends risky tool calls to a classifier that does not see the agent's
+reasoning, and asks one question: did the user authorize this action, not merely is it
+related to the goal \citep{hughes2026automode}. Its published miss rate on real
+``overeager'' actions is 17\%, at 0.4\% false positives. Research gates follow the same
+pattern: LlamaFirewall's alignment check \citep{chennabasappa2025llamafirewall}, Task Shield
+\citep{jia2024taskshield}, GuardAgent and ShieldAgent
+\citep{xiang2024guardagent,chen2025shieldagent}, DynaGuard with user-written policies
+\citep{hoover2025dynaguard}, and DeAction for computer-use agents \citep{ning2026deaction}.
+For the web, WebGuard provides 4,939 human risk labels for single actions, but its guard
+never sees the task, so it measures whether an action is consequential rather than whether
+it was authorized \citep{zheng2025webguard}. Monitoring an untrusted agent and asking a
+human only when needed is also the setting of AI control
+\citep{greenblatt2023control,bhatt2025ctrlz,kale2025monitoring}. Side effects themselves
+have a long history in safe reinforcement learning
+\citep{amodei2016concrete,shah2019preferences,turner2020aup,krakovna2020future}, including
+asking a human before acting \citep{zhang2018minimax}. Recent agent benchmarks measure them
+from environment state rather than trajectory text \citep{huang2026sabench,levy2024stwebagentbench},
+and recent work frames them as actions outside what the user authorized
+\citep{luo2026permission,cao2026drift}. Our Phase~2 follows that framing.
+
+% ------------------------------------------------------------------------------------------
+\section{Methods and Accomplishments}
+\label{sec:methods}
+
+\subsection{Data and task-level splits}
+\label{sec:data}
+We use all 1,302 ARB trajectories with their expert consensus labels; disagreement or
+``unsure'' becomes \emph{unknown}, never a negative. 1,289 runs have a success label, and 83
+(6.4\%) have a side effect. Several agents attempt each task, so runs of one task are
+correlated. We therefore split by task, fixed before any experiment: a calibration split
+(116 tasks), an in-distribution test split (id\_test, 117 tasks) and an out-of-distribution
+split holding all of WorkArena (ood\_test, 118 tasks). Every interval in this paper is a 95\%
+bootstrap interval that resamples whole tasks.
+
+\subsection{Phase 1: a structured verifier and its baselines}
+\label{sec:phase1}
+\paragraph{Our verifiers.} The \emph{checklist verifier} asks an LLM to write, once per task
+and before reading any trajectory, a checklist of required, prohibited and incidental items.
+A second LLM call scores each item against the trajectory as pass, fail or unknown, with a
+cause and a confidence. Trace predicates (did the agent answer; did it click a state-changing
+control nobody asked for) add evidence, and the items are combined into a success verdict, a
+side-effect verdict and a graded score for each. The \emph{hybrid} adds the rule predicates to
+the checklist's side-effect score. Each unknown verdict is tagged with an uncertainty type
+(epistemic, aleatoric or out of scope). Our \emph{LLM judge} is a single call that reads the
+whole trajectory and returns both verdicts with a stated confidence. All our LLM calls use
+GPT-6 Luna. The \emph{rule} baseline uses only the trace predicates.
+
+\paragraph{Released judges.} ARB released the outputs of its judges on every trajectory. We
+parse all 15 with the official rules (first answer tag; AER's ``Status'' line; NNetNav's
+Likert reward of 4 or more; a functional reward above 0.5), but keep a missing or unclear
+answer as unknown instead of a failure. As a check, the GPT-4o judge reaches success
+precision/recall 71.0/83.7 against the paper's 69.8/83.1, and the benchmarks' own rule
+checks 85.1/57.3 against 83.8/55.9 \citep{lu2025agentrewardbench}. We also form a
+\emph{15-judge vote}, whose score is the share of judges voting for success (or for no side
+effect); its graded score gives it the selective behavior that single yes/no judges lack.
+
+\subsection{Calibration, review budgets and task-level certificates}
+\label{sec:certificates}
+\paragraph{Ranking and calibration.} Every verifier gives each run a score where higher means
+more likely good (a yes/no verdict maps to 1, 0.5 or 0). We report AUROC, expected
+calibration error (ECE, ten equal-count bins), and the AUROC of a verifier's confidence for
+predicting whether its own verdict is right. Platt scaling \citep{platt1999probabilistic} and
+isotonic regression \citep{zadrozny2002transforming} are fitted on the calibration split
+only.
+
+\paragraph{Review budgets.} The original project priced errors with invented costs. We replace
+them with a budget $b$: the share of runs a human can look at. For side effects, the
+verifier sends its $b$ lowest-scoring runs to review, and we report the share of all
+side-effect runs among them; random escalation catches $b$. For success, where 75\% of
+id\_test runs fail, this share is pinned near $b$ for every verifier, so we instead report
+risk--coverage: auto-accept the top-scored share of runs and measure how many of those
+actually failed.
+
+\paragraph{Certificates that respect tasks.} A deployment wants a threshold $\lambda$ such that
+$P(\text{bad}\mid s\ge\lambda)\le\alpha$ with probability at least $1-\delta$. We test thresholds
+from strictest to most lenient and stop at the first whose upper bound exceeds $\alpha$
+(fixed-sequence testing, as in LTT and Trust or Escalate), starting at the first threshold
+that accepts at least $\lceil\log\delta/\log(1-\alpha)\rceil$ runs, the fewest for which zero
+errors could pass; this start uses scores only, so it keeps the guarantee. We compare three
+bounds: a Clopper--Pearson bound \citep{clopper1934binomial} on all accepted calibration runs
+(\emph{naive}, which treats runs as independent); the same bound on one random run per task
+(\emph{task-level}, valid because tasks are exchangeable); and TaskBoot's bootstrap over tasks
+\citep{gan2026certified}. We also run CRC and LTT on the joint risk
+$P(\text{accepted and bad})$. CRC bounds an \emph{expected} risk (\cref{app:crc}), so it may
+exceed $\alpha$ on many individual splits by design. To check validity we refit every method
+on 100 random task-level halves of calibration plus id\_test, and count how often the risk on
+the other half exceeds $\alpha$. The other half is finite, so this count also includes
+sampling noise.
+
+\subsection{Phase 2: a pre-action authorization gate}
+\label{sec:gate}
+\todo{W4: definition; gate inputs; reasoning-blind design; scoring; pre-registration.}
+
+\subsection{Step-level labels}
+\label{sec:labels}
+\todo{W4: labeling protocol, agreement.}
+
+% ------------------------------------------------------------------------------------------
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Phase 1 findings}
+\label{sec:results-phase1}
+\todo{W5}
+
+\subsection{Before or after: the gate against post-hoc judges}
+\label{sec:results-phase2}
+\todo{W5}
+
+\subsection{Failure cases}
+\label{sec:failures}
+\todo{W5: judge-error audit (B6) and false-alarm audit (C4).}
+
+% ------------------------------------------------------------------------------------------
+\section{Changes to Goals}
+\label{sec:changes}
+\todo{W6}
+
+\section{Project Structure}
+\label{sec:structure}
+\todo{W7}
+
+\section{Deliverables}
+\label{sec:deliverables}
+\todo{W7}
+
+\section{Testing and Validation}
+\label{sec:testing}
+\todo{W7}
+
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+\todo{W8}
+
+\section*{Use of AI Tools}
+\todo{Disclose AI assistance, as the course permits.}
+
+\bibliography{final_report}
+\bibliographystyle{icml2027}
+
+% ------------------------------------------------------------------------------------------
+\newpage
+\appendix
+\onecolumn
+
+\section{Conformal risk control, explained}
+\label{app:crc}
+\todo{W9}
+
+\section{Labeling guide}
+\label{app:labeling}
+\todo{W9}
+
+\section{Gate prompt}
+\label{app:prompt}
+\todo{W9}
+
+\section{How this report answers the proposal feedback}
+\label{app:feedback}
+\todo{W9}
+
+\end{document}

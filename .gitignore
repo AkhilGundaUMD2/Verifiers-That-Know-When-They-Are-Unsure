@@ -3,8 +3,13 @@ data/processed/
 .venv/
 __pycache__/
 *.pyc
-.env.DS_Store
+.DS_Store
 out/
 .env
 results/.llm_spend.json
 overnight.log
+data/gate-inputs/
+reports/Final Paper/build/
+planning/
+results/.*.log
+results/.*.err

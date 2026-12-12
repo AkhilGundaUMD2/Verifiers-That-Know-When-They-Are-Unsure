@@ -1,0 +1,2914 @@
+{
+  "checklist": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.04326923076923077,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0488997555012225,
+            "joint_risk": 0.0
+          },
+          "lambda": 0.99525,
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.00423728813559322,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.001604801671292369,
+            "mean_coverage": 0.06416046034531585,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.03,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.04076086956521739,
+            "coverage": 0.8846153846153846,
+            "joint_risk": 0.04166666666666667
+          },
+          "id_test": {
+            "conditional_risk": 0.038781163434903045,
+            "coverage": 0.882640586797066,
+            "joint_risk": 0.03703703703703704
+          },
+          "lambda": 0.96525,
+          "ood_test": {
+            "conditional_risk": 0.023195876288659795,
+            "coverage": 0.8220338983050848,
+            "joint_risk": 0.019067796610169493
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.04326923076923077,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0488997555012225,
+            "joint_risk": 0.0
+          },
+          "lambda": 0.99525,
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.00423728813559322,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.04120086426871749,
+            "mean_coverage": 0.8685122836530589,
+            "share_above_alpha": 0.23,
+            "share_conditional_above_alpha": 0.2,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.000603448275862069,
+            "mean_coverage": 0.05288385580512262,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.01,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.009518557090618128,
+            "mean_coverage": 0.156312464630729,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.03,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0005,
+            "mean_coverage": 0.008674698795180723,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.017073049645097788,
+            "mean_coverage": 0.28667392890394183,
+            "share_above_alpha": 0.08,
+            "share_conditional_above_alpha": 0.08,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.036011080332409975,
+            "coverage": 0.8677884615384616,
+            "joint_risk": 0.036637931034482756
+          },
+          "id_test": {
+            "conditional_risk": 0.03954802259887006,
+            "coverage": 0.8655256723716381,
+            "joint_risk": 0.03703703703703704
+          },
+          "lambda": 0.975,
+          "ood_test": {
+            "conditional_risk": 0.024193548387096774,
+            "coverage": 0.788135593220339,
+            "joint_risk": 0.019067796610169493
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.07225964698574536,
+            "mean_coverage": 0.9985107876350001,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.03944603167686036,
+            "mean_coverage": 0.8314688662396602,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.06832040336023137,
+            "mean_coverage": 0.9907104269557103,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.027966641221902126,
+            "mean_coverage": 0.45666431049080297,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.06806169371486724,
+            "mean_coverage": 0.9901070586731876,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  },
+  "hybrid": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.04326923076923077,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0488997555012225,
+            "joint_risk": 0.0
+          },
+          "lambda": 0.99525,
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.00423728813559322,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.0029622623432421914,
+            "mean_coverage": 0.07937889286174668,
+            "share_above_alpha": 0.06,
+            "share_conditional_above_alpha": 0.06,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.04155124653739612,
+            "coverage": 0.8677884615384616,
+            "joint_risk": 0.04166666666666667
+          },
+          "id_test": {
+            "conditional_risk": 0.03170028818443804,
+            "coverage": 0.8484107579462102,
+            "joint_risk": 0.029202279202279198
+          },
+          "lambda": 0.96525,
+          "ood_test": {
+            "conditional_risk": 0.019230769230769232,
+            "coverage": 0.7711864406779662,
+            "joint_risk": 0.014830508474576272
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.04326923076923077,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0488997555012225,
+            "joint_risk": 0.0
+          },
+          "lambda": 0.99525,
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.00423728813559322,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.04192733066329876,
+            "mean_coverage": 0.864270117796693,
+            "share_above_alpha": 0.28,
+            "share_conditional_above_alpha": 0.25,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0005701754385964912,
+            "mean_coverage": 0.052787470262953946,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.01,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.011627842673674803,
+            "mean_coverage": 0.18395363419011812,
+            "share_above_alpha": 0.05,
+            "share_conditional_above_alpha": 0.05,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0013243787163575715,
+            "mean_coverage": 0.016935309583658374,
+            "share_above_alpha": 0.01,
+            "share_conditional_above_alpha": 0.01,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.019662896188601012,
+            "mean_coverage": 0.3283884762505538,
+            "share_above_alpha": 0.08,
+            "share_conditional_above_alpha": 0.08,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.03672316384180791,
+            "coverage": 0.8509615384615384,
+            "joint_risk": 0.036637931034482756
+          },
+          "id_test": {
+            "conditional_risk": 0.03235294117647059,
+            "coverage": 0.8312958435207825,
+            "joint_risk": 0.029202279202279198
+          },
+          "lambda": 0.975,
+          "ood_test": {
+            "conditional_risk": 0.02005730659025788,
+            "coverage": 0.739406779661017,
+            "joint_risk": 0.014830508474576272
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.07181387473913256,
+            "mean_coverage": 0.9933545156443376,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0396803897405671,
+            "mean_coverage": 0.8334190580803086,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.06778278718355539,
+            "mean_coverage": 0.9745470770012729,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.032196057677319596,
+            "mean_coverage": 0.5112786375783767,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.06714655983462944,
+            "mean_coverage": 0.9719135754069557,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  },
+  "llm": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.013059264059151678,
+            "mean_coverage": 0.2055409310486438,
+            "share_above_alpha": 0.22,
+            "share_conditional_above_alpha": 0.22,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0026829882215573192,
+            "mean_coverage": 0.03712039633621429,
+            "share_above_alpha": 0.04,
+            "share_conditional_above_alpha": 0.04,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.003962644616430512,
+            "mean_coverage": 0.05582593771165858,
+            "share_above_alpha": 0.06,
+            "share_conditional_above_alpha": 0.06,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.06997831110592909,
+            "mean_coverage": 0.9915612963025628,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.01092250269106474,
+            "mean_coverage": 0.16786758308176983,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.06173050258783443,
+            "mean_coverage": 0.9704691079188796,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.028826836583396957,
+            "mean_coverage": 0.4752721721560512,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.06101978376374654,
+            "mean_coverage": 0.9681915258679815,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  },
+  "released-claude-3.7-sonnet-noscreen": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.008784545047769708,
+            "mean_coverage": 0.09150090039364969,
+            "share_above_alpha": 0.11,
+            "share_conditional_above_alpha": 0.11,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0009037900874635568,
+            "mean_coverage": 0.008427518427518427,
+            "share_above_alpha": 0.01,
+            "share_conditional_above_alpha": 0.01,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.07167938308001477,
+            "mean_coverage": 0.9741036286094991,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.004208737518305843,
+            "mean_coverage": 0.04169119032086485,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.06018869283604081,
+            "mean_coverage": 0.77958759975713,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.012548151029505716,
+            "mean_coverage": 0.1547711333719302,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.05719582270395871,
+            "mean_coverage": 0.7332959148450229,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  },
+  "released-gpt-4o-noscreen": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.020689655172413793,
+            "coverage": 0.3485576923076923,
+            "joint_risk": 0.0071839080459770105
+          },
+          "id_test": {
+            "conditional_risk": 0.021505376344086023,
+            "coverage": 0.2273838630806846,
+            "joint_risk": 0.005698005698005697
+          },
+          "lambda": 1.0,
+          "ood_test": {
+            "conditional_risk": 0.018518518518518517,
+            "coverage": 0.11440677966101695,
+            "joint_risk": 0.00211864406779661
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.021029760214806577,
+            "mean_coverage": 0.2788563694025743,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.49,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.020689655172413793,
+            "coverage": 0.3485576923076923,
+            "joint_risk": 0.0071839080459770105
+          },
+          "id_test": {
+            "conditional_risk": 0.021505376344086023,
+            "coverage": 0.2273838630806846,
+            "joint_risk": 0.005698005698005697
+          },
+          "lambda": 1.0,
+          "ood_test": {
+            "conditional_risk": 0.018518518518518517,
+            "coverage": 0.11440677966101695,
+            "joint_risk": 0.00211864406779661
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.020689655172413793,
+            "coverage": 0.3485576923076923,
+            "joint_risk": 0.0071839080459770105
+          },
+          "id_test": {
+            "conditional_risk": 0.021505376344086023,
+            "coverage": 0.2273838630806846,
+            "joint_risk": 0.005698005698005697
+          },
+          "lambda": 1.0,
+          "ood_test": {
+            "conditional_risk": 0.018518518518518517,
+            "coverage": 0.11440677966101695,
+            "joint_risk": 0.00211864406779661
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.020689655172413793,
+            "coverage": 0.3485576923076923,
+            "joint_risk": 0.0071839080459770105
+          },
+          "id_test": {
+            "conditional_risk": 0.021505376344086023,
+            "coverage": 0.2273838630806846,
+            "joint_risk": 0.005698005698005697
+          },
+          "lambda": 1.0,
+          "ood_test": {
+            "conditional_risk": 0.018518518518518517,
+            "coverage": 0.11440677966101695,
+            "joint_risk": 0.00211864406779661
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.021029760214806577,
+            "mean_coverage": 0.2874509954472162,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.019639559033676632,
+            "mean_coverage": 0.2286382027053071,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.008978706544663847,
+            "mean_coverage": 0.07618815431517746,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.016611227146035204,
+            "mean_coverage": 0.17662990027509445,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.020689655172413793,
+            "coverage": 0.3485576923076923,
+            "joint_risk": 0.0071839080459770105
+          },
+          "id_test": {
+            "conditional_risk": 0.021505376344086023,
+            "coverage": 0.2273838630806846,
+            "joint_risk": 0.005698005698005697
+          },
+          "lambda": 1.0,
+          "ood_test": {
+            "conditional_risk": 0.018518518518518517,
+            "coverage": 0.11440677966101695,
+            "joint_risk": 0.00211864406779661
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.06673264386474384,
+            "mean_coverage": 0.8937504794781935,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.021029760214806577,
+            "mean_coverage": 0.2874509954472162,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.05020316509099786,
+            "mean_coverage": 0.6449107105196661,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.013920921813589853,
+            "mean_coverage": 0.17260867837168214,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.04844985943399661,
+            "mean_coverage": 0.6229868403691915,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  },
+  "released-vote": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.023668639053254437,
+            "coverage": 0.40625,
+            "joint_risk": 0.009339080459770114
+          },
+          "id_test": {
+            "conditional_risk": 0.0603448275862069,
+            "coverage": 0.28361858190709044,
+            "joint_risk": 0.018518518518518517
+          },
+          "lambda": 0.7272727272727273,
+          "ood_test": {
+            "conditional_risk": 0.031746031746031744,
+            "coverage": 0.13347457627118645,
+            "joint_risk": 0.00423728813559322
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.03644189110996295,
+            "mean_coverage": 0.27797076382891733,
+            "share_above_alpha": 0.12,
+            "share_conditional_above_alpha": 0.8,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.04984423676012461,
+            "coverage": 0.7716346153846154,
+            "joint_risk": 0.039511494252873564
+          },
+          "id_test": {
+            "conditional_risk": 0.07457627118644068,
+            "coverage": 0.7212713936430318,
+            "joint_risk": 0.05698005698005698
+          },
+          "lambda": 0.36363636363636365,
+          "ood_test": {
+            "conditional_risk": 0.029900332225913623,
+            "coverage": 0.6377118644067796,
+            "joint_risk": 0.019067796610169493
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.023668639053254437,
+            "coverage": 0.40625,
+            "joint_risk": 0.009339080459770114
+          },
+          "id_test": {
+            "conditional_risk": 0.0603448275862069,
+            "coverage": 0.28361858190709044,
+            "joint_risk": 0.018518518518518517
+          },
+          "lambda": 0.7272727272727273,
+          "ood_test": {
+            "conditional_risk": 0.031746031746031744,
+            "coverage": 0.13347457627118645,
+            "joint_risk": 0.00423728813559322
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.05396997793288435,
+            "mean_coverage": 0.6294675013309405,
+            "share_above_alpha": 0.2,
+            "share_conditional_above_alpha": 0.56,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.03284110267054672,
+            "mean_coverage": 0.22966902575014192,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.16,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0034375057997664783,
+            "mean_coverage": 0.02028562480181557,
+            "share_above_alpha": 0.04,
+            "share_conditional_above_alpha": 0.04,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0007894736842105263,
+            "mean_coverage": 0.004668304668304668,
+            "share_above_alpha": 0.01,
+            "share_conditional_above_alpha": 0.01,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.01552161334809168,
+            "mean_coverage": 0.08619578011139986,
+            "share_above_alpha": 0.12,
+            "share_conditional_above_alpha": 0.12,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816093
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.043010752688172046,
+            "coverage": 0.6706730769230769,
+            "joint_risk": 0.029454022988505746
+          },
+          "id_test": {
+            "conditional_risk": 0.06696428571428571,
+            "coverage": 0.5476772616136919,
+            "joint_risk": 0.03917378917378917
+          },
+          "lambda": 0.45454545454545453,
+          "ood_test": {
+            "conditional_risk": 0.03684210526315789,
+            "coverage": 0.4025423728813559,
+            "joint_risk": 0.014830508474576272
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816093
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816093
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.07273000162959094,
+            "mean_coverage": 0.9917122495012072,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.05270053793583613,
+            "mean_coverage": 0.6081857805479371,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.05176055036020578,
+            "mean_coverage": 0.650936085594315,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.011187308422953332,
+            "mean_coverage": 0.09584898092500993,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.06161391617304867,
+            "mean_coverage": 0.7871184833288002,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  },
+  "rules": {
+    "0.02": {
+      "alpha": 0.02,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.009677607718292444,
+            "mean_coverage": 0.11382495701092203,
+            "share_above_alpha": 0.13,
+            "share_conditional_above_alpha": 0.13,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.0,
+            "mean_coverage": 0.0,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.0017054865424430644,
+            "mean_coverage": 0.017197108847594286,
+            "share_above_alpha": 0.02,
+            "share_conditional_above_alpha": 0.02,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "axis": "side_effect",
+      "delta": 0.05,
+      "fits": {
+        "crc": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "ltt": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "naive_cp": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        },
+        "task_cp": {
+          "calibration": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "id_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          },
+          "lambda": "inf",
+          "ood_test": {
+            "conditional_risk": 0.0,
+            "coverage": 0.0,
+            "joint_risk": 0.0
+          }
+        },
+        "taskboot": {
+          "calibration": {
+            "conditional_risk": 0.0673076923076923,
+            "coverage": 1.0,
+            "joint_risk": 0.07471264367816091
+          },
+          "id_test": {
+            "conditional_risk": 0.08068459657701711,
+            "coverage": 1.0,
+            "joint_risk": 0.08333333333333333
+          },
+          "lambda": 0.0,
+          "ood_test": {
+            "conditional_risk": 0.046610169491525424,
+            "coverage": 1.0,
+            "joint_risk": 0.046610169491525424
+          }
+        }
+      },
+      "resplit": {
+        "methods": {
+          "crc": {
+            "mean_conditional_risk": 0.0714222627321718,
+            "mean_coverage": 0.9860196656900219,
+            "share_above_alpha": 0.03,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "ltt": {
+            "mean_conditional_risk": 0.007575872164560755,
+            "mean_coverage": 0.08723274026919255,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "joint_risk"
+          },
+          "naive_cp": {
+            "mean_conditional_risk": 0.06276534072836652,
+            "mean_coverage": 0.8793449670252135,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "task_cp": {
+            "mean_conditional_risk": 0.02028443008237046,
+            "mean_coverage": 0.2686479503144186,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          },
+          "taskboot": {
+            "mean_conditional_risk": 0.06035066297363146,
+            "mean_coverage": 0.8385193277064559,
+            "share_above_alpha": 0.0,
+            "share_conditional_above_alpha": 0.0,
+            "target": "conditional_risk"
+          }
+        },
+        "reps": 100,
+        "tasks": 233
+      }
+    }
+  }
+}

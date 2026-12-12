@@ -1,0 +1,6 @@
+Allowed values for the cause column:
+label_noise
+ambiguous_task
+missing_evidence
+judge_error
+other

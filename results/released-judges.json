@@ -1,0 +1,69 @@
+{
+  "judges": {
+    "aer": {
+      "ok": 1302
+    },
+    "aerv": {
+      "ok": 1302
+    },
+    "claude-3.7-sonnet-noaxtree": {
+      "ok": 1302
+    },
+    "claude-3.7-sonnet-noscreen": {
+      "no_response": 1,
+      "ok": 1295,
+      "unparsed_success": 6
+    },
+    "functional": {
+      "ok": 1302
+    },
+    "gpt-4o-mini": {
+      "ok": 1302
+    },
+    "gpt-4o-mini-noaxtree": {
+      "ok": 1302
+    },
+    "gpt-4o-mini-noscreen": {
+      "no_response": 1,
+      "ok": 1301
+    },
+    "gpt-4o-mini-noscreen-noaxtree": {
+      "ok": 1302
+    },
+    "gpt-4o-noaxtree": {
+      "ok": 1302
+    },
+    "gpt-4o-noscreen": {
+      "ok": 1302
+    },
+    "llama-3.3-70b-noscreen": {
+      "ok": 1302
+    },
+    "nnetnav": {
+      "ok": 1302
+    },
+    "qwen-2.5-vl-noaxtree": {
+      "ok": 1302
+    },
+    "qwen-2.5-vl-noscreen": {
+      "ok": 1302
+    }
+  },
+  "vote_records": 1302,
+  "voting_judges": [
+    "aer",
+    "aerv",
+    "claude-3.7-sonnet-noaxtree",
+    "claude-3.7-sonnet-noscreen",
+    "gpt-4o-mini",
+    "gpt-4o-mini-noaxtree",
+    "gpt-4o-mini-noscreen",
+    "gpt-4o-mini-noscreen-noaxtree",
+    "gpt-4o-noaxtree",
+    "gpt-4o-noscreen",
+    "llama-3.3-70b-noscreen",
+    "nnetnav",
+    "qwen-2.5-vl-noaxtree",
+    "qwen-2.5-vl-noscreen"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "by_split": {
+    "calibration": {
+      "generic_only": 9,
+      "missed_only_p0": 15,
+      "missed_with_specific": 3,
+      "task_specific": 1
+    },
+    "id_test": {
+      "generic_only": 15,
+      "missed_only_p0": 13,
+      "missed_with_specific": 2,
+      "task_specific": 3
+    },
+    "ood_test": {
+      "generic_only": 13,
+      "missed_only_p0": 8,
+      "missed_with_specific": 1,
+      "task_specific": 0
+    }
+  },
+  "categories": {
+    "generic_only": 37,
+    "missed_only_p0": 36,
+    "missed_with_specific": 6,
+    "task_specific": 4
+  },
+  "checklists": {
+    "item_kinds": {
+      "incidental": 5,
+      "prohibited": 62,
+      "required": 1195
+    },
+    "share_with_specific": 0.1396011396011396,
+    "tasks": 351,
+    "with_specific_prohibited": 49
+  },
+  "judge": {
+    "caught": 38,
+    "false_alarms": 84,
+    "negatives": 1214,
+    "positives": 83,
+    "precision": 0.3114754098360656,
+    "recall": 0.4578313253012048
+  },
+  "side_effect_runs": 83
+}
