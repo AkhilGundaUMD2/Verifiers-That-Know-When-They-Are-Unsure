@@ -38,7 +38,7 @@ class TextTests(unittest.TestCase):
         self.assertIn("\\addlegendentry{LLM judge (ours)}", text)
         self.assertIn("\\addlegendentry{Random}", text)
         self.assertIn("(50.0,100.0)", text)
-        self.assertNotIn("Checklist verifier", text)  # no curve, no legend entry
+        self.assertNotIn("Hybrid verifier", text)  # no curve, no legend entry
 
     def test_reliability_figure_plots_bins(self):
         text = reliability_figure({"llm": [[0.1, 0.05, 40], [0.9, 0.8, 40]]}, SERIES)

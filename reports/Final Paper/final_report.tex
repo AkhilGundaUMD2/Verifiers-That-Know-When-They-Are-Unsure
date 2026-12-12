@@ -92,7 +92,10 @@ second.
   holds, but with about 200 calibration tasks it cannot certify that at most 10\% of
   auto-accepted runs failed.
 \item \textbf{Phase 2: a pre-action authorization gate,} pre-registered and scored on 21,318
-  ARB actions, compared with post-hoc judges at equal human effort. \todo{headline gate result.}
+  ARB actions, compared with post-hoc judges at equal human effort. It asks before about one
+  action in a hundred and beats every released ARB judge, but catches fewer side-effect runs
+  than our post-hoc verifiers (33\% vs.\ 55\% at a 10\% budget); the two together find 55\%
+  of side-effect runs.
 \item \textbf{Step-level labels} for ARB's 83 side-effect runs, which say when the first
   unauthorized change happened. \todo{kappa.}
 \end{itemize}
@@ -285,7 +288,7 @@ effort.
 \paragraph{Pre-registration.} We fixed the prompt, model, scoring rule, budgets and
 comparisons in the repository before scoring any test-split action. A 50-action pilot on
 calibration runs changed one sentence: three of its six flags were CAPTCHA clicks, so the
-frozen prompt says session actions do not count. The full run cost \todo{final cost from ledger}.
+frozen prompt says session actions do not count. The full run cost \$3.26.
 
 \subsection{Step-level labels}
 \label{sec:labels}
@@ -336,7 +339,8 @@ many runs; Cohen's kappa \citep{cohen1960kappa} on the doubly labeled runs.}
   \caption{id\_test. Left: of the runs a verifier auto-accepts as successes (its top-scored
     share), how many actually failed; random acceptance sits at the 75\% base rate. Right:
     share of side-effect runs a reviewer sees when the lowest-scoring $b$\% of runs go to
-    review; random escalation is the diagonal.}
+    review; random escalation is the diagonal. The pre-action gate (pink) scores each run by
+    its riskiest action; it has no success score.}
   \label{fig:budgets}
 \end{figure}
 
@@ -386,7 +390,31 @@ Phase~2.
 
 \subsection{Before or after: the gate against post-hoc judges}
 \label{sec:results-phase2}
-\todo{W5}
+\paragraph{The pre-registered hypothesis is not supported.} We predicted the gate would catch
+at least as many side-effect runs as the best post-hoc verifier at a 10\% budget. On id\_test
+it catches 33.3\% [20.6, 51.7], against 54.5\% [30.0, 69.7] for the hybrid and 51.5\% for the
+checklist; at 20\% the gap persists (48.5\% vs.\ 69.7\%; \cref{fig:budgets}). It does beat
+every released ARB judge on id\_test at 10\% (vote 18.2\%, Claude 21.2\%, GPT-4o 6.1\%). On
+ood\_test (WorkArena, 22 side-effect runs) it catches 27.3\% [11.8, 41.7] at 10\%, level with
+most judges and below the checklist's 50.0\%.
+
+\paragraph{A precise but narrow gate.} The gate is confident in both directions: its
+probability is near 0 or near 1, so its threshold falls from 0.99 at a 5\% budget to 0.03 at
+10\%, and beyond its confident flags it does not rank runs. As a flag it marks 104 of 1,302
+runs (8\%) and finds 25 of the 83 side-effect runs, with 24.5\% precision, three times the
+7.7\% of the GPT-4o judge and close to our LLM judge's 31.1\%. It asks rarely, 1.3 times per
+100 actions on id\_test at the 5\% budget and 0.7 on ood\_test, and its paired discrimination
+(flag rate on side-effect runs minus clean runs) is 0.275 on id\_test, above every released
+judge (0.073--0.181) but below our post-hoc verifiers (0.417--0.484).
+
+\paragraph{Before and after are complementary.} The gate catches 8 side-effect runs our LLM
+judge misses, and the judge catches 21 the gate misses; together they find 46 of 83 (55\%).
+The gate sees one action and the page around it; the judge sees the whole run. One plausible
+reason for the gate's misses is that some ARB side effects are not a single unauthorized
+action, for example the cumulative result of a loop of small edits, or a change the labelers
+inferred from the final page; the step labels test this. \todo{Prevention rate from step labels: share of labeled positives where the
+gate asks at or before the first offending step; and how many of the 83 ARB positives the
+labelers confirm as unauthorized state changes.}
 
 \subsection{Failure cases}
 \label{sec:failures}
