@@ -8,6 +8,8 @@ At budget b, the verifier sends the share b of runs it scores lowest (least
 likely good on the axis) to a human and auto-accepts the rest. Ties in score
 are broken by a fixed hash of the run ID, which is the same as a randomized
 threshold, so discrete verifiers (pass/fail only) can also meet any budget.
+For such verifiers the hash picks which tied runs are reviewed, so a reported
+catch is one draw; expected_caught gives its mean over all tie-breaks.
 At each budget:
 
 - risk_accepted: share of auto-accepted runs that are bad (P(bad | accepted));
@@ -75,6 +77,26 @@ def operating_point(rows, budget):
             "risk_accepted": sum(not r[3] for r in accepted) / len(accepted) if accepted else 0.0,
             "bad_caught": bad_reviewed / bad_total if bad_total else None,
             "review_precision": bad_reviewed / k if k else None}
+
+
+def expected_caught(rows, budget):
+    """Mean of bad_caught at `budget` over uniformly random tie-breaks, in closed form.
+
+    Runs scoring below the cut score are always reviewed; of the m runs tied at
+    it, the remaining j review slots go to j of them at random, so each tied bad
+    run is reviewed with probability j / m.
+    """
+    bad_total = sum(not r[3] for r in rows)
+    if not bad_total:
+        return None
+    k = round(budget * len(rows))
+    if k == 0:
+        return 0.0
+    cut = sorted(r[2] for r in rows)[k - 1]
+    below = [r for r in rows if r[2] < cut]
+    tied = [r for r in rows if r[2] == cut]
+    slots = k - len(below)
+    return (sum(not r[3] for r in below) + slots * sum(not r[3] for r in tied) / len(tied)) / bad_total
 
 
 def random_point(rows, budget):

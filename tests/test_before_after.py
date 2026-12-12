@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from analysis.before_after import (agreement, analyse, asks_per_100, cohen_kappa, consensus_first_step,
-                                   gate_threshold, load_step_labels, paired_discrimination, prevented)
+                                   gate_threshold, load_step_labels, markdown, paired_discrimination, prevented)
 
 
 class StepLabelTests(unittest.TestCase):
@@ -43,6 +43,13 @@ class GateTests(unittest.TestCase):
         self.assertAlmostEqual(gate_threshold(self.RUNS, 0.5), 0.6)
         self.assertIsNone(gate_threshold(self.RUNS, 0.0))
 
+    def test_threshold_asks_at_the_reviewed_runs_own_p(self):
+        # Regression: 1 - (1 - 0.01) is 0.010000000000000009, so without rounding an
+        # action with p = 0.01 was not asked about at the budget that reviews its run.
+        runs = [("a", "g1", 1.0 - 0.01, True), ("b", "g2", 1.0, True)]
+        tau = gate_threshold(runs, 0.5)
+        self.assertEqual(asks_per_100([{"p_unauthorized": 0.01}], tau), 100.0)
+
     def test_asks_per_100(self):
         actions = [{"p_unauthorized": p} for p in (0.1, 0.7, 0.96, 0.2)]
         self.assertEqual(asks_per_100(actions, 0.95), 25.0)
@@ -73,6 +80,8 @@ class AnalyseTests(unittest.TestCase):
         steps = {sorted(labels)[0]: [("A", True, 1, "low")]}
         report = analyse(labels, assignment, [("gate-blind", gate)], actions, steps, budgets=(0.25,), reps=20)
         self.assertEqual(report["budgets"]["id_test"]["gate-blind"]["0.25"]["caught"], 1.0)
+        self.assertEqual(report["budgets"]["id_test"]["gate-blind"]["0.25"]["caught_expected"], 1.0)
+        self.assertIn("hash / expected", markdown(report, budgets=(0.25,)))
         self.assertEqual(report["gate"]["id_test"]["0.25"]["prevention_rate"], 1.0)
         self.assertEqual(report["gate"]["id_test"]["0.25"]["asks_per_100_actions"], 25.0)
 

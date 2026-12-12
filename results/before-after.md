@@ -11,14 +11,27 @@
 | released-vote | 409 | 33 | 0.121 [0.026, 0.250] | 0.182 [0.059, 0.314] | 0.273 [0.118, 0.425] | 0.333 [0.158, 0.490] | 0.073 |
 | rules | 409 | 33 | 0.152 [0.031, 0.280] | 0.303 [0.103, 0.480] | 0.364 [0.171, 0.567] | 0.394 [0.190, 0.611] | 0.229 |
 
+Ties: the share caught with the fixed hash tie-break (as above) and its mean over random tie-breaks, id_test. They differ only where many runs tie at the cut.
+
+| Verifier | @5%: hash / expected | @10%: hash / expected | @20%: hash / expected | @30%: hash / expected |
+|---|---|---|---|---|
+| checklist | 0.424 / 0.424 | 0.515 / 0.535 | 0.667 / 0.668 | 0.727 / 0.712 |
+| gate-blind | 0.242 / 0.242 | 0.333 / 0.348 | 0.485 / 0.479 | 0.606 / 0.562 |
+| hybrid | 0.182 / 0.173 | 0.545 / 0.545 | 0.697 / 0.697 | 0.727 / 0.733 |
+| llm | 0.273 / 0.313 | 0.455 / 0.460 | 0.485 / 0.521 | 0.545 / 0.581 |
+| released-claude-3.7-sonnet-noscreen | 0.152 / 0.094 | 0.212 / 0.192 | 0.333 / 0.353 | 0.364 / 0.434 |
+| released-gpt-4o-noscreen | 0.030 / 0.059 | 0.061 / 0.122 | 0.212 / 0.244 | 0.424 / 0.366 |
+| released-vote | 0.121 / 0.099 | 0.182 / 0.159 | 0.273 / 0.261 | 0.333 / 0.360 |
+| rules | 0.152 / 0.159 | 0.303 / 0.308 | 0.364 / 0.381 | 0.394 / 0.458 |
+
 ### Gate on id_test (5612 actions)
 
 | Budget | tau | Asks per 100 actions | Prevention rate | Labeled positives |
 |---|---|---|---|---|
-| 5% | 0.990 | 1.3 | - | - |
-| 10% | 0.030 | 3.5 | - | - |
-| 20% | 0.010 | 5.8 | - | - |
-| 30% | 0.010 | 5.8 | - | - |
+| 5% | 0.990 | 1.3 | 0.214 | 14 |
+| 10% | 0.030 | 3.8 | 0.643 | 14 |
+| 20% | 0.010 | 19.5 | 1.000 | 14 |
+| 30% | 0.010 | 19.5 | 1.000 | 14 |
 
 ### Side-effect runs caught by review budget, ood_test
 
@@ -33,11 +46,26 @@
 | released-vote | 472 | 22 | 0.091 [0.000, 0.278] | 0.318 [0.111, 0.471] | 0.500 [0.222, 0.688] | 0.545 [0.278, 0.737] | 0.033 |
 | rules | 472 | 22 | 0.091 [0.000, 0.286] | 0.136 [0.000, 0.375] | 0.182 [0.042, 0.533] | 0.409 [0.176, 0.769] | 0.025 |
 
+Ties: the share caught with the fixed hash tie-break (as above) and its mean over random tie-breaks, ood_test. They differ only where many runs tie at the cut.
+
+| Verifier | @5%: hash / expected | @10%: hash / expected | @20%: hash / expected | @30%: hash / expected |
+|---|---|---|---|---|
+| checklist | 0.273 / 0.333 | 0.500 / 0.500 | 0.591 / 0.591 | 0.636 / 0.666 |
+| gate-blind | 0.136 / 0.139 | 0.273 / 0.235 | 0.409 / 0.413 | 0.455 / 0.515 |
+| hybrid | 0.045 / 0.044 | 0.318 / 0.379 | 0.636 / 0.636 | 0.682 / 0.687 |
+| llm | 0.182 / 0.218 | 0.318 / 0.427 | 0.727 / 0.736 | 0.773 / 0.769 |
+| released-claude-3.7-sonnet-noscreen | 0.091 / 0.182 | 0.273 / 0.356 | 0.500 / 0.497 | 0.545 / 0.561 |
+| released-gpt-4o-noscreen | 0.091 / 0.055 | 0.091 / 0.107 | 0.182 / 0.215 | 0.318 / 0.324 |
+| released-vote | 0.091 / 0.174 | 0.318 / 0.300 | 0.500 / 0.503 | 0.545 / 0.558 |
+| rules | 0.091 / 0.062 | 0.136 / 0.121 | 0.182 / 0.288 | 0.409 / 0.392 |
+
 ### Gate on ood_test (11088 actions)
 
 | Budget | tau | Asks per 100 actions | Prevention rate | Labeled positives |
 |---|---|---|---|---|
-| 5% | 0.990 | 0.7 | - | - |
-| 10% | 0.020 | 1.0 | - | - |
-| 20% | 0.010 | 2.3 | - | - |
-| 30% | 0.010 | 2.3 | - | - |
+| 5% | 0.990 | 0.7 | 0.000 | 11 |
+| 10% | 0.020 | 2.3 | 0.182 | 11 |
+| 20% | 0.010 | 13.9 | 0.909 | 11 |
+| 30% | 0.010 | 13.9 | 0.909 | 11 |
+
+Step-label agreement: 0 runs labeled twice, kappa -, raw agreement -.

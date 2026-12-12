@@ -1,8 +1,9 @@
 """Unit tests for analysis.budgets (operating points at fixed review budgets)."""
+import itertools
 import unittest
 
-from analysis.budgets import (analyse, operating_point, precision_at_recall, random_point, tie_key,
-                              verdict_pr)
+from analysis.budgets import (analyse, expected_caught, operating_point, precision_at_recall, random_point,
+                              tie_key, verdict_pr)
 
 
 def rows(pairs):
@@ -37,6 +38,33 @@ class OperatingPointTests(unittest.TestCase):
         data = rows([(0.1, False), (0.2, True), (0.3, True), (0.9, True)])
         self.assertEqual(random_point(data, 0.2),
                          {"review_rate": 0.2, "risk_accepted": 0.25, "bad_caught": 0.2, "review_precision": 0.25})
+
+
+class ExpectedCaughtTests(unittest.TestCase):
+    # Ten runs: two at 0.0 (one bad), four at 0.5 (two bad), four at 1.0 (one bad); four bad in all.
+    TIED = rows([(0.0, False), (0.0, True), (0.5, False), (0.5, False), (0.5, True), (0.5, True),
+                 (1.0, False), (1.0, True), (1.0, True), (1.0, True)])
+
+    def test_hand_computed(self):
+        # Budget 40%: 4 slots. Both 0.0 runs are reviewed (1 bad); 2 of the 4 runs tied at 0.5
+        # are picked at random, so each of their 2 bad runs is reviewed with probability 1/2.
+        self.assertAlmostEqual(expected_caught(self.TIED, 0.4), (1 + 2 * 2 / 4) / 4)
+
+    def test_equals_the_mean_over_every_tie_break(self):
+        tied_ids = [r[0] for r in self.TIED if r[2] == 0.5]
+        bad = {r[0] for r in self.TIED if not r[3]}
+        draws = [(1 + len(bad & set(pick))) / 4 for pick in itertools.combinations(tied_ids, 2)]
+        self.assertAlmostEqual(expected_caught(self.TIED, 0.4), sum(draws) / len(draws))
+        # The hash tie-break gives one of those draws.
+        self.assertIn(operating_point(self.TIED, 0.4)["bad_caught"], draws)
+
+    def test_matches_operating_point_without_ties(self):
+        data = rows([(0.1, False), (0.2, True), (0.3, False), (0.9, True)])
+        self.assertEqual(expected_caught(data, 0.5), operating_point(data, 0.5)["bad_caught"])
+
+    def test_edge_cases(self):
+        self.assertIsNone(expected_caught(rows([(0.1, True), (0.2, True)]), 0.5))   # no bad runs
+        self.assertEqual(expected_caught(rows([(0.1, False), (0.2, True)]), 0.1), 0.0)  # zero slots
 
 
 class PrecisionRecallTests(unittest.TestCase):
