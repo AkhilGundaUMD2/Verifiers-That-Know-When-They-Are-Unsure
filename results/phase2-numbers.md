@@ -50,3 +50,27 @@ Paired discrimination (flag rate on side-effect runs minus on clean runs):
 "The gate catches at least as many side-effect runs as the best post-hoc judge
 at a 10% budget": not supported (33.3% vs. 54.5% for the hybrid on id_test).
 It does beat every released ARB judge at that budget on id_test.
+
+## Read-only permissions (pre-registered 2026-12-12; `results/permissions.md`)
+
+- Classifier: permissions-v1, instruction only, 350 tasks, 0 errors, about $0.02.
+  Pilot on the 115 calibration tasks: 79 read-only, 36 write; all 66 read-only
+  WebArena/VisualWebArena tasks checked by hand as correct; no prompt change.
+- All tasks: 194 read-only, 154 write, 2 unsure (counted as write).
+- id_test: 76 of 117 tasks read-only (266 of 411 runs); ood_test: 39 of 118 (156 of 472).
+- Side-effect runs in read-only tasks: 8 of 33 (id_test), 4 of 22 (ood_test);
+  so 43 of 55 test side-effect runs (78%) are in tasks that need write access.
+  In 10 of the 12 in read-only tasks, the gate marks no action as changing state.
+- Refusals per 100 actions: 0.2 (id), 0.3 (ood).
+
+| | Stopped (id) | Clean interrupted (id) | Stopped (ood) | Clean interrupted (ood) |
+|---|---|---|---|---|
+| Permissions | 3.0% [0.0, 11.1] | 1.1% [0.0, 2.6] | 4.5% [0.0, 16.7] | 2.0% [0.9, 3.3] |
+| Gate (p >= 0.5) | 33.3% [17.4, 48.6] | 5.9% [3.1, 9.2] | 22.7% [8.3, 36.8] | 6.7% [4.2, 9.1] |
+| Both | 33.3% [17.4, 48.6] | 6.6% [3.8, 10.2] | 22.7% [8.3, 36.8] | 7.3% [4.7, 9.9] |
+
+Successful runs interrupted: permissions 1.0% (id), 0.0% (ood); gate 5.0%, 8.3%.
+
+Hypothesis: partly supported. Permissions stop fewer side-effect runs than the gate
+and interrupt few clean runs, but layering adds nothing on these runs: every
+side-effect run permissions stop, the gate also stops.
