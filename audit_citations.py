@@ -1,3 +1,14 @@
+"""Check that the item scorer's reasons cite evidence that is really in the trajectory.
+
+For each pass/fail checklist item, the quoted strings, names and numbers in
+the scorer's reason are looked up in the steps the item cites. A claim found
+only in other steps, or nowhere in the trajectory, is printed for review,
+along with cited step numbers that are out of range. A development aid for
+the original item scorer.
+
+Usage:
+    python audit_citations.py ITEM_SCORES.jsonl
+"""
 import json
 import re
 import sys
@@ -32,16 +43,17 @@ def step_text(steps, numbers):
 
 def main(items_path, data_path="data/processed/agentrewardbench.jsonl", limit=47):
     records = {}
-    with open(data_path) as f:
+    with open(data_path, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             records[r["id"]] = r
             if len(records) == limit:
                 break
     rows = {}
-    for line in open(items_path):
-        row = json.loads(line)
-        rows[row["id"]] = row
+    with open(items_path, encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            rows[row["id"]] = row
     totals, flagged = Counter(), []
     for rid, row in rows.items():
         record = records.get(rid)

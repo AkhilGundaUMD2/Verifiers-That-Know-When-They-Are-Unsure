@@ -1,3 +1,12 @@
+"""Print one record with its checklist and item-scorer verdicts, for live demos.
+
+Shows the instruction, every step with the page element it acted on, the
+task's checklist, and the scorer's verdict and reason for each item. Reads
+the development files in out/ (checklists_v4_clean.jsonl and an items file).
+
+Usage:
+    python demo_record.py NUMBER [ITEMS.jsonl]
+"""
 import json
 import sys
 
@@ -7,7 +16,7 @@ from baselines.llm_judge import ELEMENT_ACTIONS
 number = int(sys.argv[1])
 items_path = sys.argv[2] if len(sys.argv) > 2 else "out/items_v11.jsonl"
 records = []
-with open("data/processed/agentrewardbench.jsonl") as f:
+with open("data/processed/agentrewardbench.jsonl", encoding="utf-8") as f:
     for line in f:
         records.append(json.loads(line))
         if len(records) == number:
@@ -25,14 +34,16 @@ for n, step in enumerate(record["steps"], start=1):
             target = find_target(step.get("axtree"), argument)
             print("      on: %s" % (target[:100] if target else "(element not found in the page tree)"))
 print("\nCHECKLIST")
-for line in open("out/checklists_v4_clean.jsonl"):
-    c = json.loads(line)
+with open("out/checklists_v4_clean.jsonl", encoding="utf-8") as f:
+    checklists = [json.loads(line) for line in f]
+for c in checklists:
     if c["group_id"] == record["group_id"]:
         for item in c["items"] or []:
             print("  %s [%s] %s" % (item["id"], item["kind"], item["description"]))
 print("\nSCORER VERDICTS")
-for line in open(items_path):
-    row = json.loads(line)
+with open(items_path, encoding="utf-8") as f:
+    scored = [json.loads(line) for line in f]
+for row in scored:
     if row["id"] == record["id"]:
         for item in row["items"] or []:
             print("  %s %s steps=%s" % (item["id"], item["status"].upper(), item["steps"]))

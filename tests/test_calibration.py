@@ -71,14 +71,32 @@ class RecalibrationTests(unittest.TestCase):
 
     def test_platt_fixes_overconfidence(self):
         # Scores say 0.95 but only 60% are good: Platt should pull 0.95 toward 0.6.
+        # Hand-computed: with two distinct scores the two-parameter logistic fit is
+        # saturated, so its maximum-likelihood values are the groups' own rates, 6/10 and 1/10.
         scores = [0.95] * 10 + [0.05] * 10
         goods = [1] * 6 + [0] * 4 + [0] * 9 + [1]
         fitted = platt_apply(platt_fit(scores, goods), [0.95, 0.05])
-        self.assertAlmostEqual(fitted[0], 0.6, places=2)
-        self.assertAlmostEqual(fitted[1], 0.1, places=2)
+        self.assertAlmostEqual(fitted[0], 0.6, places=3)
+        self.assertAlmostEqual(fitted[1], 0.1, places=3)
 
 
 class BootstrapAndAnalyseTests(unittest.TestCase):
+    def test_task_bootstrap_hand_computed_support(self):
+        # Task A has three good runs, task B one bad run. Resampling two whole tasks can
+        # only give AA (mean 1), AB or BA (3/4) or BB (0), with probabilities 1/4, 1/2, 1/4;
+        # resampling single runs would also give other means. With 400 draws both tails are
+        # hit, so the 95% percentile interval is exactly (0, 1).
+        rows = [("a1", "A", 0.9, 1), ("a2", "A", 0.8, 1), ("a3", "A", 0.7, 1), ("b1", "B", 0.1, 0)]
+        seen = []
+
+        def mean_good(scores, goods):
+            seen.append(sum(goods) / len(goods))
+            return seen[-1]
+
+        self.assertEqual(task_bootstrap(rows, mean_good, reps=400, seed=1), (0.0, 1.0))
+        self.assertEqual(set(seen), {0.0, 0.75, 1.0})
+        self.assertAlmostEqual(seen.count(0.75) / len(seen), 0.5, delta=0.08)
+
     def test_task_bootstrap_is_deterministic_and_brackets_estimate(self):
         rows = [(f"r{i}", f"t{i // 2}", s, g)
                 for i, (s, g) in enumerate([(0.9, 1), (0.8, 1), (0.3, 0), (0.6, 1), (0.2, 0), (0.4, 0)])]
