@@ -14,6 +14,16 @@ python run_experiments.py                  # full run; resumes the pilot's work
 from whatever LLM output exists, analysis, offline adversarial cases,
 figures). `--only STAGE` or `--start STAGE` reruns part of it.
 
+**Final report.** The stages from `released` on produce the final report
+("Stop it or catch it?"); `python run_experiments.py --start released --skip-llm`
+reruns all of its analyses from the stored LLM outputs. The table below
+describes the original stages. Typed uncertainty and the cost-aware policy are
+still in the code and in this table, but they are no longer the method: the
+final report measures the verifiers at fixed review budgets instead of
+invented costs, and reports that the uncertainty types collapsed to one. The
+pre-registrations for the gate and the permissions are further down, under
+"Fixed before looking at results".
+
 ## Stages
 
 | Stage | Calls the API | What it does | Output |
@@ -116,6 +126,28 @@ results are not changed by it.
   the gate stops more side-effect runs than either alone.
 
 ## Changes made after seeing results
+
+**2026-12-12, gate threshold at review budgets (bug fix).** A statistics review of the report
+found that `analysis/before_after.gate_threshold` returned 1 - (1 - p), which in floating point
+lands just above p (0.01 became 0.010000000000000009), so actions exactly at the threshold were
+not counted as asks. It is now rounded, with a regression test. This changes only the gate's
+asks per 100 actions and prevention at budgets of 10% and above in `results/before-after.md`
+(see `results/phase2-numbers.md`); the gate's p, its budget curves, every number at p >= 0.5 and
+the 5% rows are unchanged. The certificate alpha grid (success 0.1/0.2/0.3, side effect
+0.02/0.05/0.1) is not the pre-registered one; the report treats those values as exploratory.
+
+**2026-12-12, reporting additions from the peer review (no new LLM calls).** Two measures were
+added to existing outputs; neither changes a number already reported. `results/step-labels.md`
+gives exact (Clopper-Pearson) intervals and a stricter count of asks at the first offending step
+itself, which gives no credit for an earlier ask about an unrelated action.
+`results/before-after.md` gives, next to each hash-tie-broken share caught, its mean over random
+tie-breaks (`analysis.budgets.expected_caught`): it moves single values by up to 11 points and
+reverses no comparison in the report. Both are exploratory.
+
+**2026-12-12, step labels (exploratory).** After the step labels were in, we
+added one comparison that was not pre-registered: asking before *every* action
+the gate marks as changing the website. It shows what the gate's authorization
+judgment buys. The paper labels it exploratory (`analysis/step_labels.py`).
 
 **2026-12-06, checklists.** The first full run (2026-12-06, all splits scored)
 showed two faults. About 1,010 of 1,185 scored runs had a checklist with no
