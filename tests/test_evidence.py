@@ -1,3 +1,4 @@
+"""Unit tests for verifier.checklist, verifier.evidence. No data, network or API key needed."""
 import unittest
 
 from verifier.checklist import STANDARD_PROHIBITED

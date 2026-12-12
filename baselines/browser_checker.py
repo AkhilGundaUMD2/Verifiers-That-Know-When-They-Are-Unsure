@@ -3,6 +3,10 @@
 Every check returns {"status": "pass" | "fail" | "unknown", "reason": ...}, the
 same shape as state_checker.py. Rules can show that a task failed, but they
 cannot confirm that an answer is correct, so outcome is never "pass" here.
+
+Usage: Library; the rule baseline runs through the baselines CLI:
+    python -m baselines rules --input data/processed/agentrewardbench.jsonl --output results/rules_agentrewardbench.jsonl
+    from baselines.browser_checker import verify, risky_clicks, check_final_answer
 """
 import ast
 import re

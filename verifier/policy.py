@@ -1,4 +1,9 @@
-"""Fit a cost-sensitive accept/reject/escalate policy on calibration tasks."""
+"""Fit a cost-sensitive accept/reject/escalate policy on calibration tasks.
+
+Usage:
+    python -m verifier.policy --records data/processed/agentrewardbench.labels.jsonl --predictions results/hybrid_agentrewardbench.jsonl \
+        --splits data/splits/agentrewardbench.json --cost outcome=10,1,0.25 --cost side_effect=10,1,0.25 --output results/policy_hybrid.json
+"""
 import argparse
 import json
 import math

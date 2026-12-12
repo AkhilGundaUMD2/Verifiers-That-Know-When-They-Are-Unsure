@@ -1,3 +1,4 @@
+"""Unit tests for baselines.state_checker. No data, network or API key needed."""
 import unittest
 
 from baselines.state_checker import (

@@ -1,3 +1,4 @@
+"""Unit tests for verifier.checklist, verifier.scorer. No data, network or API key needed."""
 import json
 import tempfile
 import unittest

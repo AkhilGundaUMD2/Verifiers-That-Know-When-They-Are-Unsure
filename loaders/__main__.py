@@ -1,4 +1,11 @@
-# Parse command-line options, serialize records, and track source-file integrity.
+"""Load a benchmark into the project's processed JSONL format, or validate it.
+
+Usage:
+    python -m loaders agentrewardbench --root data/raw/agentrewardbench \
+        --annotations data/raw/agentrewardbench/annotations.csv \
+        --output data/processed/agentrewardbench.jsonl [--expected-count 1302]
+    python -m loaders agentrewardbench --root ... --validate-only
+"""
 import argparse
 import hashlib
 import json

@@ -1,4 +1,9 @@
-"""Compare hybrid verdicts with baselines on shared held-out trajectories."""
+"""Compare hybrid verdicts with baselines on shared held-out trajectories.
+
+Usage:
+    python -m analysis.paired results/rules_agentrewardbench.jsonl results/llm_agentrewardbench.jsonl ... \
+        --records data/processed/agentrewardbench.labels.jsonl --splits data/splits/agentrewardbench.json --output results/paired-comparison.json
+"""
 import argparse
 import random
 from collections import Counter, defaultdict

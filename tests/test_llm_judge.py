@@ -1,3 +1,4 @@
+"""Unit tests for baselines.llm_judge. No data, network or API key needed."""
 import json
 import unittest
 from types import SimpleNamespace

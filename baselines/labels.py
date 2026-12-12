@@ -2,6 +2,9 @@
 
 Processed records carry full step histories, so reading them for labels alone
 is slow. The scorer accepts this file in place of the processed JSONL.
+
+Usage:
+    python -m baselines.labels --input data/processed/agentrewardbench.jsonl --output data/processed/agentrewardbench.labels.jsonl
 """
 import argparse
 import json

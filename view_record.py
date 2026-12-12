@@ -1,4 +1,8 @@
-# Use the shared loader so the viewer shows the same records as an import.
+"""Print one processed record, optionally with its steps, for inspection.
+
+Usage:
+    python view_record.py NUMBER [--steps]
+"""
 import argparse
 from itertools import islice
 from pprint import pprint

@@ -1,3 +1,4 @@
+"""Unit tests for baselines.labels. No data, network or API key needed."""
 import unittest
 
 from baselines.labels import label_rows

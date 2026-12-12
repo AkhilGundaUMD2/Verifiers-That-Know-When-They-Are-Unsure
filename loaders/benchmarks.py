@@ -1,4 +1,10 @@
-"""Load official benchmark files into provenance-preserving JSON records."""
+"""Load official benchmark files into provenance-preserving JSON records.
+
+Usage: Library; run through the loader CLI:
+    python -m loaders agentrewardbench --root data/raw/agentrewardbench \
+        --annotations data/raw/agentrewardbench/annotations.csv --output data/processed/agentrewardbench.jsonl
+    from loaders.benchmarks import load_agentrewardbench, consensus
+"""
 import csv
 import json
 import os

@@ -17,6 +17,9 @@ Confident results carry no type (None). When several types apply, the least
 reducible wins: out_of_scope, then aleatoric, then epistemic. Re-running or
 observing more cannot fix an out-of-scope or ambiguous item, so an escalation
 policy should not treat it as if it could.
+
+Usage: Library, called by verifier.hybrid, verifier.graded and verifier.scorer:
+    from verifier.uncertainty import classify_item, classify_axis, classify
 """
 
 TYPES = ("epistemic", "aleatoric", "out_of_scope")

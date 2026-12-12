@@ -1,3 +1,4 @@
+"""Unit tests for loaders.benchmarks. No data, network or API key needed."""
 import csv
 import json
 import tempfile

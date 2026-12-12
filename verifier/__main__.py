@@ -1,4 +1,9 @@
-# Generate one checklist per task from processed JSONL.
+"""Generate one checklist per task from processed JSONL (the checklist verifier's first step).
+
+Usage:
+    python -m verifier --input data/processed/agentrewardbench.jsonl \
+        --output data/checklists/agentrewardbench.jsonl [--limit N] [--model M]
+"""
 import argparse
 import json
 from pathlib import Path

@@ -1,3 +1,13 @@
+"""File-state checks for desktop tasks (OSWorld), kept for the dropped OSWorld extension.
+
+Each check compares expected file state with evidence from the agent's
+environment (a file listing or file hashes) and returns pass, fail or
+unknown with a reason; unknown when the evidence cannot decide. The browser
+rules in browser_checker.py follow the same shape. Imported, not run directly.
+
+Usage: Library, used only by its tests since OSWorld was dropped:
+    from baselines.state_checker import check_file_exists, check_file_unchanged
+"""
 def check_file_exists(expected_path, observed_files, listing_complete=False):
     """Check whether a file exists using evidence from the agent's environment."""
     if observed_files is None:

@@ -3,6 +3,10 @@
 The judge sees the instruction, every action with its URL and any error it
 caused, and the final page's accessibility tree. It returns the same
 pass/fail/unknown axes as browser_checker.verify so the two are comparable.
+
+Usage: Library; the LLM judge runs through the baselines CLI:
+    python -m baselines llm --input data/processed/agentrewardbench.jsonl --output results/llm_agentrewardbench.jsonl
+    from baselines.llm_judge import judge, build_prompt
 """
 import json
 import re

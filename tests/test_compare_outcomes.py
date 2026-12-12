@@ -1,3 +1,4 @@
+"""Unit tests for compare_outcomes. No data, network or API key needed."""
 import json
 import tempfile
 import unittest

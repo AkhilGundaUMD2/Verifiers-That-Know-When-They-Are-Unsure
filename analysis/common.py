@@ -1,4 +1,16 @@
-"""Shared loading and formatting for the analysis scripts."""
+"""Shared loading and formatting for the analysis scripts.
+
+Loading: load_labels (run id -> expert labels), load_assignment (run id ->
+split), load_predictions (one verifier's JSONL, rejecting duplicate runs and
+mixed verifiers), load_runs (several verifiers, uniquely named), by_split and
+predicts_axis (does a verifier answer success / side effects at all).
+Output: json_safe and write_json (infinity as "inf"), fmt and markdown_table
+for the results/*.md tables.
+
+Usage: Library, imported by every analysis script and by verifier.certify and
+gate.permissions:
+    from analysis.common import load_labels, load_predictions, load_assignment, load_runs
+"""
 import json
 import math
 from pathlib import Path

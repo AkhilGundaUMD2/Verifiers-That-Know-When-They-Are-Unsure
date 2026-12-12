@@ -4,6 +4,10 @@ A checklist lists what a correct run must do (required), what it must not do
 (prohibited side effects), and changes that are acceptable along the way
 (incidental). It is written before looking at any trajectory, so one
 checklist serves every agent's attempt at the same task.
+
+Usage: Library; checklists are generated through the verifier CLI (python -m verifier, see
+verifier/__main__.py) or the `checklists` stage of run_experiments.py:
+    from verifier.checklist import generate, with_standard_items
 """
 import json
 

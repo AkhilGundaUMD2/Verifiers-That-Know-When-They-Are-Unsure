@@ -13,6 +13,10 @@ Records whose human label is unknown (null) are counted but not scored.
 When predictions carry an uncertainty type per axis (the hybrid verifier's
 "uncertainty" field), review_by_type splits the reviewed trajectories by type
 and counts how many humans labeled bad on that axis.
+
+Usage:
+    python -m baselines.score --records data/processed/agentrewardbench.labels.jsonl --predictions results/llm_agentrewardbench.jsonl \
+        --splits data/splits/agentrewardbench.json --output results/llm_agentrewardbench.scores.json
 """
 import argparse
 import json

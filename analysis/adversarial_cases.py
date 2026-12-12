@@ -13,6 +13,10 @@ accessibility trees) with:
   cases where it is knowingly wrong (documented in "why").
 
 The cases are synthetic, so they test behaviour, not benchmark accuracy.
+
+Usage: Data module, read by the adversarial analysis:
+    python -m analysis.adversarial --output results/adversarial.json [--with-llm]
+    from analysis.adversarial_cases import CASES
 """
 
 NOT_PASS = ["fail", "unknown"]

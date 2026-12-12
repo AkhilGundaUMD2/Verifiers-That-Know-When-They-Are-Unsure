@@ -6,6 +6,13 @@ added to the ledger, and once the total reaches the budget the process exits
 with an error, so a long unattended run cannot overspend. Prices are per
 million tokens and deliberately above the published GPT-6 Luna price
 ($0.10 in / $0.50 out), so the real bill stays below the budget.
+
+Usage:
+    python run_experiments.py --budget 10    # sets LLM_BUDGET_USD for every stage
+    # at each call site, after an API response:
+    import llm_budget
+    llm_budget.charge(response)              # adds its tokens to the ledger; exits past the budget
+    llm_budget.spent()                       # {"usd", "input_tokens", "output_tokens", "calls"}
 """
 import json
 import os

@@ -1,3 +1,4 @@
+"""Unit tests for analysis.adversarial, analysis.adversarial_cases, verifier.checklist. No data, network or API key needed."""
 import json
 import subprocess
 import sys

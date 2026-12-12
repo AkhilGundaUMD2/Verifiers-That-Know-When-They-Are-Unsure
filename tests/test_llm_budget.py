@@ -1,3 +1,4 @@
+"""Unit tests for llm_budget. No data, network or API key needed."""
 import os
 import tempfile
 import unittest

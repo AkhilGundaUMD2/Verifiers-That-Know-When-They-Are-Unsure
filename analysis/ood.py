@@ -14,6 +14,10 @@ Each slice reports the base risk (risk if everything is accepted), realized
 risk at the threshold, review rate, and excess = risk - alpha. A slice whose
 risk is under alpha only because its base risk is under alpha is marked
 "trivially_safe": the guarantee looks fine there for the wrong reason.
+
+Usage:
+    python -m analysis.ood results/rules_agentrewardbench.jsonl results/llm_agentrewardbench.jsonl ... \
+        --records data/processed/agentrewardbench.labels.jsonl --splits data/splits/agentrewardbench.json --output results/ood.json
 """
 import argparse
 from collections import defaultdict

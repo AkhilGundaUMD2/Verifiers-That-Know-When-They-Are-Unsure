@@ -1,3 +1,4 @@
+"""Unit tests for verifier.graded. No data, network or API key needed."""
 import unittest
 
 from verifier.graded import axis_scores, item_value, judge_scores

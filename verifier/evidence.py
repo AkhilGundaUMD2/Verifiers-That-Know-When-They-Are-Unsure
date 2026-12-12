@@ -17,6 +17,10 @@ label.
 
 Output rows match the hybrid's state-evidence format:
 {"id": record id, "items": [{"item_id", "status", "reason"}]}.
+
+Usage:
+    python -m verifier.evidence --input data/processed/agentrewardbench.jsonl \
+        --checklists data/checklists/agentrewardbench.jsonl --output data/state-evidence/agentrewardbench.jsonl
 """
 import argparse
 import json

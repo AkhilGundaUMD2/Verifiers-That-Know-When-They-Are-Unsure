@@ -1,4 +1,9 @@
-"""Assign processed records to calibration, in-distribution, and OOD test splits."""
+"""Assign processed records to calibration, in-distribution, and OOD test splits.
+
+Usage:
+    python -m loaders.splits --input data/processed/agentrewardbench.jsonl --output data/splits/agentrewardbench.json \
+        --ood-domain workarena --calibration-fraction 0.5 --seed 0
+"""
 import argparse
 import hashlib
 import json

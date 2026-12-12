@@ -1,3 +1,4 @@
+"""Unit tests for analysis.ood. No data, network or API key needed."""
 import math
 import unittest
 

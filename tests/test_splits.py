@@ -1,3 +1,4 @@
+"""Unit tests for loaders.splits. No data, network or API key needed."""
 import json
 import subprocess
 import sys

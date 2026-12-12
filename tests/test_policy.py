@@ -1,3 +1,4 @@
+"""Unit tests for verifier.policy. No data, network or API key needed."""
 import unittest
 
 from verifier.policy import action, build_tasks, calibrate, choose_policy, evaluate

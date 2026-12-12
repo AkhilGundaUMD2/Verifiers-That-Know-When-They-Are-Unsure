@@ -1,4 +1,9 @@
-"""Checklist scoring and state-plus-LLM trajectory verification."""
+"""Checklist scoring and state-plus-LLM trajectory verification.
+
+Usage: Library; the hybrid runs through the baselines CLI:
+    python -m baselines hybrid --input ... --checklists ... --state-evidence ... --output ...
+    from verifier.hybrid import score_items, aggregate_evidence, verify
+"""
 import json
 
 from llm_budget import charge

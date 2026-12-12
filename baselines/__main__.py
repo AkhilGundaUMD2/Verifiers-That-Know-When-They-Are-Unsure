@@ -1,4 +1,12 @@
-# Run a baseline verifier over processed AgentRewardBench JSONL.
+"""Run a baseline verifier over processed AgentRewardBench JSONL.
+
+Usage:
+    python -m baselines rules --input data/processed/agentrewardbench.jsonl \
+        --output results/rules_agentrewardbench.jsonl
+    python -m baselines llm --input data/processed/agentrewardbench.jsonl \
+        --output results/llm_agentrewardbench.jsonl --resume [--limit N] [--model M]
+    python -m baselines hybrid --input ... --checklists ... --state-evidence ... --output ...
+"""
 import argparse
 import json
 from itertools import islice

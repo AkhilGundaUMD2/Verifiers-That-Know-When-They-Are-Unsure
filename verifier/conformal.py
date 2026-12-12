@@ -20,6 +20,10 @@ Two ways to pick lambda:
 Escalating everything (lambda = inf) has zero loss and is always allowed.
 Verifiers without numeric scores fall back to pass = 1, unknown = 0.5,
 fail = 0.
+
+Usage:
+    python -m verifier.conformal --records data/processed/agentrewardbench.labels.jsonl --predictions results/hybrid_agentrewardbench.jsonl \
+        --splits data/splits/agentrewardbench.json --alpha outcome=0.10 --alpha side_effect=0.02 --output results/conformal_hybrid.json
 """
 import argparse
 import json

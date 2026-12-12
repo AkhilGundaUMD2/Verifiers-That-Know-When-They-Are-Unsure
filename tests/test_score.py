@@ -1,3 +1,4 @@
+"""Unit tests for baselines.score. No data, network or API key needed."""
 import unittest
 
 from baselines.score import score, score_axis

@@ -1,3 +1,4 @@
+"""Unit tests for baselines.browser_checker. No data, network or API key needed."""
 import unittest
 
 from baselines.browser_checker import (

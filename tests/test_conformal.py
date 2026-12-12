@@ -1,3 +1,4 @@
+"""Unit tests for verifier.conformal. No data, network or API key needed."""
 import math
 import random
 import unittest

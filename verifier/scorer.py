@@ -1,4 +1,9 @@
-"""Score each checklist item against one recorded trajectory."""
+"""Score each checklist item against one recorded trajectory.
+
+Usage:
+    python -m verifier.scorer --input data/processed/agentrewardbench.jsonl \
+        --checklists data/checklists/agentrewardbench.jsonl --output data/item-scores/agentrewardbench.jsonl [--limit N]
+"""
 import argparse
 import json
 from itertools import islice

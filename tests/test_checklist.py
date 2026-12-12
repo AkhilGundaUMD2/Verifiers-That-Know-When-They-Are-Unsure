@@ -1,3 +1,4 @@
+"""Unit tests for verifier.__main__, verifier.checklist. No data, network or API key needed."""
 import json
 import unittest
 from types import SimpleNamespace

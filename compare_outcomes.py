@@ -1,3 +1,13 @@
+"""Compare verifiers' outcome verdicts against the expert labels, per split.
+
+Prints accuracy, false-success and false-failure rates for each prediction
+file, and which records changed verdict between consecutive files.
+
+Usage:
+    python compare_outcomes.py results/rules_agentrewardbench.jsonl results/llm_agentrewardbench.jsonl \
+        --records data/processed/agentrewardbench.labels.jsonl \
+        --splits data/splits/agentrewardbench.json --output results/baseline-comparison.json
+"""
 import argparse
 import json
 from collections import defaultdict

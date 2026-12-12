@@ -1,3 +1,4 @@
+"""Unit tests for analysis.plots (the original PNG figures, built from ablations, ood and pareto outputs). No data, network or API key needed."""
 import importlib.util
 import tempfile
 import unittest

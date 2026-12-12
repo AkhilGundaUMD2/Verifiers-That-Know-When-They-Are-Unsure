@@ -20,6 +20,9 @@ candidate thresholds, so each axis gets a score in [0, 1]:
 
 These are heuristic scores, not probabilities. Calibration only needs them to
 rank runs, and the guarantees come from the calibration step.
+
+Usage: Library, called by verifier.assemble and baselines.llm_judge:
+    from verifier.graded import axis_scores, judge_scores
 """
 from .uncertainty import AXIS_KINDS
 
