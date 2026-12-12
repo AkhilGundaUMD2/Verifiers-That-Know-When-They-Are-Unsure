@@ -15,6 +15,7 @@ Intervals are 95% task-bootstrap intervals.
 
 - GPT-4o (accessibility tree), success precision/recall: 71.0 / 83.7 here vs.
   69.8 / 83.1 in Lù et al. Functional (rule) check: 85.1 / 57.3 vs. 83.8 / 55.9.
+- GPT-4o flags a side effect on 1,008 of 1,302 runs (77.4%).
 - Side effects, precision/recall: GPT-4o 7.7 / 92.8; Claude 3.7 Sonnet
   14.3 / 34.9; 15-judge vote 7.6 / 69.9; our LLM judge 31.1 / 45.8.
 - Success, precision/recall: our LLM judge 84.0 / 49.6; 15-judge vote 70.1 / 82.8.
