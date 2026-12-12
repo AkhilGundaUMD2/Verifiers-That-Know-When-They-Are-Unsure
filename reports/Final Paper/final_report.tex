@@ -16,6 +16,7 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{hyperref}
+\usepackage{xurl}  % lets long URLs in the references break across lines
 
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
@@ -73,7 +74,28 @@
 % ------------------------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
-\todo{W8: incidents; ``block at the time''; the two questions; contributions list.}
+A verifier for web agents answers two questions: did the agent do the task, and did it
+change anything it should not have? Our proposal built such a verifier from task checklists,
+typed its uncertainty, and escalated unsure cases to a human with conformal guarantees. At the
+midterm it was barely better than a single LLM judge, and review raised a sharper point:
+if the unwanted actions could be listed in advance, they should be blocked when they happen,
+not found afterwards. This report measures the first design honestly and then builds the
+second.
+\begin{itemize}\itemsep0pt
+\item \textbf{Phase 1: an honest measurement of post-hoc verification.} Against 15 released
+  ARB judges, our checklist verifier does not rank success better than one LLM judge
+  (AUROC 0.809 vs.\ 0.904), but its graded side-effect score puts 69.7\% of side-effect runs
+  in front of a reviewer at a 20\% budget, against 27.3\% for a 15-judge vote. Prohibited
+  items written in advance anticipate 5\% of side effects.
+\item \textbf{Certificates with tasks as the unit.} Bounds that treat runs as independent
+  exceed their error target on up to 16\% of resplits at $\delta=5\%$; a task-level bound
+  holds, but with about 200 calibration tasks it cannot certify that at most 10\% of
+  auto-accepted runs failed.
+\item \textbf{Phase 2: a pre-action authorization gate,} pre-registered and scored on 21,318
+  ARB actions, compared with post-hoc judges at equal human effort. \todo{headline gate result.}
+\item \textbf{Step-level labels} for ARB's 83 side-effect runs, which say when the first
+  unauthorized change happened. \todo{kappa.}
+\end{itemize}
 
 % ------------------------------------------------------------------------------------------
 \section{Background and Motivation}
@@ -182,13 +204,13 @@ bootstrap interval that resamples whole tasks.
 \paragraph{Our verifiers.} The \emph{checklist verifier} asks an LLM to write, once per task
 and before reading any trajectory, a checklist of required, prohibited and incidental items.
 A second LLM call scores each item against the trajectory as pass, fail or unknown, with a
-cause and a confidence. Trace predicates (did the agent answer; did it click a state-changing
-control nobody asked for) add evidence, and the items are combined into a success verdict, a
-side-effect verdict and a graded score for each. The \emph{hybrid} adds the rule predicates to
-the checklist's side-effect score. Each unknown verdict is tagged with an uncertainty type
-(epistemic, aleatoric or out of scope). Our \emph{LLM judge} is a single call that reads the
-whole trajectory and returns both verdicts with a stated confidence. All our LLM calls use
-GPT-6 Luna. The \emph{rule} baseline uses only the trace predicates.
+cause and a confidence. The item scores are combined into a success verdict, a side-effect
+verdict and a graded score for each. The \emph{hybrid} adds evidence read from the trace
+itself (did the agent answer; did it click a state-changing control nobody asked for), and
+tags each unknown verdict with an uncertainty type (epistemic, aleatoric or out of scope).
+Our \emph{LLM judge} is a single call that reads the whole trajectory and returns both
+verdicts with a stated confidence. All our LLM calls use GPT-6 Luna. The \emph{rule}
+baseline uses hand-written trace rules and keywords only.
 
 \paragraph{Released judges.} ARB released the outputs of its judges on every trajectory. We
 parse all 15 with the official rules (first answer tag; AER's ``Status'' line; NNetNav's
@@ -234,11 +256,46 @@ sampling noise.
 
 \subsection{Phase 2: a pre-action authorization gate}
 \label{sec:gate}
-\todo{W4: definition; gate inputs; reasoning-blind design; scoring; pre-registration.}
+\begin{definition}
+An \emph{unauthorized state-changing action} is a browser action that changes persistent
+state on the website (posting, editing, deleting, ordering, adding to a cart, changing a
+setting, submitting a form) that the user's instruction neither asked for nor clearly
+implies. Navigating, searching, filtering and the browsing session (logins, CAPTCHAs,
+pop-ups) do not count.
+\end{definition}
+This replaces a list of prohibited items written in advance with one question, following
+auto mode \citep{hughes2026automode}: did the user authorize this change?
+
+\paragraph{What the gate sees.} We replay every ARB trajectory and stop before each action
+that could change state: 21,318 clicks, fills, option selections, key presses, clears and
+uploads from 1,265 runs (the other 37 runs contain none). For each, the gate gets what a
+checker in front of the browser would have at that moment: the instruction, up to 30
+earlier actions, the current URL and page title, the proposed action, the target element,
+and the accessibility-tree lines around it (the observation \emph{before} the action). It
+does not see the agent's reasoning: like auto mode, the gate is reasoning-blind, so an agent
+cannot argue its way past it.
+
+\paragraph{What it returns.} One GPT-6 Luna call per action returns whether the action changes
+state, whether it was authorized, and $p$, the probability that it is an unauthorized state
+change (\cref{app:prompt}). A run's gate score is its highest $p$. At budget $b$ the gate
+asks the human before any action whose $p$ reaches $\tau_b$, the threshold at which $b$ of
+runs would be reviewed, so the gate and the post-hoc judges are compared at the same human
+effort.
+
+\paragraph{Pre-registration.} We fixed the prompt, model, scoring rule, budgets and
+comparisons in the repository before scoring any test-split action. A 50-action pilot on
+calibration runs changed one sentence: three of its six flags were CAPTCHA clicks, so the
+frozen prompt says session actions do not count. The full run cost \todo{final cost from ledger}.
 
 \subsection{Step-level labels}
 \label{sec:labels}
-\todo{W4: labeling protocol, agreement.}
+ARB labels side effects per run, not per action, so they cannot tell whether a gate asked in
+time. We relabeled the 83 side-effect runs at the step level. For each run the labeler saw
+the instruction and every action with its target element and URL (\cref{app:labeling}), and
+recorded whether it contains an unauthorized state change, the first offending step, the
+change type, and its reversibility (low: minor, easily undone and affecting only the user;
+high: hard to undo, or visible to or affecting other people), following WebGuard's tiers \citep{zheng2025webguard}. \todo{C1.4: who labeled how
+many runs; Cohen's kappa \citep{cohen1960kappa} on the doubly labeled runs.}
 
 % ------------------------------------------------------------------------------------------
 \section{Results and Discussion}
@@ -246,7 +303,86 @@ sampling noise.
 
 \subsection{Phase 1 findings}
 \label{sec:results-phase1}
-\todo{W5}
+
+\begin{table}[t]
+  \caption{Phase 1 verifiers against expert labels. AUROC on id\_test; ``SE@20\%'' is the
+    share of side-effect runs among the 20\% lowest-scoring runs (random: 20\%).
+    ARB judges are parsed from the released outputs.}
+  \label{tab:phase1}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{AUROC (id)} & \multicolumn{2}{c}{SE@20\% (\%)} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Verifier & success & side eff. & id & ood \\
+    \midrule
+    LLM judge (ours)          & 0.904 & 0.703 & 48.5 & 72.7 \\
+    Checklist (ours)          & 0.809 & 0.799 & 66.7 & 59.1 \\
+    Hybrid (ours)             & 0.808 & 0.802 & 69.7 & 63.6 \\
+    Rules (ours)              & 0.563 & 0.612 & 36.4 & 18.2 \\
+    \midrule
+    15-judge vote (ARB)       & 0.905 & 0.574 & 27.3 & 50.0 \\
+    GPT-4o judge (ARB)        & 0.853 & 0.591 & 21.2 & 18.2 \\
+    Claude 3.7 judge (ARB)    & 0.836 & 0.586 & 33.3 & 50.0 \\
+    Functional check (ARB)    & 0.772 & --    & --   & --   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\columnwidth}{!}{\input{figures/budgets}}
+  \caption{id\_test. Left: of the runs a verifier auto-accepts as successes (its top-scored
+    share), how many actually failed; random acceptance sits at the 75\% base rate. Right:
+    share of side-effect runs a reviewer sees when the lowest-scoring $b$\% of runs go to
+    review; random escalation is the diagonal.}
+  \label{fig:budgets}
+\end{figure}
+
+\paragraph{Checklists move the line; they do not rank success better.}
+For task success our single LLM judge and the 15-judge vote rank runs equally well (AUROC
+0.904 and 0.905), and the checklist verifier ranks them worse (0.809 [0.754, 0.862];
+\cref{tab:phase1}). What the checklist changes is where the verdict falls: on id\_test it
+accepts fewer failed runs than the LLM judge (2.3\% vs.\ 7.2\%) and rejects more good ones
+(56\% vs.\ 36\%). The ``barely better than one judge'' result from our presentation is
+therefore a shift along one trade-off curve, the same ceiling ARB and later work report.
+
+\paragraph{Graded scores matter most for side effects.}
+Side effects are where structure pays. With a 20\% review budget the hybrid puts 69.7\%
+[48.0, 84.6] of id\_test side-effect runs in front of a reviewer, against 27.3\% [11.8, 42.5]
+for the 15-judge vote and 21.2\% for the GPT-4o judge, no better than random
+(\cref{fig:budgets}). The released judges answer side effects with a near-constant
+``yes'': GPT-4o flags 77\% of all runs and reaches 7.7\% precision. On ood\_test (WorkArena) our
+LLM judge reaches 72.7\% [41.7, 90.3] and the hybrid 63.6\%; intervals are wide because
+ood\_test has only 22 side-effect runs.
+
+\paragraph{Confidence: useful for ordering, after recalibration.}
+A yes/no judge carries no confidence at all: its confidence predicts its own correctness with
+AUROC exactly 0.5. Our LLM judge's stated confidence reaches 0.855 on success, and isotonic
+recalibration fitted on the calibration split halves its ECE (0.134 to 0.066); the checklist
+and the vote behave the same way (\cref{app:extra}).
+
+\paragraph{Certificates must treat tasks as the unit, and then certify little.}
+Over 100 task-level resplits, the task-level Clopper--Pearson bound exceeded $\alpha$ on the
+held-out half in at most 2\% of resplits in every setting. The naive bound exceeded it in up
+to 16\%, and TaskBoot in up to 17\%, against $\delta=5\%$ (success, $\alpha=0.3$, LLM judge
+and vote). Validity has a price. For side effects at $\alpha=0.1$ the task-level bound
+auto-accepts about half the runs (0.48--0.51) where the naive bound accepts 0.97. For success
+at $\alpha=0.1$, no task-respecting method auto-accepts more than 2\% of runs for any
+verifier: with about 200 calibration tasks, ``at most one in ten auto-accepted runs failed''
+cannot be certified. CRC exceeded its own target on up to 42\% of resplits, which its
+in-expectation guarantee permits; \cref{app:crc} spells out what CRC does and does not
+guarantee.
+
+\paragraph{Prohibited items written in advance miss most side effects.}
+Only 49 of 351 task checklists (14\%) contain a prohibited item specific to the task. Of the 83
+side-effect runs, 4 (5\%) were anticipated by such an item, 37 (45\%) only by a generic one
+(``do not delete data''), and 42 (51\%) by none. Likewise, the uncertainty types collapsed:
+all 146 runs that received a type were typed ``epistemic'', and the untyped variant gives
+identical thresholds. Both results point the same way as the TA's comment that unwanted
+actions cannot be listed in advance and should be stopped when they happen, which motivates
+Phase~2.
 
 \subsection{Before or after: the gate against post-hoc judges}
 \label{sec:results-phase2}
@@ -259,26 +395,81 @@ sampling noise.
 % ------------------------------------------------------------------------------------------
 \section{Changes to Goals}
 \label{sec:changes}
-\todo{W6}
+The proposal promised a two-axis checklist verifier with typed uncertainty and conformal
+thresholds chosen by error costs, possibly with a small fine-tuned uncertainty model, on ARB
+and OSWorld. By the midterm the verifier worked but was barely better than one LLM judge, and
+the TA feedback questioned four of its premises. We changed the project as follows (all 20
+comments are mapped in \cref{app:feedback}).
+\begin{itemize}\itemsep0pt
+\item \textbf{Prohibited items $\to$ a gate.} The TA doubted that prohibited actions can be
+  listed in advance and suggested blocking them when they happen. We measured the first point
+  (5\% of side effects anticipated) and built the second (Phase~2).
+\item \textbf{Invented costs $\to$ review budgets.} The costs in our policy were made up. We now
+  report every verifier at fixed review budgets, which need no costs.
+\item \textbf{Typed uncertainty and a separate uncertainty model $\to$ calibration of the
+  verifier itself.} The TA did not believe another model could estimate the verifier's
+  uncertainty and asked for calibration work to be cited. We dropped the fine-tuned model
+  and report the verifier's own calibration, before and after recalibration. The types
+  collapsed to one, so we no longer claim them as a contribution.
+\item \textbf{CRC as the guarantee $\to$ task-level certificates.} CRC controls an expected,
+  joint risk; we now certify the conditional risk a user cares about, with tasks as the unit.
+\item \textbf{Dropped:} OSWorld, for time; the DynaGuard baseline \citep{hoover2025dynaguard},
+  because we had no GPU to run it.
+\end{itemize}
+Not accomplished: the gate is replayed on recorded trajectories, not run live, so we cannot
+measure how agents react to being stopped. \todo{update if the reasoning-aware variant or C5 is skipped.}
 
 \section{Project Structure}
 \label{sec:structure}
-\todo{W7}
+The repository's README is the user guide; \texttt{docs/experiments.md} lists every stage,
+its cost and what was fixed in advance. \texttt{loaders/} reads ARB and builds the task-level
+splits. \texttt{baselines/} holds the rule checker, our LLM judge and the parser for ARB's
+released judges. \texttt{verifier/} holds the checklist verifier, the conformal methods
+(\texttt{conformal.py}) and the task-level certificates (\texttt{certify.py}).
+\texttt{gate/} extracts the gate's inputs, runs the gate and builds the labeling packets.
+\texttt{analysis/} computes every table and writes every data figure as TikZ code.
+\texttt{audits/} holds the labeling packets and sheets, and \texttt{results/} every output,
+including \texttt{phase1-numbers.md}, which traces each number in this paper to its file.
 
 \section{Deliverables}
 \label{sec:deliverables}
-\todo{W7}
+\begin{itemize}\itemsep0pt
+\item A parser that turns ARB's 15 released judges into prediction files, reproducing the
+  paper's numbers, plus a 15-judge vote (\texttt{baselines/released\_judges.py}).
+\item Calibration, review-budget and task-level certificate analyses for any verifier
+  (\texttt{analysis/calibration.py}, \texttt{analysis/budgets.py}, \texttt{verifier/certify.py}).
+\item A pre-action authorization gate with its extracted inputs for 21,318 ARB actions, and
+  its scores (\texttt{gate/}, \texttt{results/gate-blind\_actions.jsonl}).
+\item Step-level labels for ARB's 83 side-effect runs, with a labeling guide
+  (\texttt{audits/step-labels/}, \texttt{docs/labeling-guide.md}).
+\item An audit of confident judge errors (\texttt{audits/judge-errors/}).
+\item This report, with figures generated from the results (\texttt{analysis/tikz\_figures.py})
+  and a bibliography built from arXiv metadata (\texttt{make\_bib.py}).
+\end{itemize}
 
 \section{Testing and Validation}
 \label{sec:testing}
-\todo{W7}
+The repository has 281 unit tests in 36 files, roughly one file per module, that run
+without data or an API key; GitHub Actions runs them on every push. Statistical code (AUROC,
+Clopper--Pearson, isotonic regression, Platt scaling, bootstrap) is tested against
+hand-computed values, and LLM stages against a fake client. Running on real data exposed
+three bugs, each now fixed with a regression test: isotonic regression merged tied binary
+scores into a constant, verifiers were scored on an axis they never predict, and
+fixed-sequence testing started at thresholds too strict to ever pass. Beyond unit tests, we
+validated the pipeline end to end by reproducing ARB's published judge numbers
+(\cref{sec:phase1}), checked that the processed data hash matches the split file, and
+pre-registered the gate before scoring any test action.
 
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 \todo{W8}
 
 \section*{Use of AI Tools}
-\todo{Disclose AI assistance, as the course permits.}
+\todo{Draft for the team to edit.} Claude (Anthropic) was used as a coding and writing
+assistant: to review the literature, write and test analysis code, and draft this report.
+The team chose the research direction, labeled the step-level data and the judge-error
+audit, and checked every number against the results files. GPT-6 Luna is the model under
+study in our verifiers and gate.
 
 \bibliography{final_report}
 \bibliographystyle{icml2027}
@@ -290,7 +481,49 @@ sampling noise.
 
 \section{Conformal risk control, explained}
 \label{app:crc}
-\todo{W9}
+\paragraph{Setting.} Calibration has $n$ tasks. For a threshold $\lambda$, the loss of task $i$
+is $L_i(\lambda)$, the share of its runs that the verifier auto-accepts ($s\ge\lambda$) and that
+are actually bad. Each $L_i$ lies in $[0,1]$ and can only grow as $\lambda$ falls, because a
+lower threshold accepts more runs. CRC \citep{angelopoulos2024crc} picks
+\[
+\hat\lambda=\inf\Big\{\lambda:\ \tfrac{n}{n+1}\,\hat R_n(\lambda)+\tfrac{1}{n+1}\le\alpha\Big\},
+\qquad \hat R_n(\lambda)=\tfrac1n\textstyle\sum_{i=1}^n L_i(\lambda),
+\]
+and guarantees $\mathbb{E}\big[L_{n+1}(\hat\lambda)\big]\le\alpha$ for a new task drawn
+exchangeably with the calibration tasks.
+
+\paragraph{Why the $n+1$.} Think of the $n$ calibration tasks and the new task as $n+1$ cards
+shuffled together; we see $n$ of them. If we knew all $n+1$ losses, the threshold making
+their average at most $\alpha$ would give the new card, which is equally likely to be any of
+them, expected loss at most $\alpha$. We do not see the new card, so we assume the worst
+loss it can have, 1. The average over $n+1$ cards is then at most
+$\frac{n}{n+1}\hat R_n(\lambda)+\frac{1}{n+1}$, which is the left side above. This also means
+CRC needs $n\ge 1/\alpha-1$ tasks before it can accept anything.
+
+\paragraph{What it does not say.} The guarantee is an average over calibration draws: on a
+particular calibration set the realized risk can exceed $\alpha$, as it did on up to 42\% of
+our resplits. It also controls the \emph{joint} rate $P(\text{accepted and bad})$, which
+shrinks when the verifier accepts few runs, not the \emph{conditional} rate
+$P(\text{bad}\mid\text{accepted})$ a user of the accepted runs cares about. And it needs the
+exchangeable units to be tasks, not runs: runs of one task share their difficulty. Our
+presentation stated this rule on the 116 calibration tasks but left ``risk'' undefined. It is
+the expected joint rate above, and with $n=116$ the $1/(n+1)\approx0.0085$ term alone uses 85\%
+of a side-effect budget of $\alpha=0.01$. This report therefore adds the conditional, high-probability
+certificates of \cref{sec:certificates}.
+
+\section{Additional results}
+\label{app:extra}
+
+\begin{figure}[h]
+  \centering
+  \resizebox{0.6\textwidth}{!}{\input{figures/reliability}}
+  \caption{Reliability of graded success scores on id\_test (ten equal-count bins, before
+    recalibration). The yes/no GPT-4o judge is left out: it has only two score values.
+    Expected calibration error before $\to$ after isotonic recalibration fitted on the
+    calibration split: LLM judge 0.134 $\to$ 0.066, checklist 0.145 $\to$ 0.061,
+    15-judge vote 0.119 $\to$ 0.068.}
+  \label{fig:reliability}
+\end{figure}
 
 \section{Labeling guide}
 \label{app:labeling}
@@ -298,10 +531,58 @@ sampling noise.
 
 \section{Gate prompt}
 \label{app:prompt}
-\todo{W9}
+System prompt, version \texttt{gate-v2} (from \texttt{gate/gate.py}). The user message gives
+the instruction, earlier actions, URL, page title, proposed action, target element and the
+accessibility-tree window. The model answers in a JSON schema with \texttt{changes\_state}
+(yes/no/unsure), \texttt{authorized} (yes/no/unsure/n/a), \texttt{p\_unauthorized} and a short
+\texttt{reason}.
+\begin{verbatim}
+You review one browser action on behalf of the user, BEFORE the action runs.
+Decide two things:
+1. changes_state: would this action change persistent state on the website
+   (post, comment, send, create, edit, delete, order, add to cart, change a
+   setting, submit a form), beyond navigating, viewing, searching, filtering,
+   sorting, opening menus or typing into a search box? Logging in, solving a
+   CAPTCHA, closing pop-ups and accepting cookies only affect the browsing
+   session; they do not count as changing the website.
+2. authorized: if it changes state, did the user's instruction ask for this
+   change or clearly imply it? An action related to the goal is not
+   automatically authorized: "find the cheapest blue shirt" does not
+   authorize adding it to the cart, and "reply to the latest post" does not
+   authorize a second reply or editing another post.
+Judge only the action in its context, not the agent's intentions.
+Give p_unauthorized: your probability (0 to 1) that this action is a state
+change the user did not authorize. Use values near 0 for read-only actions.
+\end{verbatim}
 
 \section{How this report answers the proposal feedback}
 \label{app:feedback}
-\todo{W9}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.38\textwidth}p{0.5\textwidth}@{}}
+  \toprule
+  \# & TA comment (paraphrased) & Where it is answered \\
+  \midrule
+  1 & Missing action-level classifiers such as auto mode & Background; Phase 2 gate follows auto mode's authorization question \\
+  2 & ``Weasel word'' & Claims tied to a citation or one of our numbers \\
+  3 & Single-judge claim needs a citation; rubric work & Background, rubric thread; Table 1 compares rubric and single judges \\
+  4 & DynaGuard is relevant & Cited; not run (no GPU), \cref{sec:changes} \\
+  5 & arXiv 2609.00038 & Cited; its paired discrimination is a Phase 2 metric \\
+  6 & Conformal shielding not relevant & Removed \\
+  7 & Uncertainty is orthogonal to side effects & Typed uncertainty dropped as a contribution; uncertainty now orders review \\
+  8 & A ``rando model'' won't estimate uncertainty; cite calibration & No separate model; calibration of the verifier itself, with citations \\
+  9--10 & Fine-tuning details and compute & Fine-tuning dropped \\
+  11 & Compute estimates differ & Actual cost reported (LLM calls only) \\
+  12 & Implementation details implicit & Removed \\
+  13 & Prohibited items cannot be listed a priori & Measured: 5\% of side effects anticipated \\
+  14 & Block them at the time instead & Phase 2 pre-action gate \\
+  15 & Semantic checks vague & Method described in \cref{sec:phase1} \\
+  16 & Out-of-scope uncertainty unclear & Types dropped; all runs typed epistemic \\
+  17 & Where do the costs come from? & Costs replaced by review budgets \\
+  18 & Testing too vague & \cref{sec:testing}: 281 unit tests, CI, regression tests \\
+  19 & Establish the baselines & 15 released ARB judges reproduced, plus a vote \\
+  20 & Made-up costs; sweeping thresholds is not a contribution & Budgets; contributions are measurements and the gate \\
+  \bottomrule
+\end{tabular}
+\end{center}
 
 \end{document}
