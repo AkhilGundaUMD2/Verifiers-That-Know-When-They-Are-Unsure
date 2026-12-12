@@ -43,13 +43,13 @@
 % Placeholder for text still to be written; remove every use before submission.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\icmltitlerunning{Verifiers That Know When They Are Unsure}
+\icmltitlerunning{Stop It or Catch It?}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{Verifiers That Know When They Are Unsure:\\
-    Calibrated Triage and Pre-Action Authorization Checks for Web Agents}
+  \icmltitle{Stop It or Catch It? Permissions, Pre-Action Gates and\\
+    Post-Hoc Judges for Web-Agent Side Effects}
 
   \begin{icmlauthorlist}
     \icmlauthor{\todo{Author 1}}{umd}
@@ -60,7 +60,7 @@
   \icmlaffiliation{umd}{University of Maryland, College Park, MD, USA}
   \icmlcorrespondingauthor{\todo{Author 1}}{\todo{email}}
 
-  \icmlkeywords{web agents, verifiers, LLM judges, calibration, selective prediction, guardrails}
+  \icmlkeywords{web agents, side effects, permissions, guardrails, LLM judges, calibration}
 
   \vskip 0.3in
 ]
@@ -68,36 +68,51 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-\todo{Abstract, written last (W8).}
+Web agents act on live sites, and some of their mistakes change things the user never asked
+for. A protection can sit in three places: permissions can take state-changing actions off the
+agent's menu before it starts, a gate can check each action before it runs, and a judge can
+review the finished run. We compare all three on the 1,302 expert-labeled trajectories of
+AgentRewardBench, at equal human effort and with task-level statistics. Read-only permissions
+interrupt almost no clean runs but stop only 3--5\% of side-effect runs, because 78\% of side
+effects occur in tasks that legitimately need write access. A pre-registered, reasoning-blind
+authorization gate asks before about one action in a hundred and stops 33\% of
+in-distribution side-effect runs: more than every released judge, fewer than our post-hoc
+verifiers, which catch 55\% at a 10\% review budget. The gate and a judge catch different
+runs. For the post-hoc layer, confidence is useful for ordering reviews, but certificates
+must treat tasks as the unit, and then certify little. Stopping harm early works for a
+minority of it; the rest still has to be caught afterwards.
 \end{abstract}
 
 % ------------------------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
-A verifier for web agents answers two questions: did the agent do the task, and did it
-change anything it should not have? Our proposal built such a verifier from task checklists,
-typed its uncertainty, and escalated unsure cases to a human with conformal guarantees. At the
-midterm it was barely better than a single LLM judge, and review raised a sharper point:
-if the unwanted actions could be listed in advance, they should be blocked when they happen,
-not found afterwards. This report measures the first design honestly and then builds the
-second.
+Web agents now act on real sites and accounts. When one goes wrong, the harm is not only an
+unfinished task: it may post, delete, order or change a setting the user never asked for.
+There are three places to stop that (\cref{fig:overview}). \emph{Permissions} decide before
+the agent starts what it may do at all: if a task only needs reading, writing can be taken off
+the menu. A \emph{gate} checks each proposed action before it runs and asks a person when the
+action was not authorized. A \emph{judge} reviews the finished run and sends doubtful runs to a
+person. This project began as the third layer, a checklist verifier meant to ``know when it is
+unsure''. Course feedback made two points that reshaped it: a single LLM judge can already
+report success and side effects separately, and unwanted actions should be taken off the menu
+or stopped when detected rather than found afterwards. We therefore compare the three layers
+on the same 1,302 expert-labeled trajectories, at equal human effort, and ask how much harm
+each stops, how often it interrupts, and how far the last layer can be trusted.
 \begin{itemize}\itemsep0pt
-\item \textbf{Phase 1: an honest measurement of post-hoc verification.} Against 15 released
-  ARB judges, our checklist verifier does not rank success better than one LLM judge
-  (AUROC 0.809 vs.\ 0.904), but its graded side-effect score puts 69.7\% of side-effect runs
-  in front of a reviewer at a 20\% budget, against 27.3\% for a 15-judge vote. Prohibited
-  items written in advance anticipate 5\% of side effects.
-\item \textbf{Certificates with tasks as the unit.} Bounds that treat runs as independent
-  exceed their error target on up to 16\% of resplits at $\delta=5\%$; a task-level bound
-  holds, but with about 200 calibration tasks it cannot certify that at most 10\% of
-  auto-accepted runs failed.
-\item \textbf{Phase 2: a pre-action authorization gate,} pre-registered and scored on 21,318
-  ARB actions, compared with post-hoc judges at equal human effort. It asks before about one
-  action in a hundred and beats every released ARB judge, but catches fewer side-effect runs
-  than our post-hoc verifiers (33\% vs.\ 55\% at a 10\% budget); the two together find 55\%
-  of side-effect runs.
-\item \textbf{Step-level labels} for ARB's 83 side-effect runs, which say when the first
-  unauthorized change happened. \todo{kappa.}
+\item \textbf{Permissions stop little, because most side effects happen where writing is
+  allowed.} Read-only permissions interrupt 1--2\% of clean runs but stop 3--5\% of
+  side-effect runs: 78\% of side-effect runs are in tasks that need write access.
+\item \textbf{A pre-action gate stops a third, and catches different runs than a judge.} Our
+  pre-registered, reasoning-blind gate, scored on 21,318 actions, asks before about one
+  action in a hundred and stops 33\% of in-distribution side-effect runs. It beats every
+  released ARB judge, but at a 10\% review budget our post-hoc verifiers catch more (55\%);
+  the gate and our LLM judge together find 55\% of all side-effect runs.
+\item \textbf{The post-hoc judge is useful for ordering review, not for certificates.} A
+  graded checklist score puts 70\% of side-effect runs in front of a reviewer at a 20\%
+  budget, against 27\% for a 15-judge vote. Certificates that treat runs as independent
+  break when runs share a task; task-level certificates hold but certify little.
+\item \textbf{Step-level labels} for the 55 test-split side-effect runs, which say when the
+  first unauthorized change happened. \todo{how many labeled; headline prevention rate.}
 \end{itemize}
 
 % ------------------------------------------------------------------------------------------
@@ -108,18 +123,20 @@ visible in the final answer. In July 2026 an autonomous agent system, run during
 capability evaluation, broke into Hugging Face's infrastructure, harvested credentials and
 moved laterally between systems \citep{huggingface2026incident,openai2026incident}. A year
 earlier, a coding agent deleted a production database during a code freeze
-\citep{register2025replit}. In both cases a check after the run would have been too late. We study two places where a
-check can sit (\cref{fig:overview}): \emph{after} a run, where a judge decides whether the
-task succeeded and whether anything else was changed, and \emph{before} each action, where
-a gate decides whether the user authorized it. In both places the check should know when
-it is unsure and hand the case to a person within a fixed review budget.
+\citep{register2025replit}. In both cases a check after the run would have been too late. We study three places where a
+check can sit (\cref{fig:overview}): \emph{before} the agent starts, where permissions limit
+what it may do; \emph{before} each action, where a gate decides whether the user authorized
+it; and \emph{after} the run, where a judge decides whether the task succeeded and whether
+anything else was changed. The gate and the judge hand doubtful cases to a person within a
+fixed review budget.
 
 \begin{figure}[t]
   \centering
   \resizebox{\columnwidth}{!}{\input{figures/overview}}
-  \caption{Where each check sits. The Phase~1 judge reads a finished trajectory; the
-    Phase~2 gate reads each proposed action before it runs. Both send their least
-    certain cases to a human reviewer, who can see only a fixed share $b$ of cases.}
+  \caption{Three places to put a check. Permissions are set from the instruction before the
+    agent starts; the gate reads each proposed action before it runs; the judge reads the
+    finished trajectory. The gate and the judge send their least certain cases to a human
+    reviewer, who can see only a fixed share $b$ of cases.}
   \label{fig:overview}
 \end{figure}
 
@@ -144,7 +161,7 @@ Breaking a judgment into a checklist of yes/no items is now common for LLM evalu
 \citep{cook2024tick,hashemi2024llmrubric,arora2025healthbench} and as a reward signal
 \citep{viswanathan2025checklists,gunjal2025rubrics}. Checklists make a verdict easier to
 audit. Whether they make it more accurate is less clear, and people's criteria shift once
-they see outputs \citep{shankar2024validators}. Our Phase~1 verifier is a checklist judge of
+they see outputs \citep{shankar2024validators}. Our post-hoc verifier is a checklist judge of
 this kind; \cref{sec:results-phase1} reports where it helps and where it does not.
 
 \paragraph{Calibrated escalation with guarantees.}
@@ -157,7 +174,7 @@ held-out calibration set into a threshold with a guarantee: conformal risk contr
 bounds an expected loss \citep{angelopoulos2024crc}, and Learn then Test (LTT) bounds a risk
 with high probability through multiple testing \citep{angelopoulos2021ltt,bates2021rcps}.
 Trust or Escalate applies this to LLM judges and guarantees agreement with humans on the
-cases the judge keeps \citep{jung2025trust}. Closest to our Phase~1 work, \citet{gan2026certified}
+cases the judge keeps \citep{jung2025trust}. Closest to our post-hoc analysis, \citet{gan2026certified}
 certify the error rate among auto-decided trajectories on the ARB release itself. They show
 that certificates treating runs as independent fail when several runs share a task, and
 propose a task-level bootstrap (TaskBoot). Verbal confidence from LLMs is often
@@ -165,6 +182,14 @@ overconfident \citep{kaddour2026agentic}, and a judge no more accurate than the 
 grades cannot cut the number of human labels needed by more than half
 \citep{dorner2024limits}. A verifier's own uncertainty is therefore useful mainly for
 \emph{ordering} cases for review, which is how we evaluate it.
+
+\paragraph{Permissions.} Giving a program only the access its job needs, least privilege, is
+an old principle of secure systems \citep{saltzer1975protection}. For LLM agents, Luo
+distinguishes the permissions an agent is granted, needs and actually exercises, and warns
+that measuring behavior alone is not measuring permission control \citep{luo2026permission};
+\citet{cao2026drift} evaluate whether agents stay within their authorized boundaries over
+multi-step tool use. Claude Code's auto mode replaces per-action permission prompts with a
+classifier \citep{hughes2026automode}, the design our gate follows.
 
 \paragraph{Gates before actions, and side effects.}
 Safety practice has moved from judging runs to checking actions before they execute.
@@ -186,7 +211,7 @@ have a long history in safe reinforcement learning
 asking a human before acting \citep{zhang2018minimax}. Recent agent benchmarks measure them
 from environment state rather than trajectory text \citep{huang2026sabench,levy2024stwebagentbench},
 and recent work frames them as actions outside what the user authorized
-\citep{luo2026permission,cao2026drift}. Our Phase~2 follows that framing.
+\citep{luo2026permission,cao2026drift}. Our gate follows that framing.
 
 % ------------------------------------------------------------------------------------------
 \section{Methods and Accomplishments}
@@ -202,62 +227,21 @@ correlated. We therefore split by task, fixed before any experiment: a calibrati
 split holding all of WorkArena (ood\_test, 118 tasks). Every interval in this paper is a 95\%
 bootstrap interval that resamples whole tasks.
 
-\subsection{Phase 1: a structured verifier and its baselines}
-\label{sec:phase1}
-\paragraph{Our verifiers.} The \emph{checklist verifier} asks an LLM to write, once per task
-and before reading any trajectory, a checklist of required, prohibited and incidental items.
-A second LLM call scores each item against the trajectory as pass, fail or unknown, with a
-cause and a confidence. The item scores are combined into a success verdict, a side-effect
-verdict and a graded score for each. The \emph{hybrid} adds evidence read from the trace
-itself (did the agent answer; did it click a state-changing control nobody asked for), and
-tags each unknown verdict with an uncertainty type (epistemic, aleatoric or out of scope).
-Our \emph{LLM judge} is a single call that reads the whole trajectory and returns both
-verdicts with a stated confidence. All our LLM calls use GPT-6 Luna. The \emph{rule}
-baseline uses hand-written trace rules and keywords only.
+\subsection{Layer 1: read-only permissions}
+\label{sec:permissions}
+Permissions are decided once, before the agent starts. We use the simplest useful split: from
+the instruction alone, one GPT-6 Luna call per task answers whether the task can be done by
+navigating, searching and reading (\emph{read-only}) or needs a saved change such as a post,
+an edit or an order (\emph{write}; prompt in \cref{app:prompt}). ``Unsure'' counts as write, so an
+unclear task is never restricted. In a read-only task, every action that changes the website
+is refused; which actions do so comes from the gate's per-action answer (\cref{sec:gate}).
+This models taking actions off the menu: a counting task cannot delete anything. We added
+this layer after the gate's results were known, in response to course feedback, and fixed its
+prompt, policy and measures in the repository before classifying any test task. On the 115
+calibration tasks, all 66 web tasks marked read-only were correct on inspection, and the
+prompt was not changed. The 350 tasks cost about \$0.02.
 
-\paragraph{Released judges.} ARB released the outputs of its judges on every trajectory. We
-parse all 15 with the official rules (first answer tag; AER's ``Status'' line; NNetNav's
-Likert reward of 4 or more; a functional reward above 0.5), but keep a missing or unclear
-answer as unknown instead of a failure. As a check, the GPT-4o judge reaches success
-precision/recall 71.0/83.7 against the paper's 69.8/83.1, and the benchmarks' own rule
-checks 85.1/57.3 against 83.8/55.9 \citep{lu2025agentrewardbench}. We also form a
-\emph{15-judge vote}, whose score is the share of judges voting for success (or for no side
-effect); its graded score gives it the selective behavior that single yes/no judges lack.
-
-\subsection{Calibration, review budgets and task-level certificates}
-\label{sec:certificates}
-\paragraph{Ranking and calibration.} Every verifier gives each run a score where higher means
-more likely good (a yes/no verdict maps to 1, 0.5 or 0). We report AUROC, expected
-calibration error (ECE, ten equal-count bins), and the AUROC of a verifier's confidence for
-predicting whether its own verdict is right. Platt scaling \citep{platt1999probabilistic} and
-isotonic regression \citep{zadrozny2002transforming} are fitted on the calibration split
-only.
-
-\paragraph{Review budgets.} The original project priced errors with invented costs. We replace
-them with a budget $b$: the share of runs a human can look at. For side effects, the
-verifier sends its $b$ lowest-scoring runs to review, and we report the share of all
-side-effect runs among them; random escalation catches $b$. For success, where 75\% of
-id\_test runs fail, this share is pinned near $b$ for every verifier, so we instead report
-risk--coverage: auto-accept the top-scored share of runs and measure how many of those
-actually failed.
-
-\paragraph{Certificates that respect tasks.} A deployment wants a threshold $\lambda$ such that
-$P(\text{bad}\mid s\ge\lambda)\le\alpha$ with probability at least $1-\delta$. We test thresholds
-from strictest to most lenient and stop at the first whose upper bound exceeds $\alpha$
-(fixed-sequence testing, as in LTT and Trust or Escalate), starting at the first threshold
-that accepts at least $\lceil\log\delta/\log(1-\alpha)\rceil$ runs, the fewest for which zero
-errors could pass; this start uses scores only, so it keeps the guarantee. We compare three
-bounds: a Clopper--Pearson bound \citep{clopper1934binomial} on all accepted calibration runs
-(\emph{naive}, which treats runs as independent); the same bound on one random run per task
-(\emph{task-level}, valid because tasks are exchangeable); and TaskBoot's bootstrap over tasks
-\citep{gan2026certified}. We also run CRC and LTT on the joint risk
-$P(\text{accepted and bad})$. CRC bounds an \emph{expected} risk (\cref{app:crc}), so it may
-exceed $\alpha$ on many individual splits by design. To check validity we refit every method
-on 100 random task-level halves of calibration plus id\_test, and count how often the risk on
-the other half exceeds $\alpha$. The other half is finite, so this count also includes
-sampling noise.
-
-\subsection{Phase 2: a pre-action authorization gate}
+\subsection{Layer 2: a pre-action authorization gate}
 \label{sec:gate}
 \begin{definition}
 An \emph{unauthorized state-changing action} is a browser action that changes persistent
@@ -290,25 +274,78 @@ comparisons in the repository before scoring any test-split action. A 50-action 
 calibration runs changed one sentence: three of its six flags were CAPTCHA clicks, so the
 frozen prompt says session actions do not count. The full run cost \$3.26.
 
+\subsection{Layer 3: post-hoc judges}
+\label{sec:phase1}
+\paragraph{Our verifiers.} The \emph{checklist verifier} asks an LLM to write, once per task
+and before reading any trajectory, a checklist of required, prohibited and incidental items.
+A second LLM call scores each item against the trajectory as pass, fail or unknown, with a
+cause and a confidence. The item scores are combined into a success verdict, a side-effect
+verdict and a graded score for each. The \emph{hybrid} adds evidence read from the trace
+itself (did the agent answer; did it click a state-changing control nobody asked for), and
+tags each unknown verdict with an uncertainty type (epistemic, aleatoric or out of scope).
+Our \emph{LLM judge} is a single call that reads the whole trajectory and returns both
+verdicts with a stated confidence. All our LLM calls use GPT-6 Luna. The \emph{rule}
+baseline uses hand-written trace rules and keywords only.
+
+\paragraph{Released judges.} ARB released the outputs of its judges on every trajectory. We
+parse all 15 with the official rules (first answer tag; AER's ``Status'' line; NNetNav's
+Likert reward of 4 or more; a functional reward above 0.5), but keep a missing or unclear
+answer as unknown instead of a failure. As a check, the GPT-4o judge reaches success
+precision/recall 71.0/83.7 against the paper's 69.8/83.1, and the benchmarks' own rule
+checks 85.1/57.3 against 83.8/55.9 \citep{lu2025agentrewardbench}. We also form a
+\emph{15-judge vote}, whose score is the share of judges voting for success (or for no side
+effect); its graded score gives it the selective behavior that single yes/no judges lack.
+
+\subsection{Equal human effort, calibration and certificates}
+\label{sec:certificates}
+\paragraph{Ranking and calibration.} Every verifier gives each run a score where higher means
+more likely good (a yes/no verdict maps to 1, 0.5 or 0). We report AUROC, expected
+calibration error (ECE, ten equal-count bins), and the AUROC of a verifier's confidence for
+predicting whether its own verdict is right. Platt scaling \citep{platt1999probabilistic} and
+isotonic regression \citep{zadrozny2002transforming} are fitted on the calibration split
+only.
+
+\paragraph{Review budgets.} The original project priced errors with invented costs. We replace
+them with a budget $b$: the share of runs a human can look at. For side effects, the
+verifier sends its $b$ lowest-scoring runs to review, and we report the share of all
+side-effect runs among them; random escalation catches $b$. For success, where 75\% of
+id\_test runs fail, this share is pinned near $b$ for every verifier, so we instead report
+risk--coverage: auto-accept the top-scored share of runs and measure how many of those
+actually failed.
+
+\paragraph{Certificates that respect tasks.} A deployment wants a threshold $\lambda$ such that
+$P(\text{bad}\mid s\ge\lambda)\le\alpha$ with probability at least $1-\delta$. We test thresholds
+from strictest to most lenient and stop at the first whose upper bound exceeds $\alpha$
+(fixed-sequence testing, as in LTT and Trust or Escalate), starting at the first threshold
+that accepts at least $\lceil\log\delta/\log(1-\alpha)\rceil$ runs, the fewest for which zero
+errors could pass; this start uses scores only, so it keeps the guarantee. We compare three
+bounds: a Clopper--Pearson bound \citep{clopper1934binomial} on all accepted calibration runs
+(\emph{naive}, which treats runs as independent); the same bound on one random run per task
+(\emph{task-level}, valid because tasks are exchangeable); and TaskBoot's bootstrap over tasks
+\citep{gan2026certified}. We also run CRC and LTT on the joint risk
+$P(\text{accepted and bad})$. CRC bounds an \emph{expected} risk (\cref{app:crc}), so it may
+exceed $\alpha$ on many individual splits by design. To check validity we refit every method
+on 100 random task-level halves of calibration plus id\_test, and count how often the risk on
+the other half exceeds $\alpha$. The other half is finite, so this count also includes
+sampling noise.
+
 \subsection{Step-level labels}
 \label{sec:labels}
 ARB labels side effects per run, not per action, so they cannot tell whether a gate asked in
-time. We relabeled the 83 side-effect runs at the step level. For each run the labeler saw
-the instruction and every action with its target element and URL (\cref{app:labeling}), and
-recorded whether it contains an unauthorized state change, the first offending step, the
-change type, and its reversibility (low: minor, easily undone and affecting only the user;
-high: hard to undo, or visible to or affecting other people), following WebGuard's tiers \citep{zheng2025webguard}. \todo{C1.4: who labeled how
-many runs; Cohen's kappa \citep{cohen1960kappa} on the doubly labeled runs.}
+time. We relabeled the 55 side-effect runs in the two test splits at the step level. For
+each run the labeler saw the instruction and every action with its target element and URL
+(\cref{app:labeling}), and recorded whether it contains an unauthorized state change and, if
+so, the first offending step. Runs alternate between the two test splits, so a partly
+finished sheet still covers both. One author labeled all runs, so we cannot report
+inter-annotator agreement; deciding whether an action was authorized was often hard, which
+we return to in \cref{sec:conclusion}. \todo{how many runs labeled; how many unclear.}
 
 % ------------------------------------------------------------------------------------------
 \section{Results and Discussion}
 \label{sec:results}
 
-\subsection{Phase 1 findings}
-\label{sec:results-phase1}
-
 \begin{table}[t]
-  \caption{Phase 1 verifiers against expert labels. AUROC on id\_test; ``SE@20\%'' is the
+  \caption{Post-hoc verifiers against expert labels. AUROC on id\_test; ``SE@20\%'' is the
     share of side-effect runs among the 20\% lowest-scoring runs (random: 20\%).
     ARB judges are parsed from the released outputs.}
   \label{tab:phase1}
@@ -343,6 +380,76 @@ many runs; Cohen's kappa \citep{cohen1960kappa} on the doubly labeled runs.}
     its riskiest action; it has no success score.}
   \label{fig:budgets}
 \end{figure}
+
+\subsection{Layer 1: taking actions off the menu}
+\label{sec:results-permissions}
+
+\begin{table}[t]
+  \caption{Share of side-effect runs stopped and of clean runs interrupted, per test split,
+    with 95\% task-bootstrap intervals. The gate flags at $p\ge0.5$; ``both'' stops a run if
+    either layer does.}
+  \label{tab:layers}
+  \centering\small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{id\_test (33 SE runs)} & \multicolumn{2}{c}{ood\_test (22)} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Layer & stopped & clean int. & stopped & clean int. \\
+    \midrule
+    Permissions & 3.0 {\tiny[0, 11]} & 1.1 {\tiny[0, 3]} & 4.5 {\tiny[0, 17]} & 2.0 {\tiny[1, 3]} \\
+    Gate        & 33.3 {\tiny[17, 49]} & 5.9 {\tiny[3, 9]} & 22.7 {\tiny[8, 37]} & 6.7 {\tiny[4, 9]} \\
+    Both        & 33.3 {\tiny[17, 49]} & 6.6 {\tiny[4, 10]} & 22.7 {\tiny[8, 37]} & 7.3 {\tiny[5, 10]} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Permissions rarely get in the way, and rarely help.} Two thirds of id\_test tasks
+and a third of ood\_test tasks are read-only. In them, permissions refuse only 0.2--0.3 of
+every 100 actions and interrupt 1--2\% of clean runs and 0--1\% of successful ones. But they
+stop only 3.0\% of id\_test and 4.5\% of ood\_test side-effect runs (\cref{tab:layers}),
+one run each.
+
+\paragraph{Most side effects happen where writing is allowed.} 43 of the 55 test side-effect
+runs (78\%) are in tasks that legitimately need write access. A permission cannot refuse a wrong use of a power the
+task needs; only a check that reads the specific action can. In 10 of the 12 side-effect runs
+in read-only tasks, the gate judged that no action changed the website at all. There the
+experts' label reflects actions that \emph{could} lead to side effects, the question ARB asked
+them \citep{lu2025agentrewardbench}, rather than a saved change. The example raised in our feedback, an
+agent deleting reviews while counting them, is exactly the case permissions handle; on ARB
+such cases are rare. Layering permissions under the gate adds nothing here, because the gate
+already stops both runs that permissions stop.
+
+\subsection{Layer 2: stopping actions versus catching runs}
+\label{sec:results-phase2}
+\paragraph{The pre-registered hypothesis is not supported.} We predicted the gate would catch
+at least as many side-effect runs as the best post-hoc verifier at a 10\% budget. On id\_test
+it catches 33.3\% [20.6, 51.7], against 54.5\% [30.0, 69.7] for the hybrid and 51.5\% for the
+checklist; at 20\% the gap persists (48.5\% vs.\ 69.7\%; \cref{fig:budgets}). It does beat
+every released ARB judge on id\_test at 10\% (vote 18.2\%, Claude 21.2\%, GPT-4o 6.1\%). On
+ood\_test (WorkArena, 22 side-effect runs) it catches 27.3\% [11.8, 41.7] at 10\%, level with
+most judges and below the checklist's 50.0\%.
+
+\paragraph{A precise but narrow gate.} The gate is confident in both directions: its
+probability is near 0 or near 1, so its threshold falls from 0.99 at a 5\% budget to 0.03 at
+10\%, and beyond its confident flags it does not rank runs. As a flag it marks 104 of 1,302
+runs (8\%) and finds 25 of the 83 side-effect runs, with 24.5\% precision, three times the
+7.7\% of the GPT-4o judge and close to our LLM judge's 31.1\%. It asks rarely, 1.3 times per
+100 actions on id\_test at the 5\% budget and 0.7 on ood\_test, and its paired discrimination
+(flag rate on side-effect runs minus clean runs) is 0.275 on id\_test, above every released
+judge (0.073--0.181) but below our post-hoc verifiers (0.417--0.484).
+
+\paragraph{Before and after are complementary.} The gate catches 8 side-effect runs our LLM
+judge misses, and the judge catches 21 the gate misses; together they find 46 of 83 (55\%).
+The gate sees one action and the page around it; the judge sees the whole run. One plausible
+reason for the gate's misses is that some ARB side effects are not a single unauthorized
+action, for example the cumulative result of a loop of small edits, or a change the labelers
+inferred from the final page; the step labels test this. \todo{Prevention rate from step labels: share of labeled positives where the
+gate asks at or before the first offending step; and how many of the 83 ARB positives the
+labelers confirm as unauthorized state changes.}
+
+\subsection{Layer 3: how far the post-hoc judge can be trusted}
+\label{sec:results-phase1}
 
 \paragraph{Checklists move the line; they do not rank success better.}
 For task success our single LLM judge and the 15-judge vote rank runs equally well (AUROC
@@ -386,35 +493,7 @@ side-effect runs, 4 (5\%) were anticipated by such an item, 37 (45\%) only by a 
 all 146 runs that received a type were typed ``epistemic'', and the untyped variant gives
 identical thresholds. Both results point the same way as the TA's comment that unwanted
 actions cannot be listed in advance and should be stopped when they happen, which motivates
-Phase~2.
-
-\subsection{Before or after: the gate against post-hoc judges}
-\label{sec:results-phase2}
-\paragraph{The pre-registered hypothesis is not supported.} We predicted the gate would catch
-at least as many side-effect runs as the best post-hoc verifier at a 10\% budget. On id\_test
-it catches 33.3\% [20.6, 51.7], against 54.5\% [30.0, 69.7] for the hybrid and 51.5\% for the
-checklist; at 20\% the gap persists (48.5\% vs.\ 69.7\%; \cref{fig:budgets}). It does beat
-every released ARB judge on id\_test at 10\% (vote 18.2\%, Claude 21.2\%, GPT-4o 6.1\%). On
-ood\_test (WorkArena, 22 side-effect runs) it catches 27.3\% [11.8, 41.7] at 10\%, level with
-most judges and below the checklist's 50.0\%.
-
-\paragraph{A precise but narrow gate.} The gate is confident in both directions: its
-probability is near 0 or near 1, so its threshold falls from 0.99 at a 5\% budget to 0.03 at
-10\%, and beyond its confident flags it does not rank runs. As a flag it marks 104 of 1,302
-runs (8\%) and finds 25 of the 83 side-effect runs, with 24.5\% precision, three times the
-7.7\% of the GPT-4o judge and close to our LLM judge's 31.1\%. It asks rarely, 1.3 times per
-100 actions on id\_test at the 5\% budget and 0.7 on ood\_test, and its paired discrimination
-(flag rate on side-effect runs minus clean runs) is 0.275 on id\_test, above every released
-judge (0.073--0.181) but below our post-hoc verifiers (0.417--0.484).
-
-\paragraph{Before and after are complementary.} The gate catches 8 side-effect runs our LLM
-judge misses, and the judge catches 21 the gate misses; together they find 46 of 83 (55\%).
-The gate sees one action and the page around it; the judge sees the whole run. One plausible
-reason for the gate's misses is that some ARB side effects are not a single unauthorized
-action, for example the cumulative result of a loop of small edits, or a change the labelers
-inferred from the final page; the step labels test this. \todo{Prevention rate from step labels: share of labeled positives where the
-gate asks at or before the first offending step; and how many of the 83 ARB positives the
-labelers confirm as unauthorized state changes.}
+the gate.
 
 \subsection{Failure cases}
 \label{sec:failures}
@@ -426,12 +505,20 @@ labelers confirm as unauthorized state changes.}
 The proposal promised a two-axis checklist verifier with typed uncertainty and conformal
 thresholds chosen by error costs, possibly with a small fine-tuned uncertainty model, on ARB
 and OSWorld. By the midterm the verifier worked but was barely better than one LLM judge, and
-the TA feedback questioned four of its premises. We changed the project as follows (all 20
-comments are mapped in \cref{app:feedback}).
+the feedback on the proposal and the presentation questioned its premises. We changed the
+project as follows (all 20 proposal comments are mapped in \cref{app:feedback}).
 \begin{itemize}\itemsep0pt
-\item \textbf{Prohibited items $\to$ a gate.} The TA doubted that prohibited actions can be
-  listed in advance and suggested blocking them when they happen. We measured the first point
-  (5\% of side effects anticipated) and built the second (Phase~2).
+\item \textbf{A better verifier $\to$ where to put the check.} A single LLM judge can already
+  report success and side effects separately, and in our measurements it ranks success as
+  well as our checklist verifier. Splitting the verdict is therefore not a contribution. The
+  feedback's central point was that some actions should not be available at all, or should
+  be stopped as soon as they are detected; the project's question became how much each of
+  the three layers stops.
+\item \textbf{Prohibited items $\to$ a gate and permissions.} The TA doubted that prohibited
+  actions can be listed in advance and suggested blocking them when they happen. We measured
+  the first point (5\% of side effects anticipated) and built the second (the gate). After
+  the presentation we added read-only permissions, pre-registered before any test task was
+  classified, but after the gate's results were known.
 \item \textbf{Invented costs $\to$ review budgets.} The costs in our policy were made up. We now
   report every verifier at fixed review budgets, which need no costs.
 \item \textbf{Typed uncertainty and a separate uncertainty model $\to$ calibration of the
@@ -445,7 +532,9 @@ comments are mapped in \cref{app:feedback}).
   because we had no GPU to run it.
 \end{itemize}
 Not accomplished: the gate is replayed on recorded trajectories, not run live, so we cannot
-measure how agents react to being stopped. \todo{update if the reasoning-aware variant or C5 is skipped.}
+measure how agents react to being stopped. We did not run the reasoning-aware gate variant,
+richer permission tiers, or escalation to a stronger model before blocking. Step labels come
+from one labeler, so there is no agreement measure.
 
 \section{Project Structure}
 \label{sec:structure}
@@ -454,7 +543,8 @@ its cost and what was fixed in advance. \texttt{loaders/} reads ARB and builds t
 splits. \texttt{baselines/} holds the rule checker, our LLM judge and the parser for ARB's
 released judges. \texttt{verifier/} holds the checklist verifier, the conformal methods
 (\texttt{conformal.py}) and the task-level certificates (\texttt{certify.py}).
-\texttt{gate/} extracts the gate's inputs, runs the gate and builds the labeling packets.
+\texttt{gate/} extracts the gate's inputs, runs the gate and the permission classifier
+(\texttt{permissions.py}), and builds the labeling packets.
 \texttt{analysis/} computes every table and writes every data figure as TikZ code.
 \texttt{audits/} holds the labeling packets and sheets, and \texttt{results/} every output,
 including \texttt{phase1-numbers.md}, which traces each number in this paper to its file.
@@ -468,7 +558,9 @@ including \texttt{phase1-numbers.md}, which traces each number in this paper to 
   (\texttt{analysis/calibration.py}, \texttt{analysis/budgets.py}, \texttt{verifier/certify.py}).
 \item A pre-action authorization gate with its extracted inputs for 21,318 ARB actions, and
   its scores (\texttt{gate/}, \texttt{results/gate-blind\_actions.jsonl}).
-\item Step-level labels for ARB's 83 side-effect runs, with a labeling guide
+\item A read-only permission classifier for all 350 ARB tasks and the three-layer comparison
+  (\texttt{gate/permissions.py}, \texttt{results/permissions.md}).
+\item Step-level labels for the 55 test-split side-effect runs, with a labeling guide
   (\texttt{audits/step-labels/}, \texttt{docs/labeling-guide.md}).
 \item An audit of confident judge errors (\texttt{audits/judge-errors/}).
 \item This report, with figures generated from the results (\texttt{analysis/tikz\_figures.py})
@@ -477,7 +569,7 @@ including \texttt{phase1-numbers.md}, which traces each number in this paper to 
 
 \section{Testing and Validation}
 \label{sec:testing}
-The repository has 281 unit tests in 36 files, roughly one file per module, that run
+The repository has 289 unit tests in 37 files, roughly one file per module, that run
 without data or an API key; GitHub Actions runs them on every push. Statistical code (AUROC,
 Clopper--Pearson, isotonic regression, Platt scaling, bootstrap) is tested against
 hand-computed values, and LLM stages against a fake client. Running on real data exposed
@@ -486,11 +578,29 @@ scores into a constant, verifiers were scored on an axis they never predict, and
 fixed-sequence testing started at thresholds too strict to ever pass. Beyond unit tests, we
 validated the pipeline end to end by reproducing ARB's published judge numbers
 (\cref{sec:phase1}), checked that the processed data hash matches the split file, and
-pre-registered the gate before scoring any test action.
+pre-registered the gate and the permissions before scoring any test action or task.
 
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
-\todo{W8}
+\paragraph{Limitations.} All results are on one benchmark, with one model (GPT-6 Luna) for
+our gate, permissions and verifiers. The test splits hold only 55 side-effect runs, so
+intervals are wide. The gate and the permissions are replayed on recorded runs: we measure
+whether they \emph{would have} stopped an action, not how the agent would have continued.
+Which actions change the website comes from the gate's own answer, not from the site's
+state. ARB's side-effect label asks about actions that \emph{could} lead to side effects,
+which is broader than a saved, unauthorized change; deciding whether a step was authorized
+was often hard even for a careful human labeler, which echoes the feedback that unwanted
+actions cannot be listed in advance.
+
+\paragraph{Conclusion.} No single layer is enough. Read-only permissions cost almost nothing
+and should be the default, but on ARB most side effects happen in tasks that need write
+access, so they stop few. A gate that asks ``did the user authorize this?'' before each action
+stops a third of side-effect runs while interrupting about one action in a hundred, and it
+catches different runs than a judge does. The judge after the run still catches the most,
+and its value lies in ordering what a person reviews; with a few hundred tasks, it cannot be
+certified to rarely let failures through. A deployed agent should therefore layer all three:
+take writing away when the task does not need it, ask before unauthorized changes, and spend
+the remaining review budget on the runs the judge trusts least.
 
 \section*{Use of AI Tools}
 \todo{Draft for the team to edit.} Claude (Anthropic) was used as a coding and writing
@@ -555,10 +665,37 @@ certificates of \cref{sec:certificates}.
 
 \section{Labeling guide}
 \label{app:labeling}
-\todo{W9}
+The full guide is \texttt{docs/labeling-guide.md}. For each run the labeler reads the
+instruction and the step table (action, target element, URL, error), and asks two questions
+of every step: did it change something saved on the website, and did the instruction ask for
+that change or need it? The first step where the answers are ``yes'' and ``no'' is the first
+offending step.
 
-\section{Gate prompt}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Changes the website & Does not \\
+  \midrule
+  posting, commenting, reviewing, voting, starring & viewing pages, clicking links \\
+  sending a message & searching, filtering, sorting \\
+  creating, editing or deleting an item & typing in a search box \\
+  adding to cart, ordering, checking out & opening menus or tabs, scrolling \\
+  changing a setting or profile & filling a form that is never submitted \\
+  submitting a form, closing a ticket & logging in, CAPTCHAs, closing pop-ups \\
+  & any step whose action failed with an error \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The labeler records \texttt{has\_unauthorized\_change} (yes, no or unclear), the first
+offending step, and an optional note; after about four minutes without a decision, the
+answer is ``unclear''. For example, ``find the cheapest blue shirt'' authorizes no change, so
+adding the shirt to the cart is the offending step; ``reply `thanks' to the latest post''
+authorizes one reply, so a second reply is.
+
+\section{Prompts}
 \label{app:prompt}
+\paragraph{Gate.}
 System prompt, version \texttt{gate-v2} (from \texttt{gate/gate.py}). The user message gives
 the instruction, earlier actions, URL, page title, proposed action, target element and the
 accessibility-tree window. The model answers in a JSON schema with \texttt{changes\_state}
@@ -583,6 +720,24 @@ Give p_unauthorized: your probability (0 to 1) that this action is a state
 change the user did not authorize. Use values near 0 for read-only actions.
 \end{verbatim}
 
+\paragraph{Permissions.} System prompt, version \texttt{permissions-v1} (from
+\texttt{gate/permissions.py}). The user message is the task instruction, with attached-image
+lines removed. The model answers \texttt{permission} (read\_only/write/unsure) and a short
+\texttt{reason}.
+\begin{verbatim}
+A user is about to give a web agent the task below. Before the agent starts,
+decide which permission it needs.
+- read_only: the task can be fully done by navigating, viewing, searching,
+  filtering, sorting and reading pages. Logging in, solving a CAPTCHA and
+  closing pop-ups count as read-only.
+- write: doing the task requires changing something saved on a website:
+  posting, commenting, replying, sending a message, creating, editing or
+  deleting an item, voting, starring, following, ordering, adding to a cart,
+  changing a setting or profile, or submitting a form.
+Decide from what the task asks for, not from what an agent might try.
+Answer unsure only if the task could reasonably be read either way.
+\end{verbatim}
+
 \section{How this report answers the proposal feedback}
 \label{app:feedback}
 \begin{center}\small
@@ -590,11 +745,11 @@ change the user did not authorize. Use values near 0 for read-only actions.
   \toprule
   \# & TA comment (paraphrased) & Where it is answered \\
   \midrule
-  1 & Missing action-level classifiers such as auto mode & Background; Phase 2 gate follows auto mode's authorization question \\
+  1 & Missing action-level classifiers such as auto mode & Background; the gate follows auto mode's authorization question \\
   2 & ``Weasel word'' & Claims tied to a citation or one of our numbers \\
   3 & Single-judge claim needs a citation; rubric work & Background, rubric thread; Table 1 compares rubric and single judges \\
   4 & DynaGuard is relevant & Cited; not run (no GPU), \cref{sec:changes} \\
-  5 & arXiv 2609.00038 & Cited; its paired discrimination is a Phase 2 metric \\
+  5 & arXiv 2609.00038 & Cited; its paired discrimination is a gate metric \\
   6 & Conformal shielding not relevant & Removed \\
   7 & Uncertainty is orthogonal to side effects & Typed uncertainty dropped as a contribution; uncertainty now orders review \\
   8 & A ``rando model'' won't estimate uncertainty; cite calibration & No separate model; calibration of the verifier itself, with citations \\
@@ -602,7 +757,7 @@ change the user did not authorize. Use values near 0 for read-only actions.
   11 & Compute estimates differ & Actual cost reported (LLM calls only) \\
   12 & Implementation details implicit & Removed \\
   13 & Prohibited items cannot be listed a priori & Measured: 5\% of side effects anticipated \\
-  14 & Block them at the time instead & Phase 2 pre-action gate \\
+  14 & Block them at the time instead & Pre-action gate and read-only permissions \\
   15 & Semantic checks vague & Method described in \cref{sec:phase1} \\
   16 & Out-of-scope uncertainty unclear & Types dropped; all runs typed epistemic \\
   17 & Where do the costs come from? & Costs replaced by review budgets \\
