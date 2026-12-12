@@ -42,7 +42,7 @@ SERIES = [
     # (prediction file stem, legend label, color, marker)
     ("llm", "LLM judge (ours)", "257DE0", "*"),
     ("hybrid", "Hybrid verifier (ours)", "F47230", "square*"),
-    ("released-vote", "15-judge vote (ARB)", "00B894", "triangle*"),
+    ("released-vote", "ARB vote", "00B894", "triangle*"),
     ("released-gpt-4o-noscreen", "GPT-4o judge (ARB)", "F2A600", "diamond*"),
 ]
 # Judges that give only a pass/fail/unknown verdict, no graded score: left out of the reliability plot.
