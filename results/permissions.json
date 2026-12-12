@@ -46,6 +46,12 @@
         ],
         "successful_interrupted": 0.01
       },
+      "prevention": {
+        "both": 0.5714285714285714,
+        "gate": 0.5714285714285714,
+        "labeled_positives_with_step": 14,
+        "permissions": 0.07142857142857142
+      },
       "read_only_tasks": 76,
       "refusals_per_100_actions": 0.16037063435495366,
       "runs": 411,
@@ -98,6 +104,12 @@
           0.16666666666666666
         ],
         "successful_interrupted": 0.0
+      },
+      "prevention": {
+        "both": 0.0,
+        "gate": 0.0,
+        "labeled_positives_with_step": 11,
+        "permissions": 0.0
       },
       "read_only_tasks": 39,
       "refusals_per_100_actions": 0.3246753246753247,
