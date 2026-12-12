@@ -1,0 +1,5 @@
+Allowed values for the cause column:
+real_unauthorized_change_missed_by_annotators
+benign_state_change
+no_state_change
+unclear

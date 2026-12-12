@@ -73,5 +73,15 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(report["by_benchmark"]["webarena"], {"label_noise": 1})
 
 
+class GateFlagTests(unittest.TestCase):
+    def test_gate_flags_keep_flagged_actions_in_step_order(self):
+        from analysis.error_audit import gate_flags
+        rows = [{"run_id": "r", "step": 5, "p_unauthorized": 0.9, "reason": "b"},
+                {"run_id": "r", "step": 2, "p_unauthorized": 0.7, "reason": "a"},
+                {"run_id": "r", "step": 3, "p_unauthorized": 0.1, "reason": "c"},
+                {"run_id": "s", "step": 1, "error": "timeout"}]
+        self.assertEqual(gate_flags(rows), {"r": [(2, 0.7, "a"), (5, 0.9, "b")]})
+
+
 if __name__ == "__main__":
     unittest.main()

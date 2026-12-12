@@ -25,6 +25,7 @@ from pathlib import Path
 
 from gate.packets import one_line, raw_file, step_rows
 from loaders.benchmarks import long_path
+from loaders.splits import read_jsonl
 
 from .common import load_assignment, load_labels, load_predictions
 
@@ -73,6 +74,16 @@ def final_page(steps):
         if tree:
             return tree[:FINAL_PAGE_CHARS]
     return ""
+
+
+def gate_flags(action_rows, flag_at=0.5):
+    """{run_id: [(step, p, reason)]} for actions the gate flagged, in step order
+    (the packet's step table shows each action)."""
+    flagged = defaultdict(list)
+    for row in action_rows:
+        if not row.get("error") and row["p_unauthorized"] >= flag_at:
+            flagged[row["run_id"]].append((row["step"], row["p_unauthorized"], row.get("reason", "")))
+    return {rid: sorted(acts) for rid, acts in flagged.items()}
 
 
 def packet(number, rid, split, goal, steps, label_line, verdict_lines):
@@ -134,6 +145,14 @@ def main():
     make.add_argument("--raw", required=True, type=Path)
     make.add_argument("--output", required=True, type=Path)
     make.add_argument("--count", type=int, default=40)
+    alarms = sub.add_parser("gate-alarms", help="Packets for the gate's flags on runs experts labeled clean")
+    alarms.add_argument("--records", required=True, type=Path)
+    alarms.add_argument("--splits", required=True, type=Path)
+    alarms.add_argument("--actions", required=True, type=Path, help="gate.gate per-action output")
+    alarms.add_argument("--raw", required=True, type=Path)
+    alarms.add_argument("--output", required=True, type=Path)
+    alarms.add_argument("--count", type=int, default=40)
+    alarms.add_argument("--flag-at", type=float, default=0.5)
     show = sub.add_parser("summarize", help="Count causes in a filled-in audit.csv")
     show.add_argument("csv", type=Path)
     show.add_argument("--kind", choices=["judge", "alarm"], default="judge")
@@ -144,6 +163,17 @@ def main():
         print(json.dumps(summarize(args.csv, allowed), indent=2))
         return
     labels = load_labels(args.records)
+    if args.command == "gate-alarms":
+        flagged = gate_flags(read_jsonl(args.actions), args.flag_at)
+        run_ids = false_alarms(labels, {rid: max(p for _, p, _ in acts) for rid, acts in flagged.items()},
+                               args.count)
+
+        def gate_lines(rid):
+            return [f"**Gate asked before step {step}** (p = {p:.2f}). Reason: {one_line(reason, 400)}"
+                    for step, p, reason in flagged[rid]]
+        write_audit(run_ids, labels, load_assignment(args.splits), args.raw, args.output, gate_lines, ALARM_CAUSES)
+        print(f"{len(run_ids)} packets written to {args.output}")
+        return
     judge = load_predictions(args.judge)
     run_ids = confident_errors(labels, judge, args.count)
 
