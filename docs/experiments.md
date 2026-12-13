@@ -15,14 +15,15 @@ from whatever LLM output exists, analysis, offline adversarial cases,
 figures). `--only STAGE` or `--start STAGE` reruns part of it.
 
 **Final report.** The stages from `released` on produce the final report
-("Stop it or catch it?"); `python run_experiments.py --start released --skip-llm`
-reruns all of its analyses from the stored LLM outputs. The table below
-describes the original stages. Typed uncertainty and the cost-aware policy are
-still in the code and in this table, but they are no longer the method: the
-final report measures the verifiers at fixed review budgets instead of
-invented costs, and reports that the uncertainty types collapsed to one. The
-pre-registrations for the gate and the permissions are further down, under
-"Fixed before looking at results".
+("Stop it or catch it?"); the [README](../README.md#pipeline) lists them, and
+`python run_experiments.py --start calibration --skip-llm` reruns all of its
+analyses from committed files. The table below describes the original stages.
+Typed uncertainty and the cost-aware policy are still in the code and in this
+table, but they are no longer the method: the final report measures the
+verifiers at fixed review budgets instead of invented costs, and reports that
+the uncertainty types collapsed to one. The pre-registrations for the gate, the
+permissions and the reasoning-aware gate are further down, under "Fixed before
+looking at results".
 
 ## Stages
 
@@ -47,7 +48,10 @@ run. The item-scoring prompt is the largest because it includes page facts.
 
 **Spending cap.** `--budget` (default $10) stops the run once the estimated
 spend in `results/.llm_spend.json` reaches it. The total carries over between
-runs, and the prices in `llm_budget.py` are set above the model's listed price.
+runs. The default prices in `llm_budget.py` are 2.5 times GPT-6 Luna's listed
+price, so the cap stops early; for the final report's runs we set
+`LLM_PRICE_IN_PER_M=0.10` and `LLM_PRICE_OUT_PER_M=0.50` so the ledger counts
+real dollars ($6.19 in total for the gate, its variant and the permissions).
 
 **Interruptions.** The llm, checklists, and item_scores stages append to
 their output and skip finished work. A refused or truncated response is
@@ -177,11 +181,12 @@ unchanged, scores again every action in the 55 step-labeled runs (`--runs`, 934 
 $0.15, `results/gate-blind-retest_actions.jsonl`). On those runs we report how often the rerun
 disagrees with the first blind run (flags, `changes_state`, `authorized`), side-effect runs
 flagged, and asking in time on confirmed runs, next to the aware gate. A difference between the
-variants no larger than the rerun's is not attributed to the reasoning. Result: 934 actions, 0 errors, $0.16. On the
-labeled runs the rerun flags 14 of 33 id side-effect runs (first run 11) and 9 of 22 ood (5), and
-asks in time in 10 of 14 (8) and 1 of 11 (0) confirmed runs; the aware gate gives 11, 11, 8 and 2.
-While running it we fixed `gate.gate.run`, which re-read its output file once per input row when
-resuming (slow, not wrong; regression test in `tests/test_gate.py`).
+variants no larger than the rerun's is not attributed to the reasoning.
+Result: 934 actions, 0 errors, $0.16. On the labeled runs the rerun flags 14 of 33 id
+side-effect runs (first run 11) and 9 of 22 ood (5), and asks in time in 10 of 14 (8) and 1 of
+11 (0) confirmed runs; the aware gate gives 11, 11, 8 and 2. While running it we fixed
+`gate.gate.run`, which re-read its output file once per input row when resuming (slow, not
+wrong; regression test in `tests/test_gate.py`).
 
 **2026-12-12, gate threshold at review budgets (bug fix).** A statistics review of the report
 found that `analysis/before_after.gate_threshold` returned 1 - (1 - p), which in floating point
@@ -230,6 +235,11 @@ Rerunning `python run_experiments.py` keeps the usable checklists, retries the
 30 failed ones, and scores every trajectory again because `P0` is new.
 
 ## Where each research question is answered
+
+These are the original proposal's questions. The final report's results are in
+`results/before-after.md`, `permissions.md`, `step-labels.md`, `gate-variants.md`,
+`calibration.md`, `budgets.md` and `certify-*.json`, traced number by number in
+`results/phase1-numbers.md` and `results/phase2-numbers.md`.
 
 | Question | Evidence |
 |---|---|

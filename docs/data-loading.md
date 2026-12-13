@@ -57,7 +57,7 @@ OSWorld records are TASK DEFINITIONS: steps and success/side-effect labels are n
 
 ## Output and reproducibility
 
-Each command produces JSONL (one record per line) and a .manifest.json containing counts by domain, SHA-256 hashes of input files and output, and annotation/index hashes. Files are sorted deterministically. If ingestion fails, an existing output is preserved. Raw and processed datasets are gitignored; commit loaders, tests, documentation, and source revision IDs instead.
+Each command produces JSONL (one record per line) and a .manifest.json containing counts by domain, SHA-256 hashes of input files and output, and annotation/index hashes. Files are sorted deterministically. If ingestion fails, an existing output is preserved. Raw and processed datasets are gitignored; commit loaders, tests, documentation, and source revision IDs instead. The one exception is the small labels file, `data/processed/agentrewardbench.labels.jsonl` (run IDs and expert labels, from `python -m baselines.labels`), which is committed so the analyses run without the download.
 
 Shared fields: dataset, record_type, id, task_id, group_id, domain, agent, instruction, steps, labels, source_path, metadata. AgentRewardBench also includes raw annotations and validity metadata; OSWorld includes evaluator and setup config.
 
@@ -74,7 +74,7 @@ python -m loaders.splits --input data/processed/agentrewardbench.jsonl --output 
 
 Every record of a group_id lands in the same split, so different agents' runs on one task never straddle calibration and test. Assignment does not depend on input order. The command fails if an OOD domain is absent, if OOD covers all data, if a group spans the OOD boundary, if a record ID repeats, or if either in-distribution split would be empty. Records with unknown (null) labels are kept; downstream evaluation decides how to treat them, and the summary reports their count per split.
 
-The output JSON holds the config (including the input file's SHA-256), a per-split summary of records, groups, domains, and unknown labels, and the record-ID → split assignment. It is small and should be committed once the held-out domain is chosen, so all experiments share fixed splits.
+The output JSON holds the config (including the input file's SHA-256), a per-split summary of records, groups, domains, and unknown labels, and the record-ID → split assignment. It is small and should be committed once the held-out domain is chosen, so all experiments share fixed splits. This project's committed split used `--ood-domain workarena --calibration-fraction 0.5 --seed 0`.
 
 ```bash
 python -m unittest discover -s tests -v

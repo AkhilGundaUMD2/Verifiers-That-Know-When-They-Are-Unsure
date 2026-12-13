@@ -1,5 +1,9 @@
 # Cost-aware accept / reject / escalate policy
 
+> Part of the original verifier and no longer the method: the final report replaced these
+> invented costs with fixed review budgets (`analysis/budgets.py`). It is kept because the
+> original results (`results/policy_*.json`) and the adversarial demo use it.
+
 The policy uses the **selective classification / learning-to-defer** setup:
 the verifier accepts a good result, rejects a bad result, or sends an uncertain
 case for human review. The relative costs are explicit inputs rather than

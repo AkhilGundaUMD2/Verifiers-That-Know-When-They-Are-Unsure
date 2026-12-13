@@ -1,0 +1,29 @@
+# Final report
+
+`final_report.tex` is the report, *Stop It or Catch It? Permissions, Pre-Action Gates and
+Post-Hoc Judges for Web-Agent Side Effects*, in the ICML 2027 style. The main text is 8 pages;
+references and appendices follow.
+
+## Build
+
+With pdfLaTeX (TeX Live, TinyTeX or MiKTeX):
+
+```bash
+pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report
+```
+
+On Overleaf, upload this folder without `build/` and keep the compiler at pdfLaTeX.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `final_report.tex` | the report |
+| `final_report.bib` | the bibliography, written by `make_bib.py` from `citations.txt` (arXiv IDs, titles and authors fetched from arXiv) and `manual.bib` (sources not on arXiv); rebuild it rather than editing it |
+| `figures/` | TikZ/pgfplots figures with their data written in, so the folder compiles on its own. `overview.tex` is drawn by hand; the others are generated from `results/` by `python run_experiments.py --only paper_figures` |
+| `icml2027.sty`, `icml2027.bst`, `fancyhdr.sty`, `algorithm.sty`, `algorithmic.sty` | the ICML 2027 template, unchanged |
+| `rubric.md` | the course's requirements for the report and the code |
+
+Every number in the text is traced to its results file in
+[`results/phase1-numbers.md`](../../results/phase1-numbers.md) and
+[`results/phase2-numbers.md`](../../results/phase2-numbers.md).

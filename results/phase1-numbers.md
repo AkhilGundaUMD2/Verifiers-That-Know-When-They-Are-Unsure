@@ -17,13 +17,13 @@ Intervals are 95% task-bootstrap intervals.
   69.8 / 83.1 in Lù et al. Functional (rule) check: 85.1 / 57.3 vs. 83.8 / 55.9.
 - GPT-4o flags a side effect on 1,008 of 1,302 runs (77.4%).
 - Side effects, precision/recall: GPT-4o 7.7 / 92.8; Claude 3.7 Sonnet
-  14.3 / 34.9; 15-judge vote 7.6 / 69.9; our LLM judge 31.1 / 45.8.
-- Success, precision/recall: our LLM judge 84.0 / 49.6; 15-judge vote 70.1 / 82.8.
+  14.3 / 34.9; ARB vote (14 judges vote on success, the 11 with a side-effect verdict on side effects; the pre-registration calls it the ARB vote) 7.6 / 69.9; our LLM judge 31.1 / 45.8.
+- Success, precision/recall: our LLM judge 84.0 / 49.6; ARB vote 70.1 / 82.8.
   (Computed on all labeled runs with `analysis.budgets.verdict_pr`.)
 
 ## Calibration (`results/calibration.md`, id_test)
 
-- Success AUROC: our LLM judge 0.904 [0.861, 0.938]; 15-judge vote 0.905
+- Success AUROC: our LLM judge 0.904 [0.861, 0.938]; ARB vote 0.905
   [0.873, 0.936]; GPT-4o 0.853; checklist 0.809 [0.754, 0.862]; rule 0.563.
 - Side-effect AUROC: checklist 0.799 [0.683, 0.889]; hybrid 0.802; LLM judge
   0.703 [0.597, 0.796]; vote 0.574; GPT-4o 0.591; Claude 0.586.

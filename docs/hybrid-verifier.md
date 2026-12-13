@@ -1,5 +1,8 @@
 # Hybrid checklist verifier
 
+> Part of the original verifier. The final report uses it as the post-hoc layer and measures it
+> at fixed review budgets (`analysis/budgets.py`); see [experiments.md](experiments.md).
+
 The hybrid verifier scores a task checklist with an LLM, combines those scores
 with explicit state-predicate evidence, and reports task outcome and side-effect
 labels separately. It also reports the existing trajectory looping check.

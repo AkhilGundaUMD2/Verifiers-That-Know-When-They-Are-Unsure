@@ -31,23 +31,33 @@ The report is [`reports/Final Paper/final_report.tex`](reports/Final%20Paper/fin
 - The gate and the judge catch different runs, not more runs. Certificates that treat runs as
   independent carry no guarantee when runs share a task; task-level certificates hold but
   certify little.
+- The gate's counts are one sample: run again, it asks in time in 10 of 14 and 1 of 11.
+  Showing it the agent's reasoning changed its answers no more than that
+  ([`results/gate-variants.md`](results/gate-variants.md)).
 
 Every number in the paper is traced to a file in [`results/phase1-numbers.md`](results/phase1-numbers.md)
 and [`results/phase2-numbers.md`](results/phase2-numbers.md).
 
 ## Quick start
 
+Python 3.11 or newer (CI tests 3.11 and 3.13).
+
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests            # 333 tests; no data, network or API key needed
+python -m unittest discover -s tests                # 333 tests; no data, network or API key needed
 ```
 
-**Reproduce the report's analyses from the stored LLM outputs (free, no API key):**
+**Reproduce every table and figure in the report** from the committed labels and LLM outputs
+(no download, no API key, about 15 minutes, mostly the certificate resplits):
 
 ```bash
-python run_experiments.py --only data --only released --skip-llm   # downloads the data (see below)
-python run_experiments.py --start released --skip-llm              # every analysis, table and figure
+python run_experiments.py --start calibration --skip-llm
+git status   # nothing under results/ or reports/ should change
 ```
+
+To also re-parse ARB's released judges, run `python run_experiments.py --start released --skip-llm`
+instead; it first downloads their outputs (3.6 GB).
 
 **Rerun the LLM stages.** Put a key in `.env` (gitignored; never commit it):
 `OPENAI_API_KEY=...`, or, for the gate and permission stages, `OPENROUTER_API_KEY=...`.
@@ -68,12 +78,14 @@ Spending is tracked in `results/.llm_spend.json` and stops at `--budget` (defaul
 | What | Where | Size |
 |---|---|---|
 | Trajectories and expert annotations | `data/raw/agentrewardbench/` | 29 GB |
-| Processed records (one JSON line per run) | `data/processed/agentrewardbench.jsonl` | 29 GB |
-| Labels only (small; what most analyses read) | `data/processed/agentrewardbench.labels.jsonl` | small |
+| Processed records (one JSON line per run) | `data/processed/agentrewardbench.jsonl` | 30 GB |
+| Labels only (what the analyses read) | `data/processed/agentrewardbench.labels.jsonl` | 222 KB, in git |
 | The 15 released judges' outputs (`released` stage) | `data/raw/agentrewardbench-judgments/` | 3.6 GB |
 | Task-level splits: calibration, id_test, ood_test (WorkArena) | `data/splits/agentrewardbench.json` | in git |
+| Checklists, item scores and trace evidence (LLM outputs) | `data/checklists/`, `data/item-scores/`, `data/state-evidence/` | in git |
 
-`data/` is gitignored except the split file.
+The downloads and the 30 GB processed file are gitignored. On Windows no long-path setting is
+needed; the loader handles WorkArena's long file names.
 
 ## Pipeline
 
@@ -122,18 +134,28 @@ and the [labeling guide](docs/labeling-guide.md).
 | `gate/` | gate inputs (`extract.py`), the gate (`gate.py`), permissions (`permissions.py`), labeling packets (`packets.py`) |
 | `analysis/` | calibration, budgets, before/after, step labels, audits, and the TikZ figures (`tikz_figures.py`, `layer_figures.py`) |
 | `tests/` | one test file per module; run in CI on Python 3.11 and 3.13 |
-| `reports/Final Paper/` | the report, its figures, and the bibliography (`make_bib.py` builds it from arXiv) |
+| `run_experiments.py` | the pipeline: every stage above |
 | `llm_budget.py` | shared spending cap for all LLM calls |
+| `view_record.py`, `demo_record.py`, `compare_outcomes.py`, `audit_citations.py` | inspection scripts for one run, a demo walk-through, verdict comparison and citation checks; not part of the pipeline |
+| `make_bib.py` | builds the report's bibliography from arXiv |
+
+| Folder | What it holds |
+|---|---|
+| `results/` | every verifier's predictions and every analysis table; `phase1-numbers.md` and `phase2-numbers.md` trace the paper's numbers |
+| `audits/` | the human labels and audits, with one packet per labeled run |
+| `docs/` | how to run things, pre-registrations, and the original verifier's design notes |
+| `reports/` | the final report ([build instructions](reports/Final%20Paper/README.md)), the proposal, its feedback, the presentation and the literature review |
+| `research_notes/` | source notes behind the literature review |
 
 ## Building the report
 
-The report compiles with pdfLaTeX (ICML 2027 style). To rebuild the bibliography from arXiv
-metadata and compile:
+The report compiles with pdfLaTeX in the ICML 2027 style; see
+[`reports/Final Paper/README.md`](reports/Final%20Paper/README.md). To rebuild the bibliography
+from arXiv metadata first:
 
 ```bash
 python make_bib.py --citations "reports/Final Paper/citations.txt" \
     --manual "reports/Final Paper/manual.bib" --output "reports/Final Paper/final_report.bib"
-cd "reports/Final Paper" && pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report
 ```
 
 ## Docs

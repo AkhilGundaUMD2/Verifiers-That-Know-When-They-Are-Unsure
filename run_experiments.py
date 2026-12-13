@@ -6,6 +6,7 @@
     python run_experiments.py --only analysis  # rerun one stage (see STAGES)
     python run_experiments.py --budget 10      # hard stop at an estimated $10 (the default)
     python run_experiments.py --start released --skip-llm   # only the final report's analyses
+    python run_experiments.py --start calibration --skip-llm   # the same from committed files, no download
 
 Stages, in order. The first ten are the original verifiers (Phase 1); from
 `released` on they produce the final report ("Stop it or catch it?"):
@@ -333,7 +334,9 @@ def main():
             continue
         needs_items = name == "assemble" and not (ROOT / ITEM_SCORES).exists()
         needs_preds = name == "analysis" and not available(("rules",))
-        if needs_items or needs_preds:
+        # The gate's inputs come from the 30 GB processed file; only the LLM stages read them.
+        needs_data = name == "gate_extract" and not (ROOT / DATA).exists()
+        if needs_items or needs_preds or needs_data:
             print(f"\n== skip {name} (its inputs do not exist yet)")
             continue
         print(f"\n== {name}", flush=True)

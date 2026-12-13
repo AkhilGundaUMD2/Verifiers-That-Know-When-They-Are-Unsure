@@ -1,0 +1,20 @@
+# Line endings: text files are stored with LF and checked out in the platform's
+# native style, whatever core.autocrlf is set to on the cloning machine.
+* text=auto
+
+# Binary files: never convert or diff as text.
+*.png binary
+*.pdf binary
+*.pptx binary
+
+# GitHub display only: collapse generated files in diffs and keep the language
+# statistics about the code, not the outputs or the vendored ICML template.
+results/** linguist-generated
+audits/*/packets/** linguist-generated
+reports/Final?Paper/figures/budgets.tex linguist-generated
+reports/Final?Paper/figures/reliability.tex linguist-generated
+reports/Final?Paper/figures/stop_or_catch.tex linguist-generated
+reports/Final?Paper/figures/timeline.tex linguist-generated
+reports/Final?Paper/figures/audits.tex linguist-generated
+reports/Final?Paper/*.sty linguist-vendored
+reports/Final?Paper/*.bst linguist-vendored

@@ -1,4 +1,9 @@
-huggingface_hub
-openai
+# Unit tests and every analysis use only the standard library (Python 3.11+).
+# Versions below are the ones the study ran with; the next major version is excluded.
+
+# Downloading AgentRewardBench (data and released stages).
+huggingface_hub>=2.2,<3
+# LLM stages (OpenAI or OpenRouter; structured JSON output).
+openai>=3.67,<4
 # Figures only (python -m analysis.plots); tests skip them without it.
 matplotlib

@@ -14,7 +14,7 @@ openai/gpt-6-luna, 0 errors), `results/gate-blind_agentrewardbench.jsonl`
 
 id_test (409 runs, 33 with a side effect):
 
-| Budget | Gate | Hybrid | Checklist | LLM judge | 15-judge vote | GPT-4o | Claude 3.7 | Rules |
+| Budget | Gate | Hybrid | Checklist | LLM judge | ARB vote | GPT-4o | Claude 3.7 | Rules |
 |---|---|---|---|---|---|---|---|---|
 | 5% | 24.2 [7.4, 37.5] | 18.2 | 42.4 | 27.3 | 12.1 | 3.0 | 15.2 | 15.2 |
 | 10% | 33.3 [20.6, 51.7] | 54.5 [30.0, 69.7] | 51.5 | 45.5 | 18.2 | 6.1 | 21.2 | 30.3 |

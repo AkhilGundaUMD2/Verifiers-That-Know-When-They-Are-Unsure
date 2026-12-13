@@ -1,5 +1,7 @@
 data/raw/
-data/processed/
+data/processed/*
+# The run labels (222 KB, from ARB's public annotations) are kept, so every analysis runs without the 30 GB download.
+!data/processed/agentrewardbench.labels.jsonl
 .venv/
 __pycache__/
 *.pyc
