@@ -18,8 +18,10 @@ Stages, in order. The first ten are the original verifiers (Phase 1); from
   coverage              how many side effects checklists anticipated
   gate_extract          the 21,318 eligible actions the gate scores
   gate (LLM)            the pre-action authorization gate, one call per action
+  gate_aware (LLM)      the same gate shown the agent's reasoning, test splits only,
+                        and the blind gate rerun on the step-labeled runs as a control
   permissions (LLM)     the read-only permission classifier, one call per task
-  layers                gate vs. judges, permissions vs. gate, step labels, audits
+  layers                gate vs. judges, permissions vs. gate, step labels, blind vs. aware gate, audits
   paper_figures         the TikZ figures in reports/Final Paper/figures (judges, gate, step labels, audits)
 
 LLM stages call the OpenAI API with OPENAI_API_KEY, read from the environment
@@ -38,6 +40,7 @@ Outputs:
   results/SUMMARY.md     every analysis table in one file
 """
 import argparse
+import csv
 import os
 import subprocess
 import sys
@@ -60,6 +63,9 @@ REPORT_VERIFIERS = ("llm", "checklist", "hybrid", "rules", "released-vote", "rel
                     "released-claude-3.7-sonnet-noscreen", "released-functional")
 GATE_INPUTS = "data/gate-inputs/agentrewardbench.jsonl"
 GATE_ACTIONS = "results/gate-blind_actions.jsonl"
+GATE_AWARE_ACTIONS = "results/gate-aware_actions.jsonl"
+GATE_RETEST_ACTIONS = "results/gate-blind-retest_actions.jsonl"
+RETEST_RUNS = "results/step-labeled_runs.txt"
 PERMISSION_TASKS = "results/permissions_tasks.jsonl"
 STEP_LABELS = "audits/step-labels/labels.csv"
 PAPER_FIGURES = "reports/Final Paper/figures"
@@ -226,6 +232,25 @@ def stage_gate(args):
         "--output", predictions("gate-blind"))
 
 
+def stage_gate_aware(args):
+    # Exploratory variant (docs/experiments.md): scored on the two test splits only.
+    pilot = ["--limit", str(args.limit)] if args.limit else []
+    for split in ("id_test", "ood_test"):
+        run("-m", "gate.gate", "run", "--inputs", GATE_INPUTS, "--output", GATE_AWARE_ACTIONS, "--workers", "12",
+            "--with-reasoning", "--split", split, *pilot)
+    run("-m", "gate.gate", "aggregate", "--actions", GATE_AWARE_ACTIONS, "--variant", "aware", "--records", LABELS,
+        "--splits", SPLITS, "--only-split", "id_test", "--only-split", "ood_test",
+        "--output", predictions("gate-aware"))
+    # Control (docs/experiments.md): the blind gate scores the step-labeled runs a second time, to show
+    # how much a second call alone changes its answers.
+    if (ROOT / STEP_LABELS).exists():
+        with open(ROOT / STEP_LABELS, encoding="utf-8", newline="") as handle:
+            ids = sorted({row["run_id"] for row in csv.DictReader(handle)})
+        (ROOT / RETEST_RUNS).write_text("\n".join(ids) + "\n", encoding="utf-8")
+        run("-m", "gate.gate", "run", "--inputs", GATE_INPUTS, "--output", GATE_RETEST_ACTIONS, "--workers", "12",
+            "--runs", RETEST_RUNS, *pilot)
+
+
 def stage_permissions(args):
     run("-m", "gate.permissions", "classify", "--inputs", GATE_INPUTS, "--output", PERMISSION_TASKS)
 
@@ -242,6 +267,10 @@ def stage_layers(args):
         run("-m", "analysis.step_labels", "--sheet", STEP_LABELS, "--gate-actions", GATE_ACTIONS,
             "--permissions", PERMISSION_TASKS, "--judge", predictions("llm"), "--records", LABELS,
             "--splits", SPLITS, "--output", "results/step-labels.json")
+    if labels and (ROOT / GATE_AWARE_ACTIONS).exists():
+        run("-m", "analysis.gate_variants", "--blind", GATE_ACTIONS, "--aware", GATE_AWARE_ACTIONS,
+            "--sheet", STEP_LABELS, "--records", LABELS, "--splits", SPLITS, "--output", "results/gate-variants.json",
+            *(["--retest", GATE_RETEST_ACTIONS] if (ROOT / GATE_RETEST_ACTIONS).exists() else []))
     for kind, folder in (("alarm", "audits/gate-alarms"), ("judge", "audits/judge-errors")):
         if (ROOT / folder / "audit.csv").exists():
             run("-m", "analysis.error_audit", "summarize", f"{folder}/audit.csv", "--kind", kind)
@@ -267,6 +296,7 @@ STAGES = {
     "released": (stage_released, False), "calibration": (stage_calibration, False),
     "certify": (stage_certify, False), "budgets": (stage_budgets, False), "coverage": (stage_coverage, False),
     "gate_extract": (stage_gate_extract, False), "gate": (stage_gate, True),
+    "gate_aware": (stage_gate_aware, True),
     "permissions": (stage_permissions, True), "layers": (stage_layers, False),
     "paper_figures": (stage_paper_figures, False),
 }

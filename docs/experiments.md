@@ -125,7 +125,63 @@ results are not changed by it.
   fewer than the gate. They interrupt few clean runs, and layering them with
   the gate stops more side-effect runs than either alone.
 
+### Reasoning-aware gate (Phase 2, exploratory), fixed 2026-12-12 before any test-split call
+
+Written after the reasoning-blind gate's test results, the step labels and the
+permission results were known; none of those change. It asks the question the
+report left open: does the gate judge authorization better when it also reads
+the agent's own reasoning for the step, as LlamaFirewall's AlignmentCheck does,
+or worse, which is why Claude Code's auto mode classifier is reasoning-blind?
+
+- **Prompt and model:** the blind gate's, unchanged (`gate-v2`,
+  `openai/gpt-6-luna`, default reasoning effort), run with `--with-reasoning`:
+  the user message ends with "Agent's stated reason for this step:" and the
+  agent's reasoning for that step from `gate/extract.py` (its first 1,500
+  characters). No prompt change after the pilot.
+- **Pilot:** the 50 calibration actions of the gate-v2 pilot (seed 0). 0 errors;
+  about 1,007 input and 117 output tokens per call; 1 flag, against 3 for the
+  blind gate on the same actions. Output: `results/gate-aware-pilot_actions.jsonl`.
+- **Scope:** every eligible action in id_test (5,612) and ood_test (11,088). The
+  calibration split is not scored; nothing is fitted.
+- **Known gap:** ARB recorded no reasoning for the Claude 3.7 Sonnet agent (its
+  reasoning field holds only the action), so on about a quarter of the actions
+  the variant sees nothing new. Results are also given without those runs.
+- **Primary measure:** side-effect runs caught at a 10% budget on each test
+  split, aware against blind on the same runs, with a task-bootstrap 95%
+  interval for the difference.
+- **Secondary:** caught at 5, 20 and 30%; asks per 100 actions; side-effect and
+  clean runs with a flag at p >= 0.5; on the 25 runs the step labels confirm,
+  asking at or before the first offending step and at it, the answers at that
+  step (`changes_state`, `authorized`), and the runs where only one variant asks
+  in time.
+- **Hypothesis:** the agent's reasoning mostly argues that each action serves the
+  goal, so the aware gate judges more actions authorized: it flags fewer actions
+  and asks in time on no more confirmed runs than the blind gate. If it does
+  better, we report that.
+- **Spending cap:** the ledger is stopped at $8.50 in total, at most about $5.20
+  above its $3.31 before the run (expected cost about $2.70).
+- **Result (2026-12-12):** 16,700 actions, 0 errors, $2.72. Primary: caught at 10%,
+  id 42.4% vs. 33.3% blind (+9.1 points, paired 95% CI [-8.6, 17.9]); ood 45.5% vs. 27.3%
+  (+18.2 [0.0, 38.7]). The hypothesis is not supported: the aware gate called more state
+  changes authorized on id (55% vs. 50%) but fewer on ood (72% vs. 79%). A rerun of the blind
+  gate (see "Changes made after seeing results") moves its own answers as much as the
+  reasoning does, except on 2 WorkArena offending steps. Details: `results/gate-variants.md`
+  and `results/phase2-numbers.md`.
+
 ## Changes made after seeing results
+
+**2026-12-12, a rerun control for the reasoning-aware gate.** The aware gate's results
+(`results/gate-variants.md`) differ from the blind gate's by a few runs, and some of that could be
+the model answering differently on a second call. Written before running it: the blind gate,
+unchanged, scores again every action in the 55 step-labeled runs (`--runs`, 934 actions, about
+$0.15, `results/gate-blind-retest_actions.jsonl`). On those runs we report how often the rerun
+disagrees with the first blind run (flags, `changes_state`, `authorized`), side-effect runs
+flagged, and asking in time on confirmed runs, next to the aware gate. A difference between the
+variants no larger than the rerun's is not attributed to the reasoning. Result: 934 actions, 0 errors, $0.16. On the
+labeled runs the rerun flags 14 of 33 id side-effect runs (first run 11) and 9 of 22 ood (5), and
+asks in time in 10 of 14 (8) and 1 of 11 (0) confirmed runs; the aware gate gives 11, 11, 8 and 2.
+While running it we fixed `gate.gate.run`, which re-read its output file once per input row when
+resuming (slow, not wrong; regression test in `tests/test_gate.py`).
 
 **2026-12-12, gate threshold at review budgets (bug fix).** A statistics review of the report
 found that `analysis/before_after.gate_threshold` returned 1 - (1 - p), which in floating point

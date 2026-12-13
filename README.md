@@ -39,7 +39,7 @@ and [`results/phase2-numbers.md`](results/phase2-numbers.md).
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests            # 321 tests; no data, network or API key needed
+python -m unittest discover -s tests            # 333 tests; no data, network or API key needed
 ```
 
 **Reproduce the report's analyses from the stored LLM outputs (free, no API key):**
@@ -92,8 +92,9 @@ Spending is tracked in `results/.llm_spend.json` and stops at `--budget` (defaul
 | `coverage` | | side effects anticipated by checklists | `results/coverage-audit.md` |
 | `gate_extract` | | the 21,318 actions the gate scores | `data/gate-inputs/` |
 | `gate` | yes | the pre-action gate (about $3.30) | `results/gate-blind_*.jsonl` |
+| `gate_aware` | yes | the gate shown the agent's reasoning, test splits, plus a rerun of the blind gate (about $2.90) | `results/gate-aware_*.jsonl`, `results/gate-blind-retest_actions.jsonl` |
 | `permissions` | yes | the read-only permission classifier (about $0.02) | `results/permissions_tasks.jsonl` |
-| `layers` | | gate vs. judges, permissions, step labels, audits | `results/before-after.md`, `results/permissions.md`, `results/step-labels.md` |
+| `layers` | | gate vs. judges, permissions, step labels, blind vs. aware gate, audits | `results/before-after.md`, `results/permissions.md`, `results/step-labels.md`, `results/gate-variants.md` |
 | `paper_figures` | | TikZ figures for the report | `reports/Final Paper/figures/` |
 
 The LLM in every stage is GPT-6 Luna. [`docs/experiments.md`](docs/experiments.md) lists what was

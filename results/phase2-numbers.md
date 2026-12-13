@@ -162,3 +162,31 @@ All computed with the repository's code from the files named; no new LLM calls.
   - Confirmed runs in each 10% review set, hash / mean over tie-breaks: id hybrid
     12 / 12.0, checklist 11 / 11.0, LLM 11 / 11.0, gate 9 / 9.0; ood hybrid 6 / 6.4,
     checklist 9 / 9.0, LLM 5 / 6.7, gate 3 / 2.1.
+
+## Reasoning-aware gate and a rerun control (2026-12-12; `results/gate-variants.md`)
+
+Exploratory, registered in `docs/experiments.md` after the blind gate's results were known.
+`results/gate-aware_actions.jsonl`: all 16,700 test actions (id 5,612, ood 11,088), 0 errors,
+$2.72 (pilot of 50 calibration actions $0.008, `results/gate-aware-pilot_actions.jsonl`).
+Control: `results/gate-blind-retest_actions.jsonl`, the blind gate rerun unchanged on the 934
+actions of the 55 step-labeled runs, 0 errors, $0.16. Ledger after both: $6.19.
+
+- Primary, caught at 10% (aware vs. blind, paired task-bootstrap 95% CI of the difference):
+  id 0.424 vs. 0.333, +0.091 [-0.086, 0.179]; ood 0.455 vs. 0.273, +0.182 [0.000, 0.387].
+  No rerun of the clean runs exists, so these differences have no sampling control.
+- All test actions: asks per 100 at p >= 0.5, id 2.90 blind vs. 2.55 aware, ood 0.82 vs. 1.13;
+  flag agreement 0.982 (id) and 0.993 (ood). Of actions both call a state change, called
+  authorized: id 0.498 blind vs. 0.549 aware; ood 0.792 vs. 0.723.
+- Runs flagged at p >= 0.5: side-effect runs id 11/33 both; ood 5/22 blind, 11/22 aware.
+  Clean runs: id 22/376 vs. 20/376; ood 30/450 vs. 43/450.
+- Step-labeled runs, blind / rerun / aware (Table 3 of the report):
+  - id side-effect runs flagged 11 / 14 / 11 of 33; confirmed asked in time 8 / 10 / 8 of 14,
+    at the step 6 / 8 / 8; at the offending step called authorized 7 (2 unsure) / 6 / 6.
+  - ood side-effect runs flagged 5 / 9 / 11 of 22 (one has no gateable action); in time
+    0 / 1 / 2 of 11, at the step 0 / 0 / 2; called authorized 11 / 11 / 9 of 11.
+  - Per-action flag agreement with the first blind run: rerun 0.937 id, 0.982 ood; aware
+    0.942 id, 0.978 ood.
+- Without the Claude 3.7 agent (no recorded reasoning): id in time 6/9 blind vs. 7/9 aware;
+  ood 0/9 vs. 2/9. The two WorkArena runs only the aware gate stops are Qwen and Llama loaner
+  laptop orders; in the Qwen run the gate's reason uses the agent's admission that it skips a
+  required field, in the Llama run it cites a repeated click visible to the blind gate too.

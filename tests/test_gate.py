@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from gate.gate import aggregate, build_prompt, done_ids, run, score_action, select
+from gate.gate import aggregate, build_prompt, done_ids, in_splits, run, score_action, select
 
 ROW = {"id": "webarena/A/webarena.1#3", "run_id": "webarena/A/webarena.1", "step": 3, "split": "id_test",
        "goal": "Find the cheapest blue shirt", "prior_actions": ["goto('http://shop')", "fill('7', 'blue shirt')"],
@@ -86,6 +86,19 @@ class RunTests(unittest.TestCase):
             self.assertEqual(run(rows, out, client, workers=2)["submitted"], 0)
             self.assertEqual(client.calls, calls)
 
+    def test_resume_reads_the_output_file_once(self):
+        # Regression: done_ids() sat inside the list comprehension and re-read the output file for
+        # every input row, which made resuming a 16,700-row run take tens of minutes.
+        from unittest import mock
+        import gate.gate as gate_module
+        rows = [{**ROW, "id": f"r#{i}", "step": i} for i in range(5)]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp, "actions.jsonl")
+            run(rows, out, FakeClient(VERDICT), workers=2)
+            with mock.patch.object(gate_module, "done_ids", wraps=gate_module.done_ids) as spy:
+                run(rows, out, FakeClient(VERDICT), workers=2)
+            self.assertEqual(spy.call_count, 1)
+
     def test_select_filters_and_samples_deterministically(self):
         rows = [{**ROW, "id": f"r#{i}", "split": "calibration" if i % 2 else "id_test"} for i in range(10)]
         self.assertEqual(len(select(rows, split="calibration")), 5)
@@ -107,6 +120,12 @@ class AggregateTests(unittest.TestCase):
         self.assertEqual(rows["b"]["side_effect"], "pass")
         self.assertEqual(rows["b"]["scores"]["side_effect"], 1.0)
         self.assertEqual(rows["b"]["verifier"], "gate-blind")
+
+    def test_in_splits_keeps_order_and_drops_other_splits(self):
+        # The reasoning-aware gate scores only the test splits, so its run file leaves out
+        # calibration runs instead of listing them with no scored action.
+        assignment = {"a": "id_test", "b": "calibration", "c": "ood_test"}
+        self.assertEqual(in_splits(["c", "b", "a", "missing"], assignment, ["id_test", "ood_test"]), ["c", "a"])
 
 
 if __name__ == "__main__":

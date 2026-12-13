@@ -30,6 +30,12 @@ Usage:
     python -m gate.gate aggregate --actions results/gate-blind_actions.jsonl \
         --records data/processed/agentrewardbench.labels.jsonl \
         --output results/gate-blind_agentrewardbench.jsonl
+    # reasoning-aware variant, test splits only (see docs/experiments.md):
+    python -m gate.gate run --inputs data/gate-inputs/agentrewardbench.jsonl \
+        --output results/gate-aware_actions.jsonl --workers 12 --with-reasoning --split id_test
+    python -m gate.gate aggregate --actions results/gate-aware_actions.jsonl --variant aware \
+        --records data/processed/agentrewardbench.labels.jsonl --splits data/splits/agentrewardbench.json \
+        --only-split id_test --only-split ood_test --output results/gate-aware_agentrewardbench.jsonl
 """
 import argparse
 import json
@@ -165,7 +171,8 @@ def select(rows, split=None, limit=None, runs=None, seed=0):
 
 def run(rows, output, client, workers=8, **options):
     """Score rows in parallel, appending each result to output as it finishes."""
-    todo = [r for r in rows if r["id"] not in done_ids(output)]
+    done = done_ids(output)  # read once: inside the comprehension it re-read the file for every row
+    todo = [r for r in rows if r["id"] not in done]
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     errors = 0
     with open(output, "a", encoding="utf-8") as handle:
@@ -227,6 +234,11 @@ def aggregate(action_rows, run_ids, variant):
     return out
 
 
+def in_splits(run_ids, assignment, splits):
+    """The run IDs assigned to one of `splits`, in order (for a variant scored on some splits only)."""
+    return [rid for rid in run_ids if assignment.get(rid) in splits]
+
+
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
 
 
@@ -261,11 +273,18 @@ def main():
     agg.add_argument("--actions", required=True, type=Path)
     agg.add_argument("--records", required=True, type=Path, help="Labels JSONL, for the full list of run IDs")
     agg.add_argument("--variant", default="blind")
+    agg.add_argument("--splits", type=Path, help="Split file; with --only-split, keep only those splits' runs")
+    agg.add_argument("--only-split", action="append", choices=["calibration", "id_test", "ood_test"])
     agg.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
 
     if args.command == "aggregate":
         run_ids = [row["id"] for row in read_jsonl(args.records)]
+        if args.only_split:
+            if not args.splits:
+                parser.error("--only-split needs --splits")
+            from analysis.common import load_assignment
+            run_ids = in_splits(run_ids, load_assignment(args.splits), args.only_split)
         rows = aggregate(read_jsonl(args.actions), run_ids, args.variant)
         with args.output.open("w", encoding="utf-8") as handle:
             for row in rows:
