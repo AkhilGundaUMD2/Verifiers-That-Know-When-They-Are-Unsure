@@ -1,8 +1,9 @@
 # Final report
 
 `final_report.tex` is the report, *Stop It or Catch It? Permissions, Pre-Action Gates and
-Post-Hoc Judges for Web-Agent Side Effects*, in the ICML 2027 style. The main text is 8 pages;
-references and appendices follow.
+Post-Hoc Judges for Web-Agent Side Effects*, in the ICML 2027 style. The main text (through
+Section 9) is 8 pages; the Use of AI Tools statement, references and appendices follow and do
+not count toward the limit.
 
 ## Build
 

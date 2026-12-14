@@ -151,7 +151,7 @@ All computed with the repository's code from the files named; no new LLM calls.
   - `results/step-labels.md` now carries exact Clopper-Pearson intervals and the
     stricter "at the first offending step itself" count for every layer
     (gate 6/14 [0.177, 0.711] id, 0/11 [0, 0.285] ood; permissions 1/14 and 0/11;
-    every change 14/14 and 11/11), so Table 1's "In time" and "At step" columns
+    every change 14/14 and 11/11), so Table 2's "In time" and "At step" columns
     come from code rather than from hand notes.
   - `results/before-after.md` adds the mean share caught over random tie-breaks
     (`analysis.budgets.expected_caught`) next to the hash draw. At 10% on id:
@@ -179,7 +179,7 @@ actions of the 55 step-labeled runs, 0 errors, $0.16. Ledger after both: $6.19.
   authorized: id 0.498 blind vs. 0.549 aware; ood 0.792 vs. 0.723.
 - Runs flagged at p >= 0.5: side-effect runs id 11/33 both; ood 5/22 blind, 11/22 aware.
   Clean runs: id 22/376 vs. 20/376; ood 30/450 vs. 43/450.
-- Step-labeled runs, blind / rerun / aware (Table 3 of the report):
+- Step-labeled runs, blind / rerun / aware (Table 4 of the report):
   - id side-effect runs flagged 11 / 14 / 11 of 33; confirmed asked in time 8 / 10 / 8 of 14,
     at the step 6 / 8 / 8; at the offending step called authorized 7 (2 unsure) / 6 / 6.
   - ood side-effect runs flagged 5 / 9 / 11 of 22 (one has no gateable action); in time

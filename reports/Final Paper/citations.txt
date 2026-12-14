@@ -14,6 +14,10 @@ chae2025webshepherd         2505.15277  Advances in Neural Information Processin
 kuntz2025osharm             2506.14866  NeurIPS 2025 Datasets and Benchmarks Track
 yuan2024rjudge              2401.10019  Findings of EMNLP 2024
 zhou2023webarena            2307.13854
+koh2024visualwebarena       2401.13649
+yoran2024assistantbench     2407.15711
+drouin2024workarena         2403.07718
+boisvert2024workarenapp     2407.05291
 xie2024osworld              2404.07972  NeurIPS 2024 Datasets and Benchmarks Track
 
 # Judge failure modes
