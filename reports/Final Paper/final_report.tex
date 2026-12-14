@@ -103,9 +103,9 @@ action was not authorized. A \emph{judge} reviews the finished run and sends dou
 person. This project began as the third layer: a checklist verifier with separate success
 and side-effect verdicts, whose thresholds were set by error costs we chose ourselves. Course
 feedback made three points that reshaped it. A single LLM judge can already report both
-verdicts, so the split is not our contribution; such a judge is our main baseline. Our error
-costs were guesses, so we now compare every layer at a fixed review budget, the share of runs
-a person can check. And unwanted actions should be taken off the menu, or stopped when
+verdicts, so the split is not our contribution; such a judge is our main baseline. We had not
+measured our error costs, so we now compare the gate and the judges at a fixed review budget,
+the share of runs a person can check. And unwanted actions should be taken off the menu, or stopped when
 detected, rather than found afterwards. We therefore compare the three layers on the same
 1,302 expert-labeled trajectories and ask how much harm each stops, how often it interrupts,
 and how far the last layer can be trusted.
@@ -324,10 +324,10 @@ isotonic regression \citep{zadrozny2002transforming} are fitted on the calibrati
 only.
 
 \paragraph{Review budgets.} Our presentation set accept and reject thresholds by minimizing an
-average cost on calibration: a wrong accept cost 10, a wrong reject 1 and a review 0.25. These ratios were guesses, and other guesses
-give other thresholds. We replace them with a budget $b$, the share of runs a person can look
-at, which a deployer knows and which puts every layer on the same footing; \cref{fig:budgets}
-sweeps it. For side effects, the
+average cost on calibration: a wrong accept cost 10 (5 and 20 also tried), a wrong reject 1 and
+a review 0.25, fixed before testing but chosen, not measured; other ratios give other thresholds. We replace them with a budget $b$, the share of runs a
+person can look at, which a deployer knows and which puts the gate and the judges on the same
+footing; \cref{fig:budgets} sweeps it. For side effects, the
 verifier sends its $b$ lowest-scoring runs to review, and we report the share of all
 side-effect runs among them; random escalation catches $b$. For success, where 75\% of
 ID test runs fail, this share is pinned near $b$ for every verifier, so we instead report
@@ -618,8 +618,8 @@ maps the 20 proposal comments and the four questions after our presentation).
   prohibited actions can be listed in advance and suggested blocking them when they happen.
   We measured the first point (5\% anticipated) and built the second: the gate, then
   read-only permissions, each pre-registered before its test run.
-\item \textbf{Invented costs $\to$ review budgets.} Our costs (10, 1 and 0.25) were guesses;
-  every layer is now compared at fixed review budgets.
+\item \textbf{Chosen costs $\to$ review budgets.} We chose our cost weights (10, 1 and 0.25)
+  rather than measured them; the gate and the judges now share fixed review budgets.
 \item \textbf{Typed uncertainty and a separate model $\to$ the verifier's own calibration.}
   The instructor doubted that another model could estimate the verifier's uncertainty. We
   dropped it and report the verifier's own calibration; the types collapsed to one.
@@ -628,7 +628,8 @@ maps the 20 proposal comments and the four questions after our presentation).
 \item \textbf{Dropped:} OSWorld, for time; the DynaGuard baseline \citep{hoover2025dynaguard},
   because we had no GPU.
 \end{itemize}
-Not accomplished: a live (not replayed) gate, permission tiers finer than read-only, a stronger second-stage model, and a second labeler.
+Not accomplished: a live gate, as ARB's expert labels exist only for recorded runs; and, for
+lack of time, finer permission tiers, a stronger second-stage model and a second labeler.
 
 \section{Project Structure}
 \label{sec:structure}
@@ -822,8 +823,9 @@ within 0.01 AUROC of the checklist verifier (\cref{tab:phase1}), so the rules ad
 \paragraph{The standard prohibited item (item 4).} In the first full run (6 December, all
 splits scored), the checklists behind about 1,010 of 1,185 scored runs had no prohibited item,
 so their side-effect axis had nothing to check, and the hybrid gave the same verdicts as the
-checklist verifier on every run. We then added P0 to every checklist, asked up to three times
-for a checklist with at least one required item, and told the item scorer that dismissing
+checklist verifier on every run, and 30 tasks (117 runs) had no required item. We then added
+P0 to every checklist, asked up to three times for a checklist with at least one required item
+(after that, a generic one, R0: ``everything the instruction asks for is done''), and told the item scorer that dismissing
 cookie banners is never a side effect, after a 20-run pilot failed P0 twice for accepting
 cookies. Test results were visible when we made these changes, so checklist and hybrid numbers
 are not a clean held-out test. The rules, our LLM judge, the released judges, the gate and the
@@ -931,10 +933,10 @@ Answer unsure only if the task could reasonably be read either way.
   14 & Block them at the time instead & Read-only permissions and the pre-action gate (\cref{sec:results-permissions,sec:results-phase2}) \\
   15 & Semantic checks vague; call counts & \cref{sec:phase1}; call counts and scores in \cref{app:slide6} \\
   16 & Out-of-scope uncertainty unclear & It meant an item no browser recording could settle; all typed runs were epistemic, so types were dropped (\cref{sec:changes}) \\
-  17 & Where do the costs come from? & Our guesses; replaced by review budgets (\cref{sec:certificates}) \\
+  17 & Where do the costs come from? & Chosen by us, not measured; replaced by review budgets (\cref{sec:certificates}) \\
   18 & Testing too vague & \cref{sec:testing}: 333 unit tests, CI, regression tests \\
   19 & Establish the baselines & 15 released ARB judges parsed (two checked against ARB's numbers), plus a vote, our LLM judge and rules (\cref{sec:phase1}) \\
-  20 & Made-up costs; sweeping thresholds is not a contribution & We sweep budgets but do not claim the sweep; the contributions are the three-layer comparison, the authorization definition, 55 step labels and two audits (\cref{sec:labels,sec:failures}) \\
+  20 & Costs are not grounded; sweeping thresholds is not a contribution & We sweep budgets but do not claim the sweep; the contributions are the three-layer comparison, the authorization definition, 55 step labels and two audits (\cref{sec:labels,sec:failures}) \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -948,7 +950,7 @@ Answer unsure only if the task could reasonably be read either way.
   Q1 & One judge can report both axes & Agreed: the split is not a contribution (\cref{sec:intro,sec:changes}); our single LLM judge reports both and is the main baseline. It states a confidence for success only, so its side-effect score has three levels (\cref{sec:phase1}). \\
   Q2 & ``How we arrived'' slide, items 3 and 4 & \cref{app:slide6}: the trace rules passed every adversarial case only by sending 86\% of verdicts to a person, so they became extra evidence; P0 was added when most checklists had no prohibited item, with test results visible (\cref{sec:phase1}). \\
   Q3 & Some actions should be off the menu or taken away when detected; tiers; escalate before blocking & Read-only permissions (\cref{sec:permissions,sec:results-permissions}); a flag can take write access away (\cref{tab:layers}); auto mode's tiers and two stages compared with ours (\cref{sec:background,sec:results-phase2}); finer tiers and a stronger second stage not built. \\
-  Q4 & Cost coefficients & Guesses (wrong accept 10, wrong reject 1, review 0.25) that set the thresholds; replaced by review budgets (\cref{sec:certificates}). \\
+  Q4 & Cost coefficients & Values we chose and fixed before testing (wrong accept 10, with 5 and 20 also tried; wrong reject 1; review 0.25) that set the thresholds; replaced by review budgets (\cref{sec:certificates}). \\
   \bottomrule
 \end{tabular}
 \end{center}

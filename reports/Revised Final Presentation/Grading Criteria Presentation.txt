@@ -1,0 +1,14 @@
+Completion Credit
+Presentation is less than 15 mins: 20 pts
+All team members are present and participate: 20 pts
+
+The following will be graded on clarity
+Remind us of the overall goals of the project: 10 pts
+Keep this part short, you only have 15 mins
+Detailed description of final approach, and how you arrived at it: 20 pts
+Include low-level details only when relevant to your success
+You explain the content of any chart/graph you show, and provide takeaways and interpretations
+Description of what did not get accomplished and why: 10 pts
+Demonstration of results: 10 pts
+Show a concrete example of your method operating, with clearly described inputs and outputs.
+Ability to answer technical questions: 10 pts
