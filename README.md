@@ -1,23 +1,63 @@
-# Stop It or Catch It?
+# Verifiers That Know When They Are Unsure
 
-**Permissions, pre-action gates and post-hoc judges for web-agent side effects.**
-CMSC673/473 capstone project, which began as *Verifiers That Know When They Are Unsure*.
+CMSC673/473 capstone project. We build and evaluate **post-hoc verifiers** for web agents: a
+verifier reviews each finished run, judges whether the task succeeded and whether the agent
+caused side effects the user never asked for, and sends the runs it trusts least to a person.
 
-When a web agent goes wrong, it may change things the user never asked for: post, delete,
-order, change a setting. A protection can sit in three places, and this project compares all
-three on the 1,302 expert-labeled trajectories of
-[AgentRewardBench](https://arxiv.org/abs/2504.08942) (ARB), at equal human effort:
+We work on the 1,302 expert-labeled trajectories of
+[AgentRewardBench](https://arxiv.org/abs/2504.08942) (ARB). ARB's runs are already recorded, so
+we can't change what the agent does, only how well each run is judged. The goal is therefore the
+most accurate verifier, not the safest agent. We compare our checklist, hybrid and single
+LLM-judge verifiers with the 15 evaluators ARB released, at fixed review budgets (the share of
+runs a person can check), and ask how far their confidence can be trusted. All statistics
+resample whole tasks, since several agents attempt each task.
 
-1. **Permissions** before the agent starts: a read-only task cannot change anything.
-2. **A gate** before each action: did the user authorize this change? If not, ask a person.
-3. **A judge** after the run: did the task succeed, and did anything else change? Doubtful
-   runs go to a person within a fixed review budget.
+Read-only permissions and a pre-action gate are an **exploratory extension**, replayed on the
+same recorded runs, to see how much of post-hoc review an earlier check could take over.
 
 The report is [`reports/Final Paper/final_report.tex`](reports/Final%20Paper/final_report.tex).
 
 ## Findings
 
-| Layer | Side-effect runs flagged (in-distribution test) | Confirmed harm asked about in time | Cost |
+### Post-hoc verifiers
+
+| Verifier | Success AUROC (ID test) | Side-effect AUROC (ID test) | Side-effect runs caught at 20% budget, ID test | Same, WorkArena |
+|---|---|---|---|---|
+| LLM judge (ours) | 0.904 | 0.703 | 48.5% | 72.7% |
+| Checklist (ours) | 0.809 | 0.799 | 66.7% | 59.1% |
+| Hybrid (ours) | 0.808 | 0.802 | 69.7% | 63.6% |
+| Rules (ours) | 0.563 | 0.612 | 36.4% | 18.2% |
+| ARB vote | 0.905 | 0.574 | 27.3% | 50.0% |
+| GPT-4o judge (ARB) | 0.853 | 0.591 | 21.2% | 18.2% |
+| Claude 3.7 judge (ARB) | 0.836 | 0.586 | 33.3% | 50.0% |
+
+Random review catches 20% at a 20% budget.
+
+- **Success:** a single LLM judge ranks runs as well as a vote over ARB's released evaluators
+  (AUROC 0.904 vs. 0.905), and better than our checklist verifier (0.809 [0.754, 0.862]).
+  The checklist moves where the verdict falls rather than raising the ceiling: on ID test it
+  accepts fewer failed runs than the judge (2.3% vs. 7.2%) but rejects more good ones (56% vs. 36%).
+- **Side effects:** at a 20% review budget the hybrid catches 69.7% [48.0, 84.6] of
+  in-distribution side-effect runs, against 27.3% [11.8, 42.5] for the ARB vote and 21.2% for
+  ARB's GPT-4o judge, no better than random. Against our own LLM judge the hybrid is ahead on
+  ID test (69.7% vs. 48.5%) and behind on WorkArena (63.6% vs. 72.7%), with overlapping
+  intervals, so we do not claim that checklists help.
+- **Confidence:** the LLM judge's stated confidence predicts whether its success verdict is
+  right with AUROC 0.855, and isotonic recalibration fitted on the calibration split halves its
+  expected calibration error (0.134 to 0.066).
+- **Certificates:** over 100 task-level resplits, only the task-level Clopper-Pearson bound
+  stayed valid in all 45 settings (held-out risk above alpha in at most 2% of resplits). The
+  naive bound exceeded delta = 5% in 2 settings (up to 16%) and TaskBoot in 11 (up to 17%). Valid
+  certificates certify little: for side effects at alpha = 0.05 the task-level bound auto-accepts
+  at most 2% of runs, and for success at alpha = 0.1 no task-respecting method auto-accepts more
+  than 2%.
+- Only 49 of 351 task checklists (14%) contain a task-specific prohibited item, and such an
+  item fails in only 4 of the 83 side-effect runs (5%): unwanted actions mostly cannot be listed
+  in advance.
+
+### Exploratory extension: earlier checks
+
+| Check | Side-effect runs flagged (ID test) | Confirmed harm asked about in time | Cost |
 |---|---|---|---|
 | Read-only permissions | 3% | 1 of 14 | refuses 0.2 in 100 actions; interrupts 1% of clean runs |
 | Pre-action gate (flag at p >= 0.5) | 33% | 8 of 14 (0 of 11 on WorkArena) | asks before about 3 in 100 actions |
@@ -28,9 +68,8 @@ The report is [`reports/Final Paper/final_report.tex`](reports/Final%20Paper/fin
 - Step labels show that only 25 of ARB's 55 test-split side-effect runs contain an unauthorized
   change. The gate recognized every offending action as a change but judged most of them
   authorized.
-- The gate and the judge catch different runs, not more runs. Certificates that treat runs as
-  independent carry no guarantee when runs share a task; task-level certificates hold but
-  certify little.
+- The pre-registered hypothesis that the gate would match the best post-hoc verifier at a 10%
+  budget failed. Earlier checks add to post-hoc review; they do not replace it.
 - The gate's counts are one sample: run again, it asks in time in 10 of 14 and 1 of 11.
   Showing it the agent's reasoning changed its answers no more than that
   ([`results/gate-variants.md`](results/gate-variants.md)).

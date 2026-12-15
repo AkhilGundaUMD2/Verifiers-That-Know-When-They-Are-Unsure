@@ -2,9 +2,11 @@
 
 > **Superseded.** This is the midterm report. The final report is
 > [`reports/Final Paper/final_report.tex`](../reports/Final%20Paper/final_report.tex)
-> ("Stop It or Catch It?"). It re-measures these verifiers against ARB's released judges,
-> replaces the cost model with review budgets, adds task-level certificates, a pre-action
-> gate and read-only permissions, and explains the changes in its "Changes to Goals" section.
+> ("Verifiers That Know When They Are Unsure: Reviewing Web-Agent Side Effects, and What
+> Earlier Checks Add"). It re-measures these post-hoc verifiers against ARB's released judges,
+> replaces the cost model with review budgets, adds recalibration and task-level
+> certificates, explores a pre-action gate and read-only permissions as an extension, and
+> explains the changes in its "Changes to Goals" section.
 
 Akhil Gunda, Eduardo Henry, Samik Wangneo, University of Maryland
 
