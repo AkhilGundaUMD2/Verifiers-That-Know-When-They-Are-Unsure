@@ -1,6 +1,6 @@
 # Phase 1 numbers (frozen 2026-12-11)
 
-Every Phase 1 number in `reports/Final Paper/final_report.tex` comes from this
+Every Phase 1 number in `reports/CMSC473673_Final_Report.pdf` comes from this
 file, and each line names the results file it was read from. Splits are
 task-level: calibration 116 tasks, id_test 117, ood_test 118 (WorkArena).
 Intervals are 95% task-bootstrap intervals.
@@ -43,7 +43,7 @@ Intervals are 95% task-bootstrap intervals.
   checklist 0.591; Claude 0.500; vote 0.500; GPT-4o 0.182; rule 0.182.
 - Success: all verifiers 0.216-0.266 on id_test (random 0.200); the 75% failure
   base rate caps this measure, so the paper uses risk-coverage instead
-  (`reports/Final Paper/figures/budgets.tex`).
+  (`reports/figures/budgets.tex`).
 
 ## Certificates (`results/certify-*.json`, 100 task-level half resplits of
 calibration+id_test, delta 0.05; "share" = share of resplits whose test-half

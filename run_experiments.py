@@ -23,7 +23,7 @@ Stages, in order. The first ten are the original verifiers (Phase 1); from
                         and the blind gate rerun on the step-labeled runs as a control
   permissions (LLM)     the read-only permission classifier, one call per task
   layers                gate vs. judges, permissions vs. gate, step labels, blind vs. aware gate, audits
-  paper_figures         the TikZ figures in reports/Final Paper/figures (judges, gate, step labels, audits)
+  paper_figures         the TikZ figures in reports/figures (judges, gate, step labels, audits)
 
 LLM stages call the OpenAI API with OPENAI_API_KEY, read from the environment
 or a .env file in the project root; the gate and permissions stages also accept
@@ -69,7 +69,7 @@ GATE_RETEST_ACTIONS = "results/gate-blind-retest_actions.jsonl"
 RETEST_RUNS = "results/step-labeled_runs.txt"
 PERMISSION_TASKS = "results/permissions_tasks.jsonl"
 STEP_LABELS = "audits/step-labels/labels.csv"
-PAPER_FIGURES = "reports/Final Paper/figures"
+PAPER_FIGURES = "reports/figures"
 # Alphas match analysis.ablations.ALPHAS (the middle value of each axis).
 ALPHA_ARGS = ["--alpha", "outcome=0.10", "--alpha", "side_effect=0.02"]
 COST_ARGS = ["--cost", "outcome=10,1,0.25", "--cost", "side_effect=10,1,0.25"]

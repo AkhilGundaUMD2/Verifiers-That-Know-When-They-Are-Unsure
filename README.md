@@ -15,7 +15,7 @@ resample whole tasks, since several agents attempt each task.
 Read-only permissions and a pre-action gate are an **exploratory extension**, replayed on the
 same recorded runs, to see how much of post-hoc review an earlier check could take over.
 
-The report is [`reports/Final Paper/final_report.tex`](reports/Final%20Paper/final_report.tex).
+The report is [`reports/CMSC473673_Final_Report.pdf`](reports/CMSC473673_Final_Report.pdf).
 
 ## Findings
 
@@ -146,7 +146,7 @@ needed; the loader handles WorkArena's long file names.
 | `gate_aware` | yes | the gate shown the agent's reasoning, test splits, plus a rerun of the blind gate (about $2.90) | `results/gate-aware_*.jsonl`, `results/gate-blind-retest_actions.jsonl` |
 | `permissions` | yes | the read-only permission classifier (about $0.02) | `results/permissions_tasks.jsonl` |
 | `layers` | | gate vs. judges, permissions, step labels, blind vs. aware gate, audits | `results/before-after.md`, `results/permissions.md`, `results/step-labels.md`, `results/gate-variants.md` |
-| `paper_figures` | | TikZ figures for the report | `reports/Final Paper/figures/` |
+| `paper_figures` | | TikZ figures for the report | `reports/figures/` |
 
 The LLM in every stage is GPT-6 Luna. [`docs/experiments.md`](docs/experiments.md) lists what was
 fixed in advance, including the pre-registration of the gate and the permissions, and every change
@@ -176,26 +176,13 @@ and the [labeling guide](docs/labeling-guide.md).
 | `run_experiments.py` | the pipeline: every stage above |
 | `llm_budget.py` | shared spending cap for all LLM calls |
 | `view_record.py`, `demo_record.py`, `compare_outcomes.py`, `audit_citations.py` | inspection scripts for one run, a demo walk-through, verdict comparison and citation checks; not part of the pipeline |
-| `make_bib.py` | builds the report's bibliography from arXiv |
 
 | Folder | What it holds |
 |---|---|
 | `results/` | every verifier's predictions and every analysis table; `phase1-numbers.md` and `phase2-numbers.md` trace the paper's numbers |
 | `audits/` | the human labels and audits, with one packet per labeled run |
 | `docs/` | how to run things, pre-registrations, and the original verifier's design notes |
-| `reports/` | the final report ([build instructions](reports/Final%20Paper/README.md)), the proposal, its feedback, the presentation and the literature review |
-| `research_notes/` | source notes behind the literature review |
-
-## Building the report
-
-The report compiles with pdfLaTeX in the ICML 2027 style; see
-[`reports/Final Paper/README.md`](reports/Final%20Paper/README.md). To rebuild the bibliography
-from arXiv metadata first:
-
-```bash
-python make_bib.py --citations "reports/Final Paper/citations.txt" \
-    --manual "reports/Final Paper/manual.bib" --output "reports/Final Paper/final_report.bib"
-```
+| `reports/` | the final report (PDF), the final presentation and the literature review |
 
 ## Docs
 

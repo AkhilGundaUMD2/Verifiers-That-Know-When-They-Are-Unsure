@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".venv", "venv", "data", "build", "__pycache__", ".git", "node_modules", "research_notes", "planning"}
+SKIP = {".venv", "venv", "data", "build", "__pycache__", ".git", "node_modules", "planning"}
 
 
 def project_files():

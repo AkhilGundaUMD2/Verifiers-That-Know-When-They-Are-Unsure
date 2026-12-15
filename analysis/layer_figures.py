@@ -30,7 +30,7 @@ Usage:
         --step-labels audits/step-labels/labels.csv --permissions results/permissions_tasks.jsonl \
         --judge results/llm_agentrewardbench.jsonl --records data/processed/agentrewardbench.labels.jsonl \
         --splits data/splits/agentrewardbench.json --gate-alarms audits/gate-alarms/audit.csv \
-        --judge-errors audits/judge-errors/audit.csv --output-dir "reports/Final Paper/figures" \
+        --judge-errors audits/judge-errors/audit.csv --output-dir "reports/figures" \
         [--points results/stop-or-catch.json]
 """
 import argparse

@@ -1,6 +1,6 @@
 """Write the paper's data figures as pgfplots/TikZ files with the numbers inline (task W, figures).
 
-Every data figure in reports/Final Paper/figures/ comes from this script, so the
+Every data figure in reports/figures/ comes from this script, so the
 figures and the results files cannot drift apart: rerun it after any rerun of
 the analyses. Each output is a bare tikzpicture that the paper includes with
 \\input{figures/<name>}; the preamble needs pgfplots (compat 1.18) and the
@@ -28,7 +28,7 @@ contrast on white, so every series also has its own marker and a legend).
 Usage:
     python -m analysis.tikz_figures --records data/processed/agentrewardbench.labels.jsonl \
         --splits data/splits/agentrewardbench.json --calibration results/calibration.json \
-        --output-dir "reports/Final Paper/figures" [--gate results/gate-blind_agentrewardbench.jsonl]
+        --output-dir "reports/figures" [--gate results/gate-blind_agentrewardbench.jsonl]
 """
 import argparse
 import json

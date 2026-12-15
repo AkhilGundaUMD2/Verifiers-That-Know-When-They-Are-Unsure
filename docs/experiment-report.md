@@ -1,7 +1,7 @@
 # Verifiers That Know When They Are Unsure: Experiment Report
 
 > **Superseded.** This is the midterm report. The final report is
-> [`reports/Final Paper/final_report.tex`](../reports/Final%20Paper/final_report.tex)
+> [`reports/CMSC473673_Final_Report.pdf`](../reports/CMSC473673_Final_Report.pdf)
 > ("Verifiers That Know When They Are Unsure: Reviewing Web-Agent Side Effects, and What
 > Earlier Checks Add"). It re-measures these post-hoc verifiers against ARB's released judges,
 > replaces the cost model with review budgets, adds recalibration and task-level
