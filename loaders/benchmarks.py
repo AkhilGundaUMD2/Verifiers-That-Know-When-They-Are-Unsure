@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 def normalize_task_id(task_id):
+    """Strip the '.improved' and '.resized' suffixes so a trajectory file matches its annotation task ID."""
     # Match alternate trajectory filenames to their shared annotation task ID.
     return task_id.replace('.improved', '').replace('.resized', '')
 
@@ -34,6 +35,7 @@ def long_path(path):
 
 
 def read_json(path):
+    """Read a JSON file as UTF-8 (long Windows paths allowed) and return the parsed value."""
     # Read all benchmark JSON consistently as UTF-8.
     with long_path(path).open(encoding='utf-8') as stream:
         return json.load(stream)
@@ -48,6 +50,11 @@ def consensus(rows, column, mapping):
 
 
 def load_agentrewardbench(root, annotations):
+    """Yield one record per ARB trajectory, joined to its expert labels.
+
+    root: ARB download folder (with cleaned/); annotations: the expert-label CSV.
+    Unsure labels become None; ambiguous or missing joins raise ValueError.
+    """
     # The cleaned directory contains recorded trajectories, not tasks to execute.
     root = Path(root)
     cleaned = root / 'cleaned'
@@ -108,6 +115,10 @@ def load_agentrewardbench(root, annotations):
 
 
 def load_osworld(root, manifest='test_all.json'):
+    """Yield one task-definition record per OSWorld task listed in `manifest` under `root`.
+
+    These records have no steps or labels; raises ValueError on unsafe or duplicate task IDs.
+    """
     # Accept either the repository root or evaluation_examples itself.
     root = Path(root)
     base = root / 'evaluation_examples' if (root / 'evaluation_examples').is_dir() else root

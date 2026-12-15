@@ -72,6 +72,7 @@ def _hbar_panel(ax, names, values, title, colors):
 
 
 def comparison(report, output, split="id_test"):
+    """Draw the verifier comparison bar chart for `split` into `output`/comparison.png."""
     plt = _plt()
     reports = report["comparisons"]
     names = [n for n in MAIN if n in reports] + [n for n in reports if n not in MAIN]
@@ -98,6 +99,7 @@ def comparison(report, output, split="id_test"):
 
 
 def pareto(report, output, alphas, split="id_test"):
+    """Draw one risk vs. review curve figure per axis into `output`, with the target alpha marked."""
     plt = _plt()
     for axis in ("outcome", "side_effect"):
         fig, ax = plt.subplots(figsize=(7.5, 4.8))
@@ -134,6 +136,7 @@ def pareto(report, output, alphas, split="id_test"):
 
 
 def ood(report, output, verifier="hybrid"):
+    """Draw one OOD bar chart per axis for `verifier` into `output`."""
     plt = _plt()
     entries = report["verifiers"].get(verifier) or next(iter(report["verifiers"].values()), None)
     if not entries:
@@ -171,6 +174,7 @@ def ood(report, output, verifier="hybrid"):
 
 
 def ablation_typing(report, output):
+    """Draw mean cost with and without uncertainty typing into `output`."""
     plt = _plt()
     variants = report["variants"]
     pairs = [(base, f"{base}-untyped") for base in ("hybrid", "checklist")
@@ -212,6 +216,7 @@ def ablation_typing(report, output):
 
 
 def main():
+    """Command line: draw every figure whose analysis JSON exists in the results folder."""
     parser = argparse.ArgumentParser(description="Draw report figures from analysis JSON.")
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--output", type=Path, default=Path("results/figures"))

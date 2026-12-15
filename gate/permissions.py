@@ -221,6 +221,11 @@ def task_bootstrap(run_ids, labels, events, stops, key, reps=1000, seed=0):
 
 
 def evaluate(task_rows, action_rows, labels, assignment, step_labels=None, reps=1000):
+    """Compare read-only permissions, the gate and both on the test splits.
+
+    task_rows: classifier output; action_rows: gate output; labels, assignment: as loaded;
+    step_labels: optional, adds in-time prevention. Returns the report dict.
+    """
     latest = {}
     for row in task_rows:
         if not row.get("error"):
@@ -265,6 +270,7 @@ def _share(hits):
 
 
 def markdown(report):
+    """Render the evaluate() report as Markdown."""
     lines = ["# Read-only permissions vs. the pre-action gate", "",
              f"Task permissions: {report['tasks']}", ""]
     for split, e in report["splits"].items():
@@ -291,6 +297,7 @@ def markdown(report):
 
 
 def main():
+    """Command line: 'classify' labels tasks read-only or write with the LLM; 'evaluate' scores the policies."""
     parser = argparse.ArgumentParser(description="Read-only permissions for web-agent tasks.")
     sub = parser.add_subparsers(dest="command", required=True)
     go = sub.add_parser("classify", help="Classify each task as read-only or write with the LLM")

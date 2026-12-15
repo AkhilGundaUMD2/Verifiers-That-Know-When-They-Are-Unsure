@@ -108,6 +108,7 @@ def build_prompt(row, with_reasoning=False):
 
 
 def clamp(p):
+    """`p` as a float clipped to [0, 1], or None if it is not a number."""
     try:
         return min(max(float(p), 0.0), 1.0)
     except (TypeError, ValueError):
@@ -256,6 +257,7 @@ def make_client(model):
 
 
 def main():
+    """Command line: 'run' scores actions with the LLM gate; 'aggregate' turns them into per-run predictions."""
     parser = argparse.ArgumentParser(description="Pre-action authorization gate.")
     sub = parser.add_subparsers(dest="command", required=True)
     go = sub.add_parser("run", help="Score actions with the LLM gate")

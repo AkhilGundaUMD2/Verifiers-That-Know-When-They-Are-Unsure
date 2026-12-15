@@ -73,10 +73,12 @@ def coords(points, scale_x=100, scale_y=100):
 
 
 def color_defs(series):
+    """LaTeX definecolor lines (c0, c1, ...), one per series, with that series' color."""
     return "\n".join(f"\\definecolor{{c{i}}}{{HTML}}{{{color}}}" for i, (_, _, color, _) in enumerate(series))
 
 
 def plot_line(index, marker, points, legend=None, mark_every=4):
+    """A pgfplots addplot line for series `index` through `points`, with an optional legend entry."""
     entry = f"\n    \\addlegendentry{{{legend}}}" if legend else ""
     return (f"    \\addplot[color=c{index}, thick, mark={marker}, mark size=1.6pt, mark repeat={mark_every}]"
             f" coordinates {{{coords(points)}}};{entry}")
@@ -154,11 +156,13 @@ def reliability_figure(bins_by_stem, series):
 
 
 def labeled_rows(labels, assignment, path, axis, split):
+    """Labeled (record_id, group_id, score, good) rows for one predictions file, axis and split."""
     predictions = load_predictions(path)
     return [r for r in rows_for(labels, predictions, axis) if assignment[r[0]] == split]
 
 
 def main():
+    """Command line: write the paper's pgfplots data figures (budgets, reliability) to the output folder."""
     parser = argparse.ArgumentParser(description="Write the paper's pgfplots figures.")
     parser.add_argument("--records", required=True, type=Path)
     parser.add_argument("--splits", required=True, type=Path)

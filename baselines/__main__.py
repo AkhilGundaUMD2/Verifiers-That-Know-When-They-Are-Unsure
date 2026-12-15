@@ -19,6 +19,7 @@ from verifier.hybrid import verify as hybrid_verify
 
 
 def main():
+    """Command line: run the rules, LLM or hybrid verifier over processed records and write predictions."""
     parser = argparse.ArgumentParser(description="Run a verifier over processed trajectories.")
     parser.add_argument("verifier", choices=["rules", "llm", "hybrid"])
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")

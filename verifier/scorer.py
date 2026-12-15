@@ -159,6 +159,7 @@ def clamp(confidence):
 
 
 def main():
+    """Command line: score every record's checklist items with the LLM, resuming from existing output."""
     parser = argparse.ArgumentParser(description="Score checklist items against trajectories.")
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")
     parser.add_argument("--checklists", required=True, type=Path, help="JSONL from python -m verifier")

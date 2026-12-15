@@ -142,6 +142,12 @@ def fixed_sequence(thresholds, bound, alpha):
 # ----- the three certificates ------------------------------------------------------------
 
 def naive_cp(tasks, alpha, delta):
+    """Threshold certified by Clopper-Pearson on all accepted runs, as if runs were independent.
+
+    tasks: {task: [(score, bad)]}; alpha: target P(bad | accepted); delta: failure probability.
+    Returns the most lenient certified threshold, or inf if none.
+    """
+    # Pool every run of every task: this ignores the correlation between runs of one task.
     runs = [run for task in tasks.values() for run in task]
 
     def bound(lam):
@@ -151,7 +157,12 @@ def naive_cp(tasks, alpha, delta):
 
 
 def task_cp(tasks, alpha, delta, seed=0):
+    """Threshold certified by Clopper-Pearson on one random run per task (valid under clustering).
+
+    Same arguments as naive_cp, plus the seed that picks each task's run. Returns a threshold or inf.
+    """
     rng = random.Random(seed)
+    # One run per task makes the sample independent, since tasks are exchangeable.
     one_each = [rng.choice(tasks[key]) for key in sorted(tasks)]
 
     def bound(lam):
@@ -161,6 +172,10 @@ def task_cp(tasks, alpha, delta, seed=0):
 
 
 def taskboot(tasks, alpha, delta, reps=BOOT_REPS, seed=0):
+    """Threshold certified by TaskBoot: the (1 - delta) bootstrap quantile of P(bad | accepted).
+
+    Resamples whole tasks `reps` times (seeded by `seed`). Returns a threshold or inf.
+    """
     keys = sorted(tasks)
     runs = [run for task in tasks.values() for run in task]
     # Same label-free start as the exact bounds, so all three are compared on one grid.
@@ -168,6 +183,7 @@ def taskboot(tasks, alpha, delta, reps=BOOT_REPS, seed=0):
     # Per-task (accepted, errors) at each threshold, so a resample is a weighted sum.
     table = {lam: [counts(tasks[k], lam) for k in keys] for lam in thresholds}
     rng = random.Random(seed)
+    # Each resample is stored as how many times each task was drawn (with replacement).
     weights = []
     for _ in range(reps):
         w = [0] * len(keys)
@@ -182,6 +198,7 @@ def taskboot(tasks, alpha, delta, reps=BOOT_REPS, seed=0):
             errors = sum(wi * e for wi, (_, e) in zip(w, table[lam]) if wi)
             rates.append(errors / accepted if accepted else 0.0)
         rates.sort()
+        # The bound is the empirical (1 - delta) quantile of the resampled error rates.
         return rates[min(len(rates) - 1, math.ceil((1 - delta) * len(rates)) - 1)]
     return fixed_sequence(thresholds, bound, alpha)
 
@@ -197,6 +214,7 @@ CONDITIONAL = ("naive_cp", "task_cp", "taskboot")
 
 
 def outcome(tasks, lam):
+    """Conditional risk, joint risk and coverage of threshold `lam` on {task: [(score, bad)]}."""
     return {"conditional_risk": conditional_risk(tasks, lam),
             "joint_risk": empirical_risk(tasks, lam) if tasks else 0.0,
             "coverage": coverage(tasks, lam)}
@@ -245,6 +263,7 @@ def certify(labels, predictions, assignment, axis, alpha, delta, reps=200, seed=
 
 
 def main():
+    """Command line: certify each predictions file at every alpha and write the report as JSON."""
     from analysis.common import load_assignment, load_labels, load_runs, predicts_axis, write_json
 
     parser = argparse.ArgumentParser(description="Certify P(bad | accepted) with task-aware bounds.")

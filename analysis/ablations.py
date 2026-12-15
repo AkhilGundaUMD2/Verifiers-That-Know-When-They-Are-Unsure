@@ -51,6 +51,7 @@ def accept_only(tasks, costs):
 
 
 def conformal_rows(labels, assignment, predictions, axis, reps, seed):
+    """CRC and LTT results at each alpha for one verifier and axis: thresholds, test risks, resplit check."""
     rows = []
     for alpha in ALPHAS[axis]:
         report = conformal.calibrate(labels, predictions, assignment, axis, alpha, DELTA, reps, seed)
@@ -69,6 +70,7 @@ def conformal_rows(labels, assignment, predictions, axis, reps, seed):
 
 
 def cost_rows(labels, assignment, predictions, axis):
+    """For each cost setting, the cost-aware policy, accept-only and CRC thresholds, evaluated per split."""
     tasks = policy.build_tasks(labels, predictions, assignment, axis)
     calibration = tasks.get("calibration", {})
     if not calibration:
@@ -95,6 +97,7 @@ def cost_rows(labels, assignment, predictions, axis):
 
 
 def analyse(labels, assignment, runs, reps=200, seed=0):
+    """Run the conformal and cost ablations for every (name, predictions) in `runs`; returns the report."""
     report = {"alphas": ALPHAS, "costs": COSTS, "delta": DELTA, "variants": {}}
     for name, predictions in runs:
         report["variants"][name] = {
@@ -113,6 +116,7 @@ def _get(entry, *keys):
 
 
 def markdown(report):
+    """Render the ablation report as two Markdown tables (conformal thresholds, cost policies)."""
     conformal_table, cost_table = [], []
     for name, axes in report["variants"].items():
         for axis, result in axes.items():
@@ -144,6 +148,7 @@ def markdown(report):
 
 
 def main():
+    """Command line: run the ablations over the given prediction files and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description="Ablations of typing, state evidence, and cost-aware thresholds.")
     parser.add_argument("predictions", nargs="+", type=Path, help="One prediction JSONL per variant")
     parser.add_argument("--records", required=True, type=Path, help="Labels JSONL")

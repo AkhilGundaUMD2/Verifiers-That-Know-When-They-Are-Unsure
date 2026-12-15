@@ -56,6 +56,10 @@ def paired_metric(tasks, status, reps, seed):
 
 
 def compare_pair(labels, baseline, hybrid, reps, seed):
+    """Paired task-bootstrap comparison of a baseline and the hybrid on the runs both scored.
+
+    Returns false-accept and review-rate differences per axis, with shared run and task counts.
+    """
     shared = sorted(baseline.keys() & hybrid.keys())
     task_groups = defaultdict(list)
     for record_id in shared:
@@ -84,6 +88,7 @@ def compare_pair(labels, baseline, hybrid, reps, seed):
 
 
 def analyse(labels, assignment, runs, reps=DEFAULT_REPS, seed=0):
+    """Compare the hybrid with each baseline on every test split; validates verdicts first."""
     if reps < 2:
         raise ValueError("At least two bootstrap replicates are required")
     expected = Counter(assignment.values())
@@ -114,10 +119,12 @@ def analyse(labels, assignment, runs, reps=DEFAULT_REPS, seed=0):
 
 
 def percent(rate):
+    """A rate as a percentage string, or a dash when it is None."""
     return "—" if rate is None else f"{rate:.1%}"
 
 
 def markdown(report):
+    """Render the paired comparison report as Markdown tables."""
     sections = [
         "Each comparison uses the trajectories shared by hybrid and that baseline. "
         "Changes are hybrid minus baseline in percentage points (pp). "
@@ -151,6 +158,7 @@ def markdown(report):
 
 
 def main():
+    """Command line: run the paired comparison and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", nargs="+", type=Path)
     parser.add_argument("--records", required=True, type=Path, help="Labels JSONL")

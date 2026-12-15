@@ -54,6 +54,7 @@ YES, NO = {"yes", "y", "true", "1"}, {"no", "n", "false", "0"}
 # ----- step labels ------------------------------------------------------------------------
 
 def parse_step(value):
+    """The step number in a label cell as an int, or None if it is blank or not a number."""
     try:
         return int(str(value).strip())
     except ValueError:
@@ -204,6 +205,7 @@ def analyse(labels, assignment, runs, gate_actions, step_labels=None, budgets=BU
 
 
 def markdown(report, budgets=BUDGETS):
+    """Render the review-budget comparison (verifiers and gate) as Markdown tables."""
     parts = []
     for split, entries in report["budgets"].items():
         header = ["Verifier", "Runs", "Side-effect runs"] + [f"Caught @{int(b * 100)}%" for b in budgets] + ["Paired disc."]
@@ -237,6 +239,7 @@ def markdown(report, budgets=BUDGETS):
 
 
 def main():
+    """Command line: compare the gate with post-hoc verifiers at each review budget."""
     parser = argparse.ArgumentParser(description="Compare the pre-action gate with post-hoc judges.")
     parser.add_argument("--records", required=True, type=Path)
     parser.add_argument("--splits", required=True, type=Path)

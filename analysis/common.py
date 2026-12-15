@@ -22,6 +22,7 @@ AXES = ("outcome", "side_effect")
 
 
 def load_labels(path):
+    """Read a labels JSONL into {record_id: labels}."""
     return {row["id"]: row["labels"] for row in read_jsonl(path)}
 
 
@@ -34,6 +35,7 @@ def predicts_axis(predictions, axis):
 
 
 def load_assignment(path):
+    """Read a split file and return its {record_id: split} assignment."""
     return json.loads(Path(path).read_text(encoding="utf-8"))["assignment"]
 
 
@@ -53,6 +55,7 @@ def load_predictions(path):
 
 
 def verifier_name(predictions, path):
+    """The verifier name recorded in `predictions`, else the stem of the file at `path`."""
     name = next(iter(predictions.values())).get("verifier")
     return name or Path(path).stem
 
@@ -73,6 +76,7 @@ def load_runs(paths):
 
 
 def by_split(predictions, assignment):
+    """Group {record_id: prediction} by split; raises ValueError for a record with no split."""
     subsets = {split: {} for split in SPLITS}
     for record_id, prediction in predictions.items():
         if record_id not in assignment:
@@ -93,6 +97,7 @@ def json_safe(value):
 
 
 def write_json(path, value):
+    """Write `value` to `path` as sorted, indented JSON, creating parent folders."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(json_safe(value), indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -110,6 +115,7 @@ def fmt(value, digits=3):
 
 
 def markdown_table(header, rows):
+    """A Markdown table with the given header and rows, as one string."""
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows]
     return "\n".join(lines)

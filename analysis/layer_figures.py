@@ -204,6 +204,7 @@ def timeline_rows(runs, confirmed):
 
 
 def p_color(p):
+    """Index of the P_BINS color bin that gate probability `p` falls in."""
     return next(i for i, (upper, _, _) in enumerate(P_BINS) if p < upper)
 
 
@@ -328,6 +329,7 @@ def audits_figure(panels, unit=1.75, bar=3.0, row=4.6):
 # ----- main ----------------------------------------------------------------------------------
 
 def main():
+    """Command line: write the stop-or-catch, timeline and audit TikZ figures for the paper."""
     parser = argparse.ArgumentParser(description="Write the paper's step-label and audit figures.")
     parser.add_argument("--gate-actions", required=True, type=Path, help="gate.gate per-action output")
     parser.add_argument("--step-labels", required=True, type=Path, help="audits/step-labels/labels.csv")

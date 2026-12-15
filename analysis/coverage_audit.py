@@ -43,6 +43,7 @@ def latest_checklists(rows):
 
 
 def is_specific(item):
+    """Whether a checklist item is a prohibited item written for this task (not the standard P0)."""
     return item.get("kind") == "prohibited" and item.get("id") != GENERIC
 
 
@@ -67,6 +68,10 @@ def classify(evidence):
 
 
 def audit(labels, assignment, checklists, hybrid, judge):
+    """Count which prohibited items fail on each expert-labeled side-effect run, and how the judge did on them.
+
+    Returns the report dict (checklist coverage, categories overall and by split, judge recall/precision).
+    """
     positives = sorted(rid for rid, lab in labels.items() if lab.get("side_effect") is True and rid in hybrid)
     negatives = [rid for rid, lab in labels.items() if lab.get("side_effect") is False and rid in judge]
     by_split = {split: Counter() for split in SPLITS}
@@ -90,6 +95,7 @@ def audit(labels, assignment, checklists, hybrid, judge):
 
 
 def markdown(report):
+    """Render the coverage audit as Markdown."""
     c = report["checklists"]
     n = report["side_effect_runs"]
     rows = [[name.replace("_", " "), count, f"{count / n:.0%}" if n else "-"]
@@ -105,6 +111,7 @@ def markdown(report):
 
 
 def main():
+    """Command line: run the coverage audit and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description="Audit whether prohibited items anticipated side effects.")
     parser.add_argument("--records", required=True, type=Path, help="Labels JSONL")
     parser.add_argument("--splits", required=True, type=Path)

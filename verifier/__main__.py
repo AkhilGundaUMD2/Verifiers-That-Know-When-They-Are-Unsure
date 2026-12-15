@@ -13,6 +13,7 @@ from .checklist import MODEL, generate
 
 
 def unique_tasks(records):
+    """Yield the first record of each task (group_id), since all runs of a task share its instruction."""
     # Every agent's attempt at a task shares its group_id and instruction.
     seen = set()
     for record in records:
@@ -22,6 +23,7 @@ def unique_tasks(records):
 
 
 def main():
+    """Command line: generate one checklist per task with the LLM, resuming from existing output."""
     parser = argparse.ArgumentParser(description="Generate task checklists.")
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")
     parser.add_argument("--output", required=True, type=Path)

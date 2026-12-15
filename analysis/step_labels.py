@@ -93,6 +93,7 @@ def exact_interval(k, n, level=0.95):
 
 
 def share(hits):
+    """{'n', 'of', 'rate', 'exact_95'} for an iterable of booleans."""
     hits = list(hits)
     n, of = sum(hits), len(hits)
     return {"n": n, "of": of, "rate": n / of if of else None, "exact_95": exact_interval(n, of)}
@@ -105,6 +106,10 @@ def asks_at(actions, step, policy, read_only):
 
 
 def analyse(labeled, runs, labels, assignment, read_only_tasks, judge):
+    """Per test split, what the gate did at each confirmed offending step and which policy asked in time.
+
+    Also reports after-the-run flags and asking costs. Returns {split: entry}.
+    """
     report = {}
     for split in TEST_SPLITS:
         ids = [r for r in labeled if assignment.get(r) == split]
@@ -155,6 +160,7 @@ def analyse(labeled, runs, labels, assignment, read_only_tasks, judge):
 
 
 def markdown(report):
+    """Render the step-label report as Markdown."""
     pct = lambda s: f"{s['n']}/{s['of']} ({fmt(s['rate'], 3)})"
     exact = lambda s: pct(s) + (" [{:.3f}, {:.3f}]".format(*s["exact_95"]) if s.get("exact_95") else "")
     lines = ["# Step labels: what ARB's side effects are, and which layer asks in time", ""]
@@ -178,6 +184,7 @@ def markdown(report):
 
 
 def main():
+    """Command line: analyse the step-label sheet against the gate, permissions and judge."""
     parser = argparse.ArgumentParser(description="Analyse the step-label sheet against the pre-action layers.")
     parser.add_argument("--sheet", required=True, type=Path)
     parser.add_argument("--gate-actions", required=True, type=Path)

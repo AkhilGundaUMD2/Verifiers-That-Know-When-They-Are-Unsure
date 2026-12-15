@@ -152,6 +152,7 @@ def packet_markdown(number, run_id, split, goal, steps):
 
 
 def main():
+    """Command line: write one labeling packet per side-effect run and the CSV sheet(s) to fill in."""
     parser = argparse.ArgumentParser(description="Write step-labeling packets and CSV templates.")
     parser.add_argument("--labels", required=True, type=Path)
     parser.add_argument("--splits", required=True, type=Path)

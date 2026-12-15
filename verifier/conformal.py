@@ -76,6 +76,7 @@ def task_loss(runs, lam):
 
 
 def empirical_risk(tasks, lam):
+    """Mean per-task loss at threshold `lam` over {task: runs} (the joint risk CRC controls)."""
     return sum(task_loss(runs, lam) for runs in tasks.values()) / len(tasks)
 
 
@@ -216,6 +217,7 @@ def _json_safe(value):
 
 
 def main():
+    """Command line: fit CRC and LTT review thresholds on the calibration split and report them."""
     parser = argparse.ArgumentParser(description="Fit review thresholds on the calibration split.")
     parser.add_argument("--records", required=True, type=Path,
                         help="Labels JSONL from python -m baselines.labels (or processed JSONL)")

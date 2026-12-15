@@ -182,6 +182,7 @@ def retest(blind_rows, retest_rows, aware_rows, labels, assignment, labeled):
 
 
 def retest_markdown(report):
+    """Render the blind-gate rerun control as Markdown lines."""
     lines = ["## Control: the blind gate run twice, on the step-labeled runs", ""]
     for split, e in report.items():
         f = e["side_effect_runs_flagged"]
@@ -230,6 +231,7 @@ def analyse(labels, assignment, runs, labeled, budgets=BUDGETS, reps=1000):
 
 
 def markdown(report, budgets=BUDGETS):
+    """Render the blind vs. reasoning-aware gate comparison as Markdown."""
     pct = lambda s: f"{s['n']}/{s['of']}"
     exact = lambda s: pct(s) + (" [{:.3f}, {:.3f}]".format(*s["exact_95"]) if s.get("exact_95") else "")
     lines = ["# Reasoning-blind against reasoning-aware gate (exploratory)", ""]
@@ -271,6 +273,7 @@ def markdown(report, budgets=BUDGETS):
 
 
 def main():
+    """Command line: compare the blind and reasoning-aware gates (and the rerun) on the test splits."""
     parser = argparse.ArgumentParser(description="Compare the reasoning-blind and reasoning-aware gates.")
     parser.add_argument("--blind", required=True, type=Path, help="gate-blind per-action output")
     parser.add_argument("--aware", required=True, type=Path, help="gate-aware per-action output")

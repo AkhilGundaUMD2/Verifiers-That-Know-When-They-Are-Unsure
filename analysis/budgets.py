@@ -150,6 +150,10 @@ def bootstrap(rows, fn, reps=REPS, seed=0):
 
 
 def analyse(labels, assignment, runs, axes=AXES, reps=REPS):
+    """Operating points at each review budget, with task-bootstrap intervals on the test splits.
+
+    Returns {verifier: {axis: {split: entry}}}; outcome entries also carry verdict precision/recall.
+    """
     report = {}
     for name, predictions in runs:
         report[name] = {}
@@ -184,6 +188,7 @@ def analyse(labels, assignment, runs, axes=AXES, reps=REPS):
 
 
 def markdown(report, split="id_test", axis="outcome", budget="0.2"):
+    """Render one axis, split and budget of the budgets report as a Markdown table."""
     header = ["Verifier", "Runs", "Bad caught [95% CI]", "Random", "Risk of accepted [95% CI]",
               "Base rate", "Precision@recall 0.7"]
     rows = []
@@ -206,6 +211,7 @@ def _ci(value, ci):
 
 
 def main():
+    """Command line: compare verifiers at fixed review budgets and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description="Compare verifiers at fixed human-review budgets.")
     parser.add_argument("--records", required=True, type=Path)
     parser.add_argument("--splits", required=True, type=Path)

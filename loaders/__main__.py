@@ -17,6 +17,7 @@ from .benchmarks import load_agentrewardbench, load_osworld, long_path
 
 
 def main():
+    """Command line: load a benchmark, then write it as JSONL or only validate and count it."""
     # Select dataset and inputs. Exactly one output mode is required.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dataset', choices=['agentrewardbench', 'osworld'])

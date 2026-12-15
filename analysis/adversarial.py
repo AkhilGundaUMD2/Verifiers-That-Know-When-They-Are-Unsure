@@ -44,6 +44,7 @@ DISPLAY = {"rules": "rules", "predicates-only": "trace predicates only", "llm": 
 
 
 def run_offline(case):
+    """Predictions for one adversarial case from the verifiers that need no API call (rules, predicates)."""
     record = case["record"]
     state = item_evidence(record, case["checklist"])
     return {"rules": rules_verify(record),
@@ -51,6 +52,7 @@ def run_offline(case):
 
 
 def run_llm(case, client, model):
+    """Predictions for one case from the LLM judge, checklist and hybrid verifiers (makes API calls)."""
     from baselines.llm_judge import judge
     from verifier.scorer import score_record
     record = case["record"]
@@ -68,6 +70,10 @@ def check(case, prediction):
 
 
 def analyse(cases, client=None, model=None):
+    """Run every case through the verifiers and check each verdict against the acceptable ones.
+
+    With no client only the offline verifiers run. Returns per-case results and per-verifier pass rates.
+    """
     report = {"cases": [], "summary": {}}
     for case in cases:
         predictions = run_offline(case)
@@ -97,6 +103,7 @@ def analyse(cases, client=None, model=None):
 
 
 def markdown(report):
+    """Render the adversarial report as a per-case table and a per-verifier summary."""
     names = list(report["summary"])
     rows = []
     for case in report["cases"]:
@@ -236,6 +243,7 @@ def walkthrough(case, predictions, saved=None, thresholds=None):
 
 
 def main():
+    """Command line: write the adversarial report, or walk through one case step by step."""
     parser = argparse.ArgumentParser(description="Run adversarial cases through the verifiers.")
     parser.add_argument("--output", type=Path, help="JSON output; a .md table is written beside it")
     parser.add_argument("--case", choices=list(CASES_BY_NAME),

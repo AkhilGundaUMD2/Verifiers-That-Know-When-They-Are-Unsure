@@ -91,6 +91,7 @@ def ece(scores, goods, bins=BINS):
 
 
 def brier(scores, goods):
+    """Mean squared error between scores and 0/1 goods (None if empty)."""
     return sum((s - g) ** 2 for s, g in zip(scores, goods)) / len(scores) if scores else None
 
 
@@ -112,7 +113,9 @@ def aurc(scores, goods):
 
 
 def auroc_correct(scores, goods):
+    """AUROC of the confidence |s - 0.5| for predicting whether the verdict 'good if s >= 0.5' is right."""
     pairs = selective(scores, goods)
+    # Reuse auroc with "correct" as the positive class and the confidence as the score.
     return auroc([c for c, _ in pairs], [ok for _, ok in pairs])
 
 
@@ -183,6 +186,7 @@ def platt_fit(scores, goods, iterations=100):
 
 
 def platt_apply(model, scores):
+    """Recalibrated probabilities for `scores` under a Platt model (a, b) from platt_fit."""
     a, b = model
     return [_sigmoid(a * _logit(s) + b) for s in scores]
 
@@ -262,10 +266,12 @@ def labeled_rows(labels, predictions, axis):
 
 
 def scores_goods(rows):
+    """Split (record_id, group_id, score, good) rows into a list of scores and a list of goods."""
     return [r[2] for r in rows], [r[3] for r in rows]
 
 
 def summarize(rows, with_ci=False):
+    """Every metric for a list of rows; with_ci adds task-bootstrap intervals for AUROC and ECE."""
     scores, goods = scores_goods(rows)
     out = {"runs": len(rows), "good_rate": sum(goods) / len(goods) if goods else None,
            "auroc": auroc(scores, goods), "ece": ece(scores, goods), "brier": brier(scores, goods),
@@ -278,6 +284,10 @@ def summarize(rows, with_ci=False):
 
 
 def analyse(labels, assignment, runs, axes=AXES):
+    """Metrics per verifier, axis and split, plus Platt and isotonic recalibration fitted on calibration.
+
+    runs: [(name, predictions)]. Returns {name: {axis: entry}}.
+    """
     report = {}
     for name, predictions in runs:
         report[name] = {}
@@ -290,6 +300,8 @@ def analyse(labels, assignment, runs, axes=AXES):
             for split in SPLITS:
                 entry[split] = summarize(by[split], with_ci=split != "calibration")
             calib = by["calibration"]
+            # Fit the recalibrators on calibration only (and only if it has both classes),
+            # then measure them on the held-out test splits.
             if calib and len({r[3] for r in calib}) == 2:
                 c_scores, c_goods = scores_goods(calib)
                 platt, iso = platt_fit(c_scores, c_goods), isotonic_fit(c_scores, c_goods)
@@ -308,6 +320,7 @@ def analyse(labels, assignment, runs, axes=AXES):
 
 
 def markdown(report, split="id_test"):
+    """Render one split of the calibration report as a Markdown table."""
     header = ["Verifier", "Axis", "Runs", "AUROC [95% CI]", "ECE [95% CI]", "Brier", "AURC",
               "AUROC(conf->correct)", "ECE after isotonic"]
     rows = []
@@ -330,6 +343,7 @@ def _with_ci(value, ci):
 
 
 def main():
+    """Command line: compute calibration metrics for each predictions file and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description="Calibration and discrimination of verifier scores.")
     parser.add_argument("--records", required=True, type=Path, help="Labels JSONL")
     parser.add_argument("--splits", required=True, type=Path)

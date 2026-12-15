@@ -222,6 +222,7 @@ def build(root):
 
 
 def main():
+    """Command line: convert ARB's released judgments into one prediction file per judge, plus the vote."""
     parser = argparse.ArgumentParser(description="Convert released AgentRewardBench judgments to prediction files.")
     parser.add_argument("--root", required=True, type=Path,
                         help="Folder that contains the downloaded judgments/ directory")

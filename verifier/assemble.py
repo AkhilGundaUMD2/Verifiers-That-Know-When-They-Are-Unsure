@@ -79,6 +79,7 @@ def load_scores(path):
 
 
 def load_state(path):
+    """Read state-evidence JSONL into {record_id: items}; raises ValueError on duplicates or bad rows."""
     state = {}
     for row in read_jsonl(path):
         if row["id"] in state:
@@ -90,6 +91,7 @@ def load_state(path):
 
 
 def main():
+    """Command line: assemble checklist or hybrid predictions from stored item scores and evidence."""
     parser = argparse.ArgumentParser(description="Assemble two-axis predictions from stored item scores.")
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")
     parser.add_argument("--checklists", required=True, type=Path, help="JSONL from python -m verifier")

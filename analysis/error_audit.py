@@ -136,6 +136,7 @@ def summarize(path, allowed=None):
 
 
 def main():
+    """Command line: build audit packets for judge errors or gate alarms, or summarize a filled-in audit."""
     parser = argparse.ArgumentParser(description="Build or summarize human audits of verifier mistakes.")
     sub = parser.add_subparsers(dest="command", required=True)
     make = sub.add_parser("judge-errors", help="Packets for the judge's most confident success errors")

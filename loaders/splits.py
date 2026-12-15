@@ -14,6 +14,7 @@ SPLITS = ('calibration', 'id_test', 'ood_test')
 
 
 def group_rank(group_id, seed):
+    """Seeded SHA-256 hex digest of a group ID, used as a reproducible sort key for splitting."""
     # Hash with the seed so ordering is reproducible yet unrelated to record order.
     return hashlib.sha256(f'{seed}:{group_id}'.encode('utf-8')).hexdigest()
 
@@ -62,6 +63,7 @@ def assign_splits(records, ood_domains, calibration_fraction=0.5, seed=0):
 
 
 def read_jsonl(path):
+    """Yield the parsed JSON object on each non-empty line of `path`."""
     # Yield one processed record per non-empty line.
     with Path(path).open(encoding='utf-8') as stream:
         for line in stream:
@@ -70,6 +72,7 @@ def read_jsonl(path):
 
 
 def main():
+    """Command line: assign every record's task to a split and write the split file with a summary."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True, type=Path, help='Processed JSONL from python -m loaders')
     parser.add_argument('--output', required=True, type=Path)

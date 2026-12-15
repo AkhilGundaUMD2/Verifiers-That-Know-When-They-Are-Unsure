@@ -14,11 +14,13 @@ from loaders.splits import read_jsonl
 
 
 def label_rows(records):
+    """Yield {'id', 'labels'} for each processed record, dropping the trajectory itself."""
     for record in records:
         yield {"id": record["id"], "labels": record["labels"]}
 
 
 def main():
+    """Command line: write the labels-only JSONL from processed records."""
     parser = argparse.ArgumentParser(description="Extract human labels from processed records.")
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")
     parser.add_argument("--output", required=True, type=Path)

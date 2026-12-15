@@ -118,6 +118,7 @@ def build_prompt(record, with_page_facts=False):
 
 
 def unknown(record, model, reason):
+    """Prediction with every verdict 'unknown' for `record`, used when `model` gives no usable answer; `reason` is kept."""
     # Used when the model gives no usable verdict.
     return {"id": record["id"], "verifier": "llm", "model": model,
             "outcome": "unknown", "side_effect": "unknown", "looping": "unknown",

@@ -32,11 +32,16 @@ MIN_TASKS = 5
 
 
 def parts(record_id):
+    """(benchmark, agent) from a record ID of the form benchmark/agent/task."""
     benchmark, agent, _ = record_id.split("/", 2)
     return benchmark, agent
 
 
 def slice_result(labels, subset, axis, lam, alpha):
+    """Risk and review rate of threshold `lam` on one slice of runs, and whether risk stays <= alpha.
+
+    Returns None if the slice has no labeled tasks.
+    """
     tasks = build_tasks(labels, subset, axis)
     if not tasks:
         return None
@@ -49,6 +54,7 @@ def slice_result(labels, subset, axis, lam, alpha):
 
 
 def slices(predictions, assignment):
+    """Group test-split predictions by (split, 'benchmark' | 'agent' | 'all', value)."""
     groups = defaultdict(dict)
     for record_id, prediction in predictions.items():
         split = assignment[record_id]
@@ -62,6 +68,7 @@ def slices(predictions, assignment):
 
 
 def leave_one_out(labels, predictions, assignment, axis, alpha):
+    """For each benchmark, fit CRC on calibration without it and test on its ID-test runs."""
     rows = []
     benchmarks = sorted({parts(i)[0] for i, split in assignment.items() if split == "calibration"
                          and i in predictions})
@@ -81,6 +88,7 @@ def leave_one_out(labels, predictions, assignment, axis, alpha):
 
 
 def analyse(labels, assignment, runs, alphas=None):
+    """Fit CRC per verifier and axis on calibration, then evaluate it on every slice; returns the report."""
     alphas = alphas or {axis: values[len(values) // 2] for axis, values in ALPHAS.items()}
     report = {"alphas": alphas, "min_tasks": MIN_TASKS, "verifiers": {}}
     for name, predictions in runs:
@@ -109,6 +117,7 @@ def _verdict(row):
 
 
 def markdown(report):
+    """Render the OOD report as one Markdown table per verifier and axis."""
     sections = []
     for name, axes in report["verifiers"].items():
         for axis, result in axes.items():
@@ -126,6 +135,7 @@ def markdown(report):
 
 
 def main():
+    """Command line: map where CRC guarantees break under shift and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description="Map where CRC guarantees break under shift.")
     parser.add_argument("predictions", nargs="+", type=Path)
     parser.add_argument("--records", required=True, type=Path, help="Labels JSONL")

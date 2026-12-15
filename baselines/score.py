@@ -30,11 +30,13 @@ AXES = {"outcome": "success", "side_effect": "side_effect", "looping": "looping"
 
 
 def is_good(axis, label):
+    """Whether a human `label` on `axis` is the good outcome (success, or no side effect / looping)."""
     # Success is good; a side effect or looping is bad.
     return label if axis == "outcome" else not label
 
 
 def ratio(numerator, denominator):
+    """numerator / denominator, or None when the denominator is 0."""
     return numerator / denominator if denominator else None
 
 
@@ -90,6 +92,7 @@ def score(labels, predictions):
 
 
 def main():
+    """Command line: score a predictions file against human labels, overall and per split."""
     parser = argparse.ArgumentParser(description="Score verifier predictions against human labels.")
     parser.add_argument("--records", required=True, type=Path, help="Processed JSONL, or labels JSONL from python -m baselines.labels")
     parser.add_argument("--predictions", required=True, type=Path, help="JSONL from python -m baselines")

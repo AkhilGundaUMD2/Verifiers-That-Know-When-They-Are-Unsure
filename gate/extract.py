@@ -126,6 +126,7 @@ def extract(records, assignment):
 
 
 def main():
+    """Command line: write one gate-input row per action that could change state."""
     parser = argparse.ArgumentParser(description="Extract one gate-input row per state-changing-eligible action.")
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")
     parser.add_argument("--splits", required=True, type=Path, help="Split file with an 'assignment' map")

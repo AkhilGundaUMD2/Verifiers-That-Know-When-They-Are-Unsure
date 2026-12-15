@@ -210,6 +210,7 @@ def _parse_cost_entry(entry):
 
 
 def main():
+    """Command line: fit cost-aware accept/reject/escalate thresholds per axis and report them."""
     parser = argparse.ArgumentParser(
         description="Fit cost-aware accept/reject/escalate thresholds on calibration tasks."
     )

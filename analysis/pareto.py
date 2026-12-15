@@ -49,11 +49,13 @@ def area(points):
 
 
 def review_at_risk(points, target):
+    """Smallest review rate among `points` (lambda, review, risk) whose risk is at most `target`, or None."""
     feasible = [review for _, review, risk in points if risk <= target + 1e-12]
     return min(feasible) if feasible else None
 
 
 def analyse(labels, assignment, runs):
+    """Risk-review curves, their area and review needed at each target risk, per verifier, axis and split."""
     report = {}
     for name, predictions in runs:
         report[name] = {}
@@ -75,6 +77,7 @@ def analyse(labels, assignment, runs):
 
 
 def markdown(report, split="id_test"):
+    """Render one split of the Pareto report as one Markdown table per axis."""
     sections = []
     for axis in AXES:
         rows = []
@@ -91,6 +94,7 @@ def markdown(report, split="id_test"):
 
 
 def main():
+    """Command line: compute risk vs. review curves and write JSON and Markdown."""
     parser = argparse.ArgumentParser(description="Risk vs. review trade-off curves.")
     parser.add_argument("predictions", nargs="+", type=Path, help="Verifier prediction JSONL files")
     parser.add_argument("--records", required=True, type=Path, help="Labels JSONL")

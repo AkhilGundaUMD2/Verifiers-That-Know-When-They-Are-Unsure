@@ -105,6 +105,7 @@ def item_evidence(record, items):
 
 
 def main():
+    """Command line: write trace-rule evidence for every record's checklist items."""
     parser = argparse.ArgumentParser(description="Build trajectory-state evidence for checklist items.")
     parser.add_argument("--input", required=True, type=Path, help="Processed JSONL from python -m loaders")
     parser.add_argument("--checklists", required=True, type=Path, help="JSONL from python -m verifier")
